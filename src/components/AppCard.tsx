@@ -1,0 +1,95 @@
+import type { AndroidApp, Category } from '@/types';
+import { ArrowUpRight, Calendar, Download, HardDrive, Smartphone } from 'lucide-react';
+import { AppIcon } from './AppIcon';
+import { DownloadButton } from './DownloadButton';
+import { formatBytes, formatCount, formatDate } from '@/lib/format';
+
+const categoryColor: Record<Category, string> = {
+  Audio: 'text-emerald-400 border-emerald-400/30 bg-emerald-400/10',
+  Utilities: 'text-accent-cyan border-accent-cyan/30 bg-accent-cyan/10',
+  Gaming: 'text-accent-violet border-accent-violet/30 bg-accent-violet/10',
+  Experimental: 'text-amber-400 border-amber-400/30 bg-amber-400/10',
+};
+
+interface AppCardProps {
+  app: AndroidApp;
+  onOpen: (app: AndroidApp) => void;
+}
+
+export function AppCard({ app, onOpen }: AppCardProps) {
+  const released = app.status === 'released' && Boolean(app.apkUrl);
+
+  return (
+    <article
+      onClick={() => onOpen(app)}
+      className="group flex cursor-pointer flex-col gap-4 rounded-2xl border border-white/5 bg-ink-900/60 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-white/10 hover:bg-ink-850/80 hover:shadow-glow animate-fade-in"
+    >
+      <div className="flex items-start gap-4">
+        <AppIcon name={app.icon} src={app.iconUrl} color={app.color} size={56} />
+        <div className="min-w-0 flex-1">
+          <h3 className="truncate text-base font-semibold text-white">{app.name}</h3>
+          <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-gray-500">{app.tagline}</p>
+          <div className="mt-2 flex flex-wrap items-center gap-1.5">
+            <span
+              className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-medium ${categoryColor[app.category]}`}
+            >
+              {app.category}
+            </span>
+            {!released && (
+              <span className="rounded-full border border-amber-400/30 bg-amber-400/10 px-2 py-0.5 text-[10px] font-medium text-amber-400">
+                In development
+              </span>
+            )}
+            {app.featured && released && (
+              <span className="rounded-full border border-accent-violet/30 bg-accent-violet/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-accent-violet">
+                Featured
+              </span>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <p className="line-clamp-3 text-sm leading-relaxed text-gray-400">{app.description}</p>
+
+      <dl className="grid grid-cols-2 gap-2 text-[11px] text-gray-400">
+        <div className="flex items-center gap-1.5">
+          <HardDrive size={12} className="text-gray-600" />
+          <span>{released ? formatBytes(app.sizeBytes) : 'No build yet'}</span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <Smartphone size={12} className="text-gray-600" />
+          <span className="truncate">{app.minAndroid}</span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <Calendar size={12} className="text-gray-600" />
+          <span>{released ? formatDate(app.updatedAt) : '—'}</span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <Download size={12} className="text-gray-600" />
+          <span>
+            {formatCount(app.downloads)} {app.downloads === 1 ? 'download' : 'downloads'}
+          </span>
+        </div>
+      </dl>
+
+      <div className="mt-auto flex items-center justify-between gap-2 border-t border-white/5 pt-3">
+        <span className="font-mono text-xs text-gray-500">
+          {released ? `v${app.version}` : 'Source only'}
+        </span>
+        {released ? (
+          <DownloadButton apkUrl={app.apkUrl} />
+        ) : (
+          <a
+            href={app.sourceUrl ?? app.releasesUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(event) => event.stopPropagation()}
+            className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-gray-300 transition hover:bg-white/10 hover:text-white"
+          >
+            View source <ArrowUpRight size={12} />
+          </a>
+        )}
+      </div>
+    </article>
+  );
+}

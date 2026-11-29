@@ -1,0 +1,1339 @@
+{
+  "generatedAt": "2026-11-29T00:01:49.019Z",
+  "owner": "Proveyron",
+  "repos": {
+    "universal-eq-releases": [
+      {
+        "tag": "universal-eq-v29",
+        "name": "Universal EQ 2.2.26",
+        "published": "2026-11-21T17:47:51Z",
+        "prerelease": false,
+        "body": "Limpeza: removida a ponte USB bruta sem uso; deteccao de DAC USB e perfis por DAC mantidos.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.26.apk",
+            "size": 821559,
+            "downloads": 1,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v29/Universal-EQ-2.2.26.apk"
+          },
+          {
+            "name": "universal-eq-update.json",
+            "size": 361,
+            "downloads": 14,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v29/universal-eq-update.json"
+          },
+          {
+            "name": "update.json",
+            "size": 361,
+            "downloads": 1,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v29/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "universal-eq-v28",
+        "name": "Universal EQ 2.2.25",
+        "published": "2026-11-21T17:37:14Z",
+        "prerelease": false,
+        "body": "Ajuste visual: todas as bandas parametricas ativas mostram o mesmo ponto e numero no grafico, inclusive ganho 0.0 dB.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.25.apk",
+            "size": 825915,
+            "downloads": 2,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v28/Universal-EQ-2.2.25.apk"
+          },
+          {
+            "name": "universal-eq-update.json",
+            "size": 387,
+            "downloads": 3,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v28/universal-eq-update.json"
+          },
+          {
+            "name": "update.json",
+            "size": 387,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v28/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "universal-eq-v27",
+        "name": "Universal EQ 2.2.24",
+        "published": "2026-11-21T17:06:20Z",
+        "prerelease": false,
+        "body": "OTA publica sem token, repositorio somente de releases e migracao automatica de qualquer instalacao antiga para o repositorio publico.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.24.apk",
+            "size": 825919,
+            "downloads": 5,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v27/Universal-EQ-2.2.24.apk"
+          },
+          {
+            "name": "universal-eq-update.json",
+            "size": 404,
+            "downloads": 4,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v27/universal-eq-update.json"
+          },
+          {
+            "name": "update.json",
+            "size": 404,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v27/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "universal-eq-v26",
+        "name": "Universal EQ 2.2.23",
+        "published": "2026-11-21T17:03:33Z",
+        "prerelease": false,
+        "body": "OTA publica sem token, repositorio somente de releases, migracao automatica do repositorio privado antigo e correcoes da auditoria.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.23.apk",
+            "size": 825991,
+            "downloads": 3,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v26/Universal-EQ-2.2.23.apk"
+          },
+          {
+            "name": "universal-eq-update.json",
+            "size": 401,
+            "downloads": 3,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v26/universal-eq-update.json"
+          },
+          {
+            "name": "update.json",
+            "size": 401,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v26/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "universal-eq-v25",
+        "name": "Universal EQ 2.2.22",
+        "published": "2026-11-21T16:58:29Z",
+        "prerelease": false,
+        "body": "Atualizacao OTA publica: APK sem token, repositorio somente de releases e correcoes da auditoria completa.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.22.apk",
+            "size": 825819,
+            "downloads": 2,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v25/Universal-EQ-2.2.22.apk"
+          },
+          {
+            "name": "universal-eq-update.json",
+            "size": 376,
+            "downloads": 2,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v25/universal-eq-update.json"
+          },
+          {
+            "name": "update.json",
+            "size": 376,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v25/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "rta31-v6",
+        "name": "RTA 31 1.1.4",
+        "published": "2026-11-21T18:39:58Z",
+        "prerelease": false,
+        "body": "Botao Procurar atualizacoes no menu; verificacao automatica a cada abertura.",
+        "assets": [
+          {
+            "name": "RTA31-1.1.4.apk",
+            "size": 360348,
+            "downloads": 1,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/rta31-v6/RTA31-1.1.4.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 308,
+            "downloads": 3,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/rta31-v6/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "rta31-v5",
+        "name": "RTA 31 1.1.3",
+        "published": "2026-11-21T18:33:11Z",
+        "prerelease": false,
+        "body": "OTA publica: repositorio universal-eq-releases, sem token no APK.",
+        "assets": [
+          {
+            "name": "RTA31-1.1.3.apk",
+            "size": 360244,
+            "downloads": 1,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/rta31-v5/RTA31-1.1.3.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 297,
+            "downloads": 1,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/rta31-v5/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "quieto-v2",
+        "name": "Quieto 1.0.1",
+        "published": "2026-11-21T18:47:43Z",
+        "prerelease": false,
+        "body": "OTA publica com botao Procurar atualizacoes e verificacao automatica a cada abertura.",
+        "assets": [
+          {
+            "name": "Quieto-1.0.1.apk",
+            "size": 2301416,
+            "downloads": 1,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/quieto-v2/Quieto-1.0.1.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 319,
+            "downloads": 2,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/quieto-v2/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "qrstudio-v3",
+        "name": "QR Studio 1.0.2",
+        "published": "2026-11-21T18:53:24Z",
+        "prerelease": false,
+        "body": "Botao Procurar atualizacoes, verificacao a cada abertura e textos de privacidade atualizados.",
+        "assets": [
+          {
+            "name": "QRStudio-1.0.2.apk",
+            "size": 1875204,
+            "downloads": 1,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/qrstudio-v3/QRStudio-1.0.2.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 332,
+            "downloads": 3,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/qrstudio-v3/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "qrstudio-v2",
+        "name": "QR Studio 1.0.1",
+        "published": "2026-11-21T18:48:03Z",
+        "prerelease": false,
+        "body": "OTA publica com botao Procurar atualizacoes e verificacao automatica a cada abertura.",
+        "assets": [
+          {
+            "name": "QRStudio-1.0.1.apk",
+            "size": 1875200,
+            "downloads": 1,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/qrstudio-v2/QRStudio-1.0.1.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 324,
+            "downloads": 1,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/qrstudio-v2/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "nfsweb-v26",
+        "name": "NFS Web 3.6",
+        "published": "2026-11-26T00:08:31Z",
+        "prerelease": false,
+        "body": "Full pad pass-through (bind in-game); perf pass: non-game traffic off, 2x internal resolution, MSAA off.",
+        "assets": [
+          {
+            "name": "NFS-Web-3.6-arm64.apk",
+            "size": 96041283,
+            "downloads": 1,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v26/NFS-Web-3.6-arm64.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 438,
+            "downloads": 1,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v26/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "nfsweb-v25",
+        "name": "NFS Web 3.5",
+        "published": "2026-11-25T23:53:54Z",
+        "prerelease": false,
+        "body": "Binder uses the game's own key function (window.__nfsKey) - the same path as the on-screen touch controls - instead of DOM key events.",
+        "assets": [
+          {
+            "name": "NFS-Web-3.5-arm64.apk",
+            "size": 96041815,
+            "downloads": 2,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v25/NFS-Web-3.5-arm64.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 405,
+            "downloads": 2,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v25/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "nfsweb-v24",
+        "name": "NFS Web 3.4",
+        "published": "2026-11-25T23:50:09Z",
+        "prerelease": false,
+        "body": "Pad buttons masked in the page (axes kept), so only the binder's keys act; Start = pause by default; action+key toast and live controller readout.",
+        "assets": [
+          {
+            "name": "NFS-Web-3.4-arm64.apk",
+            "size": 96041087,
+            "downloads": 2,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v24/NFS-Web-3.4-arm64.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 420,
+            "downloads": 2,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v24/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "nfsweb-v22",
+        "name": "NFS Web 3.2",
+        "published": "2026-11-25T23:41:50Z",
+        "prerelease": false,
+        "body": "Binder: pump keys from inside the page (inline script) so they reach the games' own listeners.",
+        "assets": [
+          {
+            "name": "NFS-Web-3.2-arm64.apk",
+            "size": 96040175,
+            "downloads": 2,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v22/NFS-Web-3.2-arm64.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 409,
+            "downloads": 2,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v22/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "nfsweb-v21",
+        "name": "NFS Web 3.1",
+        "published": "2026-11-25T23:34:48Z",
+        "prerelease": false,
+        "body": "Binder: dispatch key events in the page realm (page.KeyboardEvent + page.dispatchEvent) so the games actually see them. Launcher shows build; Controller shows live pad input.",
+        "assets": [
+          {
+            "name": "NFS-Web-3.1-arm64.apk",
+            "size": 96040235,
+            "downloads": 2,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v21/NFS-Web-3.1-arm64.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 445,
+            "downloads": 3,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v21/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "nfsweb-v19",
+        "name": "NFS Web 2.9",
+        "published": "2026-11-25T21:37:38Z",
+        "prerelease": false,
+        "body": "Binder diagnostics + forced extension update: first bind shows a Binder: toast, DOM path used when the page polls, Gecko key fallback otherwise.",
+        "assets": [
+          {
+            "name": "NFS-Web-2.9-arm64.apk",
+            "size": 96039791,
+            "downloads": 2,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v19/NFS-Web-2.9-arm64.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 497,
+            "downloads": 2,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v19/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "nfsweb-v18",
+        "name": "NFS Web 2.8",
+        "published": "2026-11-25T21:33:23Z",
+        "prerelease": false,
+        "body": "Custom controller binds fixed: binder keys are delivered to the page as DOM key events via the app server (long-poll), so they reach the game.",
+        "assets": [
+          {
+            "name": "NFS-Web-2.8-arm64.apk",
+            "size": 96039755,
+            "downloads": 2,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v18/NFS-Web-2.8-arm64.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 405,
+            "downloads": 2,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v18/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "nfsweb-v17",
+        "name": "NFS Web 2.7",
+        "published": "2026-11-25T21:28:23Z",
+        "prerelease": false,
+        "body": "Background downloads: foreground service + progress notification + wake lock, session kept active, page told it stays visible.",
+        "assets": [
+          {
+            "name": "NFS-Web-2.7-arm64.apk",
+            "size": 96037947,
+            "downloads": 2,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v17/NFS-Web-2.7-arm64.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 434,
+            "downloads": 2,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v17/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "nfsweb-v16",
+        "name": "NFS Web 2.6",
+        "published": "2026-11-25T21:26:19Z",
+        "prerelease": false,
+        "body": "Launcher fits the screen in landscape: game cards in one row, compact header and controls, wrapping/ellipsized text.",
+        "assets": [
+          {
+            "name": "NFS-Web-2.6-arm64.apk",
+            "size": 96036283,
+            "downloads": 2,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v16/NFS-Web-2.6-arm64.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 375,
+            "downloads": 2,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v16/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "nfsweb-v15",
+        "name": "NFS Web 2.5",
+        "published": "2026-11-25T21:24:21Z",
+        "prerelease": false,
+        "body": "Controller fixes: pads setting forced on before the page reads it; start waits for the browser to expose the pad; native stick/trigger->keys fallback if no pad is exposed in 4s.",
+        "assets": [
+          {
+            "name": "NFS-Web-2.5-arm64.apk",
+            "size": 96036495,
+            "downloads": 1,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v15/NFS-Web-2.5-arm64.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 459,
+            "downloads": 1,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v15/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "nfsweb-v14",
+        "name": "NFS Web 2.4",
+        "published": "2026-11-25T21:21:11Z",
+        "prerelease": false,
+        "body": "2.4 (versionCode 14): back returns to the launcher so another game can be started; no live-site fallback (which caused a second download under a different origin); UI fitted to the screen (scrollable launcher, wrapping labels, scrollable update notes).",
+        "assets": [
+          {
+            "name": "NFS-Web-2.4-arm64.apk",
+            "size": 96035971,
+            "downloads": 1,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v14/NFS-Web-2.4-arm64.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 523,
+            "downloads": 1,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v14/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "nfsweb-v13",
+        "name": "NFS Web 2.3",
+        "published": "2026-11-25T21:18:42Z",
+        "prerelease": false,
+        "body": "NFS Web 2.3 (versionCode 13). Native-only UI, controller-aware start, download progress. OTA manifest: update.json",
+        "assets": [
+          {
+            "name": "NFS-Web-2.3-arm64.apk",
+            "size": 96035795,
+            "downloads": 2,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v13/NFS-Web-2.3-arm64.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 461,
+            "downloads": 2,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v13/update.json"
+          }
+        ]
+      }
+    ],
+    "universal-eq": [
+      {
+        "tag": "v15",
+        "name": "Universal EQ 2.2.12",
+        "published": "2026-11-19T16:42:25Z",
+        "prerelease": false,
+        "body": "Tema: o modo Sistema agora mostra AUTO no lugar da engrenagem, com a mesma fonte do AUTO GAIN. O quadrado do tema fica sempre aceso indicando o tema atual.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.12.apk",
+            "size": 1061298,
+            "downloads": 1,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/v15/Universal-EQ-2.2.12.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 357,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/v15/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "v14",
+        "name": "Universal EQ 2.2.11",
+        "published": "2026-11-19T16:39:15Z",
+        "prerelease": false,
+        "body": "Botao de compensacao agora mostra AUTO GAIN em duas linhas, mantendo o mesmo quadrado de 44x44.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.11.apk",
+            "size": 1061474,
+            "downloads": 1,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/v14/Universal-EQ-2.2.11.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 297,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/v14/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "v13",
+        "name": "Universal EQ 2.2.10",
+        "published": "2026-11-19T16:36:51Z",
+        "prerelease": false,
+        "body": "Checagem automatica de atualizacao na abertura e modal global com aviso, notas da versao e botao Atualizar/Instalar com progresso.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.10.apk",
+            "size": 1061382,
+            "downloads": 0,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/v13/Universal-EQ-2.2.10.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 332,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/v13/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "v12",
+        "name": "Universal EQ 2.2.9",
+        "published": "2026-11-19T16:31:02Z",
+        "prerelease": false,
+        "body": "Corrige os perfis por album: ao trocar para uma midia sem perfil, o EQ vira uma sessao e o autosave nao sobrescreve mais o perfil do album anterior.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.9.apk",
+            "size": 1060346,
+            "downloads": 0,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/v12/Universal-EQ-2.2.9.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 348,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/v12/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "v11",
+        "name": "Universal EQ 2.2.8",
+        "published": "2026-11-19T06:03:08Z",
+        "prerelease": false,
+        "body": "Animacoes em todas as mudancas discretas: rotulos do botao de atualizacao, tema, AUTO, Tocando agora, DAC, presets, bandas PEQ e passos do guia. Respeita reduzir movimento.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.8.apk",
+            "size": 1060246,
+            "downloads": 0,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/v11/Universal-EQ-2.2.8.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 372,
+            "downloads": 3,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/v11/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "v10",
+        "name": "Universal EQ 2.2.7",
+        "published": "2026-11-19T06:00:28Z",
+        "prerelease": false,
+        "body": "Animacoes em todas as mudancas de estado: botao de atualizacao, tema, AUTO, Tocando agora, DAC, lista de presets, bandas PEQ e passos do guia. OTA com toasts e barra de progresso.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.7.apk",
+            "size": 1060186,
+            "downloads": 0,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/v10/Universal-EQ-2.2.7.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 379,
+            "downloads": 1,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/v10/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "v9",
+        "name": "Universal EQ 2.2.6",
+        "published": "2026-11-19T05:45:16Z",
+        "prerelease": false,
+        "body": "OTA com feedback: toasts de verificacao, atualizacao, download e instalacao; botao vira barra de progresso durante o download. Corrige a abertura das permissoes de instalacao.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.6.apk",
+            "size": 1059166,
+            "downloads": 1,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/v9/Universal-EQ-2.2.6.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 374,
+            "downloads": 5,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/v9/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "v8",
+        "name": "Universal EQ 2.2.5",
+        "published": "2026-11-19T04:49:29Z",
+        "prerelease": false,
+        "body": "Guia atualizado para a nova aba Info: AUTO e reforco na mesma linha, I de audio, Tocando agora com botoes de icone, DAC atual com Salvar, tema ciclico, atualizacao em um botao e ajuda.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.5.apk",
+            "size": 1058210,
+            "downloads": 0,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/v8/Universal-EQ-2.2.5.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 383,
+            "downloads": 8,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/v8/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "v7",
+        "name": "Universal EQ 2.2.4",
+        "published": "2026-11-19T04:45:35Z",
+        "prerelease": false,
+        "body": "Info compacta: AUTO, reforco, tema, I e ? na mesma linha; DAC atual em uma linha com Salvar; Tocando agora de volta com botoes de icone; atualizacao em um unico botao Verificar/Instalar.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.4.apk",
+            "size": 1058006,
+            "downloads": 0,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/v7/Universal-EQ-2.2.4.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 385,
+            "downloads": 2,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/v7/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "v6",
+        "name": "Universal EQ 2.2.3",
+        "published": "2026-11-19T04:36:55Z",
+        "prerelease": false,
+        "body": "AUTO vira um botao quadrado e agora compensa de verdade: abaixa o ganho quando o EQ reforca e sobe quando o EQ corta. Remove a logica que so aumentava o volume.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.3.apk",
+            "size": 1059230,
+            "downloads": 0,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/v6/Universal-EQ-2.2.3.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 359,
+            "downloads": 1,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/v6/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "v5",
+        "name": "Universal EQ 2.2.2",
+        "published": "2026-11-19T04:29:55Z",
+        "prerelease": false,
+        "body": "Novo layout da aba Info: compensação e reforço na mesma linha, ações quadradas e tema em um único botão. Remove o cartão Tocando agora.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.2.apk",
+            "size": 1059322,
+            "downloads": 0,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/v5/Universal-EQ-2.2.2.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 342,
+            "downloads": 3,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/v5/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "v4",
+        "name": "Universal EQ 2.2.1",
+        "published": "2026-11-19T04:17:14Z",
+        "prerelease": false,
+        "body": "Primeira versão OTA do Universal EQ. Atualizações passam a funcionar sem configuração no aparelho.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.1.apk",
+            "size": 1060234,
+            "downloads": 1,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/v4/Universal-EQ-2.2.1.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 302,
+            "downloads": 5,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/v4/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "universal-eq-v29",
+        "name": "Universal EQ 2.2.26",
+        "published": "2026-11-21T17:48:01Z",
+        "prerelease": false,
+        "body": "Limpeza da ponte USB bruta sem uso; perfis de DAC USB mantidos.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.26.apk",
+            "size": 821559,
+            "downloads": 0,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v29/Universal-EQ-2.2.26.apk"
+          },
+          {
+            "name": "universal-eq-update.json",
+            "size": 361,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v29/universal-eq-update.json"
+          },
+          {
+            "name": "update.json",
+            "size": 361,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v29/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "universal-eq-v28",
+        "name": "Universal EQ 2.2.25",
+        "published": "2026-11-21T17:37:20Z",
+        "prerelease": false,
+        "body": "Ajuste visual dos pontos das bandas parametricas ativas.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.25.apk",
+            "size": 825915,
+            "downloads": 0,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v28/Universal-EQ-2.2.25.apk"
+          },
+          {
+            "name": "universal-eq-update.json",
+            "size": 387,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v28/universal-eq-update.json"
+          },
+          {
+            "name": "update.json",
+            "size": 387,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v28/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "universal-eq-v27",
+        "name": "Universal EQ 2.2.24",
+        "published": "2026-11-21T17:06:27Z",
+        "prerelease": false,
+        "body": "Migracao OTA: APK publico sem token; atualize para apontar ao repositorio universal-eq-releases.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.24.apk",
+            "size": 825919,
+            "downloads": 1,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v27/Universal-EQ-2.2.24.apk"
+          },
+          {
+            "name": "universal-eq-update.json",
+            "size": 404,
+            "downloads": 1,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v27/universal-eq-update.json"
+          },
+          {
+            "name": "update.json",
+            "size": 404,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v27/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "universal-eq-v26",
+        "name": "Universal EQ 2.2.23",
+        "published": "2026-11-21T17:03:39Z",
+        "prerelease": false,
+        "body": "Migracao OTA: APK publico sem token; atualize para apontar ao repositorio universal-eq-releases.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.23.apk",
+            "size": 825991,
+            "downloads": 0,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v26/Universal-EQ-2.2.23.apk"
+          },
+          {
+            "name": "universal-eq-update.json",
+            "size": 401,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v26/universal-eq-update.json"
+          },
+          {
+            "name": "update.json",
+            "size": 401,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v26/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "universal-eq-v25",
+        "name": "Universal EQ 2.2.22",
+        "published": "2026-11-21T16:58:52Z",
+        "prerelease": false,
+        "body": "Migracao OTA: APK publico sem token; atualize para apontar ao repositorio universal-eq-releases.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.22.apk",
+            "size": 825819,
+            "downloads": 0,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v25/Universal-EQ-2.2.22.apk"
+          },
+          {
+            "name": "universal-eq-update.json",
+            "size": 376,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v25/universal-eq-update.json"
+          },
+          {
+            "name": "update.json",
+            "size": 376,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v25/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "universal-eq-v24",
+        "name": "Universal EQ 2.2.21",
+        "published": "2026-11-21T16:45:39Z",
+        "prerelease": false,
+        "body": "Auditoria completa: APK release nao-debuggable, persistencia/autosave robustos, A/B e undo sem corromper presets, matching de midia, guia desktop, PEQ por teclado, DSP por sample rate, preamp e auto gain, guarda API 28, backup sem token e wrapper verificado.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.21.apk",
+            "size": 826027,
+            "downloads": 1,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v24/Universal-EQ-2.2.21.apk"
+          },
+          {
+            "name": "universal-eq-update.json",
+            "size": 528,
+            "downloads": 2,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v24/universal-eq-update.json"
+          },
+          {
+            "name": "update.json",
+            "size": 528,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v24/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "universal-eq-v23",
+        "name": "Universal EQ 2.2.20",
+        "published": "2026-11-21T15:43:04Z",
+        "prerelease": false,
+        "body": "Remove todos os presets de fabrica. A biblioteca agora mostra apenas os presets do usuario.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.20.apk",
+            "size": 1062066,
+            "downloads": 1,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v23/Universal-EQ-2.2.20.apk"
+          },
+          {
+            "name": "universal-eq-update.json",
+            "size": 361,
+            "downloads": 3,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v23/universal-eq-update.json"
+          },
+          {
+            "name": "update.json",
+            "size": 361,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v23/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "universal-eq-v22",
+        "name": "Universal EQ 2.2.19",
+        "published": "2026-11-21T15:39:27Z",
+        "prerelease": false,
+        "body": "Remove o botao Bypass e toda a logica associada. O EQ do sistema sempre aplica o preset atual.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.19.apk",
+            "size": 1063222,
+            "downloads": 0,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v22/Universal-EQ-2.2.19.apk"
+          },
+          {
+            "name": "universal-eq-update.json",
+            "size": 364,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v22/universal-eq-update.json"
+          },
+          {
+            "name": "update.json",
+            "size": 364,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v22/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "universal-eq-v21",
+        "name": "Universal EQ 2.2.18",
+        "published": "2026-11-21T15:36:25Z",
+        "prerelease": false,
+        "body": "Biblioteca com Remover todos os presets. Recall flexivel vira sessao provisoria; salvar cria perfil exato e um perfil exato tem prioridade sobre um parecido.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.18.apk",
+            "size": 1063546,
+            "downloads": 0,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v21/Universal-EQ-2.2.18.apk"
+          },
+          {
+            "name": "universal-eq-update.json",
+            "size": 427,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v21/universal-eq-update.json"
+          },
+          {
+            "name": "update.json",
+            "size": 427,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v21/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "universal-eq-v20",
+        "name": "Universal EQ 2.2.17",
+        "published": "2026-11-21T15:34:46Z",
+        "prerelease": false,
+        "body": "Biblioteca: botao Remover todos os presets. Matching: recall continua flexivel, mas salvar so atualiza perfil com midia exata; versoes equivalentes criam um perfil exato novo.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.17.apk",
+            "size": 1063518,
+            "downloads": 0,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v20/Universal-EQ-2.2.17.apk"
+          },
+          {
+            "name": "universal-eq-update.json",
+            "size": 445,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v20/universal-eq-update.json"
+          },
+          {
+            "name": "update.json",
+            "size": 445,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v20/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "universal-eq-v19",
+        "name": "Universal EQ 2.2.16",
+        "published": "2026-11-21T15:28:10Z",
+        "prerelease": false,
+        "body": "O botao de atualizacao agora se chama Buscar atualizacoes; ao encontrar versao nova ele vira Instalar.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.16.apk",
+            "size": 1062842,
+            "downloads": 1,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v19/Universal-EQ-2.2.16.apk"
+          },
+          {
+            "name": "universal-eq-update.json",
+            "size": 372,
+            "downloads": 1,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v19/universal-eq-update.json"
+          },
+          {
+            "name": "update.json",
+            "size": 372,
+            "downloads": 1,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v19/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "universal-eq-v18",
+        "name": "Universal EQ 2.2.15",
+        "published": "2026-11-21T15:25:54Z",
+        "prerelease": false,
+        "body": "Ajuste no matching de albuns: titulos que sao apenas um ano (ex.: 1989) nao sao mais esvaziados; recalls e deduplicacao continuam funcionando.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.15.apk",
+            "size": 1062814,
+            "downloads": 0,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v18/Universal-EQ-2.2.15.apk"
+          },
+          {
+            "name": "universal-eq-update.json",
+            "size": 412,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v18/universal-eq-update.json"
+          },
+          {
+            "name": "update.json",
+            "size": 412,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v18/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "universal-eq-v17",
+        "name": "Universal EQ 2.2.14",
+        "published": "2026-11-21T15:24:11Z",
+        "prerelease": false,
+        "body": "Perfis por album: matching flexivel (acentos, edicoes, remaster, feat, anos) e salvar de novo atualiza o perfil existente em vez de criar duplicado.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.14.apk",
+            "size": 1062810,
+            "downloads": 0,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v17/Universal-EQ-2.2.14.apk"
+          },
+          {
+            "name": "universal-eq-update.json",
+            "size": 418,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v17/universal-eq-update.json"
+          },
+          {
+            "name": "update.json",
+            "size": 418,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v17/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "universal-eq-v16",
+        "name": "Universal EQ 2.2.13",
+        "published": "2026-11-19T16:54:27Z",
+        "prerelease": false,
+        "body": "OTA em repo compartilhado: o app lista os releases e aceita apenas tags universal-eq-v e o manifesto universal-eq-update.json, ignorando releases de outros apps.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.13.apk",
+            "size": 1141370,
+            "downloads": 0,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v16/Universal-EQ-2.2.13.apk"
+          },
+          {
+            "name": "universal-eq-update.json",
+            "size": 431,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v16/universal-eq-update.json"
+          },
+          {
+            "name": "update.json",
+            "size": 431,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/universal-eq-v16/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "rta31-v6",
+        "name": "RTA 31 1.1.4",
+        "published": "2026-11-21T18:40:06Z",
+        "prerelease": false,
+        "body": "Botao Procurar atualizacoes no menu; verificacao automatica a cada abertura.",
+        "assets": [
+          {
+            "name": "RTA31-1.1.4.apk",
+            "size": 360348,
+            "downloads": 0,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/rta31-v6/RTA31-1.1.4.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 308,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/rta31-v6/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "rta31-v5",
+        "name": "RTA 31 1.1.3",
+        "published": "2026-11-21T18:33:20Z",
+        "prerelease": false,
+        "body": "OTA publica: repositorio universal-eq-releases, sem token no APK.",
+        "assets": [
+          {
+            "name": "RTA31-1.1.3.apk",
+            "size": 360244,
+            "downloads": 0,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/rta31-v5/RTA31-1.1.3.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 297,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/rta31-v5/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "rta31-v4",
+        "name": "RTA 31 1.1.2",
+        "published": "2026-11-19T17:30:14Z",
+        "prerelease": false,
+        "body": "• Verificação automática de atualizações ao abrir o app\n• Modal com changelog e botão Instalar\n• Download verificado (SHA-256, pacote e assinatura)",
+        "assets": [
+          {
+            "name": "RTA31-1.1.2.apk",
+            "size": 360516,
+            "downloads": 1,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/rta31-v4/RTA31-1.1.2.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 395,
+            "downloads": 12,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/rta31-v4/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "rta31-v3",
+        "name": "RTA 31 1.1.1",
+        "published": "2026-11-19T17:13:27Z",
+        "prerelease": false,
+        "body": "Atualizacao inicial do OTA do RTA 31.",
+        "assets": [
+          {
+            "name": "RTA31-1.1.1.apk",
+            "size": 360304,
+            "downloads": 1,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/rta31-v3/RTA31-1.1.1.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 269,
+            "downloads": 1,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq/releases/download/rta31-v3/update.json"
+          }
+        ]
+      }
+    ]
+  }
+}
