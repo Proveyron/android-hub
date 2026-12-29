@@ -38,14 +38,14 @@ export const appConfigs: AppConfig[] = [
     packageName: 'com.leanhome.mirror',
     tagline: 'Espelhamento de tela em 1080p60 com baixa latência do celular para a TV Android.',
     description:
-      'O LeanMirror espelha a tela e o áudio de um celular Android para uma TV Android pela Wi-Fi local — sem Miracast, sem dongle e sem internet para transmitir. Um único APK universal roda nos dois lados: a TV mantém um receptor ativo em segundo plano que abre sozinho quando o celular conecta, e o celular envia a tela no modo Filme (sincronia A/V pelo relógio de áudio) ou no modo Jogo (menor latência). O controle remoto, air mouse ou teclado da TV controla o celular, e as atualizações chegam pelo próprio app via GitHub Releases.',
+      'O LeanMirror espelha a tela e o áudio de um celular Android para uma TV Android pela Wi-Fi local — sem Miracast, sem dongle e sem internet para transmitir. Um único APK universal roda nos dois lados: a TV mantém um receptor ativo em segundo plano que abre sozinho quando o celular conecta, e o celular envia a tela no modo Filme (sincronia A/V pelo relógio de áudio) ou no modo Jogo (menor latência). O controle remoto, air mouse ou teclado da TV pode controlar o celular (acessibilidade opcional ativada nas Configurações do Android, sem ADB/root), e as atualizações chegam pelo próprio app via GitHub Releases.',
     features: [
       'Espelhamento H.264 em 1080p60, VBR de 8 a 50 Mbps',
       'Modo Filme (sincronia A/V) e modo Jogo (baixa latência)',
       'Rotação retrato/paisagem com recorte de VirtualDisplay fixo',
-      'Áudio só na TV com o helper ADB opcional; o volume de mídia do celular nunca é alterado',
-      'Controle por controle remoto, air mouse e teclado da TV (toque, arrastar, QWERTY)',
-      'Receptor sempre ativo na TV, modo roteador 5G e bloco rápido nas Configurações Rápidas',
+      'Áudio só na TV com mudo automático do celular; o volume de mídia nunca é alterado',
+      'Controle pela TV, air mouse e teclado (acessibilidade opcional ativada nas Configurações)',
+      'Receptor sempre ativo na TV e bloco rápido nas Configurações Rápidas',
       'Atualizações OTA pelo próprio app via GitHub Releases',
     ],
     category: 'Utilitários',
