@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
-import { AudioLines, Car, PhoneOff, QrCode, SlidersHorizontal } from 'lucide-react';
+import { AudioLines, Car, Cast, PhoneOff, QrCode, SlidersHorizontal } from 'lucide-react';
 
 const iconMap: Record<string, LucideIcon> = {
   eq: SlidersHorizontal,
@@ -7,6 +7,7 @@ const iconMap: Record<string, LucideIcon> = {
   quieto: PhoneOff,
   qr: QrCode,
   drift: Car,
+  mirror: Cast,
 };
 
 interface AppIconProps {

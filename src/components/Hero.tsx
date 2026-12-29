@@ -42,9 +42,9 @@ export function Hero({
             </h1>
 
             <p className="mt-5 max-w-xl text-base leading-relaxed text-gray-400 sm:text-lg">
-              Android apps built by Lucas Silva — equalizers, analyzers, privacy tools and games.
-              Pick the latest build or go back to any version; every file comes straight from
-              GitHub Releases.
+              Android apps built by Lucas Silva — screen mirroring, equalizers, analyzers, privacy
+              tools and games. Pick the latest build or go back to any version; every file comes
+              straight from GitHub Releases.
             </p>
 
             <div className="mt-7 flex flex-wrap gap-3">

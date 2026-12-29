@@ -11,7 +11,7 @@ import { writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
-const RELEASE_REPOS = ['universal-eq-releases', 'universal-eq'];
+const RELEASE_REPOS = ['universal-eq-releases', 'universal-eq', 'LeanMirror'];
 const OWNER = 'Proveyron';
 
 const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;

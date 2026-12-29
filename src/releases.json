@@ -1,8 +1,128 @@
 {
-  "generatedAt": "2026-11-29T00:01:49.019Z",
+  "generatedAt": "2026-12-29T16:15:44.020Z",
   "owner": "Proveyron",
   "repos": {
     "universal-eq-releases": [
+      {
+        "tag": "universal-eq-v33",
+        "name": "Universal EQ 2.2.30",
+        "published": "2026-12-15T21:21:42Z",
+        "prerelease": false,
+        "body": "Sem notificacao: o EQ agora roda sem servico em primeiro plano e sem nenhuma notificacao, tanto com o app aberto quanto em segundo plano. Para manter o EQ ativo com o app fechado, o acesso as notificacoes (usado em Tocando agora) mantem o processo vivo de forma silenciosa.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.30.apk",
+            "size": 822171,
+            "downloads": 2,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v33/Universal-EQ-2.2.30.apk"
+          },
+          {
+            "name": "universal-eq-update.json",
+            "size": 543,
+            "downloads": 10,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v33/universal-eq-update.json"
+          },
+          {
+            "name": "update.json",
+            "size": 543,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v33/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "universal-eq-v32",
+        "name": "Universal EQ 2.2.29",
+        "published": "2026-12-15T14:29:39Z",
+        "prerelease": false,
+        "body": "Tocando agora: os controles de perfis automaticos e de ativar EQ ao tocar midia viraram botoes quadrados (PERF AUTO e AUTO ON) a direita do titulo, no mesmo estilo do AUTO GAIN.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.29.apk",
+            "size": 825263,
+            "downloads": 2,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v32/Universal-EQ-2.2.29.apk"
+          },
+          {
+            "name": "universal-eq-update.json",
+            "size": 447,
+            "downloads": 2,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v32/universal-eq-update.json"
+          },
+          {
+            "name": "update.json",
+            "size": 447,
+            "downloads": 1,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v32/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "universal-eq-v31",
+        "name": "Universal EQ 2.2.28",
+        "published": "2026-12-15T14:24:26Z",
+        "prerelease": false,
+        "body": "Ativar EQ ao tocar midia: nova opcao em Tocando agora que liga o EQ do sistema assim que uma midia comeca a tocar, mesmo com o app fechado (requer acesso as notificacoes). O atalho rapido agora apenas liga/desliga o EQ, sem abrir o app.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.28.apk",
+            "size": 825371,
+            "downloads": 2,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v31/Universal-EQ-2.2.28.apk"
+          },
+          {
+            "name": "universal-eq-update.json",
+            "size": 506,
+            "downloads": 2,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v31/universal-eq-update.json"
+          },
+          {
+            "name": "update.json",
+            "size": 506,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v31/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "universal-eq-v30",
+        "name": "Universal EQ 2.2.27",
+        "published": "2026-12-11T03:30:44Z",
+        "prerelease": false,
+        "body": "Perfis automaticos: nova opcao para desligar o carregamento automatico de perfis por album, faixa ou artista. Um preset escolhido manualmente (sem vinculo com midia) nao e mais substituido automaticamente; use Retomar automatico para reativar.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.27.apk",
+            "size": 822311,
+            "downloads": 2,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v30/Universal-EQ-2.2.27.apk"
+          },
+          {
+            "name": "universal-eq-update.json",
+            "size": 513,
+            "downloads": 4,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v30/universal-eq-update.json"
+          },
+          {
+            "name": "update.json",
+            "size": 513,
+            "downloads": 1,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v30/update.json"
+          }
+        ]
+      },
       {
         "tag": "universal-eq-v29",
         "name": "Universal EQ 2.2.26",
@@ -13,14 +133,14 @@
           {
             "name": "Universal-EQ-2.2.26.apk",
             "size": 821559,
-            "downloads": 1,
+            "downloads": 2,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v29/Universal-EQ-2.2.26.apk"
           },
           {
             "name": "universal-eq-update.json",
             "size": 361,
-            "downloads": 14,
+            "downloads": 24,
             "contentType": "application/json",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v29/universal-eq-update.json"
           },
@@ -73,7 +193,7 @@
           {
             "name": "Universal-EQ-2.2.24.apk",
             "size": 825919,
-            "downloads": 5,
+            "downloads": 6,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v27/Universal-EQ-2.2.24.apk"
           },
@@ -154,6 +274,75 @@
         ]
       },
       {
+        "tag": "rta31-v9",
+        "name": "RTA 31 1.1.7",
+        "published": "2026-12-02T22:20:52Z",
+        "prerelease": false,
+        "body": "• Verificação de atualizações agora usa as tags do repositório (mais confiável em repositório compartilhado)\n• Alerta da Curva mostra a frequência exata do pico (FFT)\n• O aviso de versão atual mostra a versão instalada",
+        "assets": [
+          {
+            "name": "RTA31-1.1.7.apk",
+            "size": 361892,
+            "downloads": 3,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/rta31-v9/RTA31-1.1.7.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 470,
+            "downloads": 4,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/rta31-v9/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "rta31-v8",
+        "name": "RTA 31 1.1.6",
+        "published": "2026-12-02T18:52:56Z",
+        "prerelease": false,
+        "body": "• Alerta da Curva mostra a frequência exata do pico (FFT), não o centro de 1/3 de oitava\n• Marcador e popup do alerta posicionados na frequência exata",
+        "assets": [
+          {
+            "name": "RTA31-1.1.6.apk",
+            "size": 361468,
+            "downloads": 2,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/rta31-v8/RTA31-1.1.6.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 392,
+            "downloads": 2,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/rta31-v8/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "rta31-v7",
+        "name": "RTA 31 1.1.5",
+        "published": "2026-12-02T18:35:08Z",
+        "prerelease": false,
+        "body": "• Curva agora usa a resolução completa do espectro (128 bandas), sem se limitar às 31 barras\n• Ajuste de Resposta (Rápida/Média/Devagar) também suaviza a curva\n• Espectrograma mantém todas as bandas de frequência",
+        "assets": [
+          {
+            "name": "RTA31-1.1.5.apk",
+            "size": 360772,
+            "downloads": 3,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/rta31-v7/RTA31-1.1.5.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 462,
+            "downloads": 2,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/rta31-v7/update.json"
+          }
+        ]
+      },
+      {
         "tag": "rta31-v6",
         "name": "RTA 31 1.1.4",
         "published": "2026-11-21T18:39:58Z",
@@ -163,14 +352,14 @@
           {
             "name": "RTA31-1.1.4.apk",
             "size": 360348,
-            "downloads": 1,
+            "downloads": 3,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/rta31-v6/RTA31-1.1.4.apk"
           },
           {
             "name": "update.json",
             "size": 308,
-            "downloads": 3,
+            "downloads": 4,
             "contentType": "application/json",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/rta31-v6/update.json"
           }
@@ -209,14 +398,14 @@
           {
             "name": "Quieto-1.0.1.apk",
             "size": 2301416,
-            "downloads": 1,
+            "downloads": 2,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/quieto-v2/Quieto-1.0.1.apk"
           },
           {
             "name": "update.json",
             "size": 319,
-            "downloads": 2,
+            "downloads": 3,
             "contentType": "application/json",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/quieto-v2/update.json"
           }
@@ -232,14 +421,14 @@
           {
             "name": "QRStudio-1.0.2.apk",
             "size": 1875204,
-            "downloads": 1,
+            "downloads": 2,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/qrstudio-v3/QRStudio-1.0.2.apk"
           },
           {
             "name": "update.json",
             "size": 332,
-            "downloads": 3,
+            "downloads": 4,
             "contentType": "application/json",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/qrstudio-v3/update.json"
           }
@@ -278,14 +467,14 @@
           {
             "name": "NFS-Web-3.6-arm64.apk",
             "size": 96041283,
-            "downloads": 1,
+            "downloads": 2,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v26/NFS-Web-3.6-arm64.apk"
           },
           {
             "name": "update.json",
             "size": 438,
-            "downloads": 1,
+            "downloads": 2,
             "contentType": "application/json",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v26/update.json"
           }
@@ -541,6 +730,29 @@
             "downloads": 2,
             "contentType": "application/json",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v13/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "leanmirror-v4",
+        "name": "LeanMirror 3.0.1",
+        "published": "2026-12-29T16:14:15Z",
+        "prerelease": false,
+        "body": "## LeanMirror 3.0.1\n\nAdds **in-app OTA updates** to the universal phone + TV app.\n\n- Silent update check on launch (skipped while casting) plus a **Check for updates** button in the phone Cast tab and TV Transmitir tab.\n- Same release contract as RTA 31 and Universal EQ: public OTA repository `Proveyron/universal-eq-releases`, tags `leanmirror-v<versionCode>`, `update.json` + APK assets.\n- Verifies SHA-256, package name, `versionCode` and signing certificate before opening Android's installer. \"Not now\" remembers the dismissed version.\n- No token is embedded; checks and downloads are anonymous.\n\nExisting 3.0 installs need this APK installed once manually (3.0 has no updater); every later version can update from inside the app.\n\n### Assets\n- `LeanMirror-3.0.1-universal.apk` — same APK for the TV box and the phone.\n- `LeanMirrorAudioHelper.jar` — optional ADB helper daemon for audio-on-TV-only and 5G hotspot control.",
+        "assets": [
+          {
+            "name": "LeanMirror-3.0.1-universal.apk",
+            "size": 384168,
+            "downloads": 0,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v4/LeanMirror-3.0.1-universal.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 371,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v4/update.json"
           }
         ]
       }
@@ -1331,6 +1543,54 @@
             "downloads": 1,
             "contentType": "application/json",
             "url": "https://github.com/Proveyron/universal-eq/releases/download/rta31-v3/update.json"
+          }
+        ]
+      }
+    ],
+    "LeanMirror": [
+      {
+        "tag": "v3.0.1",
+        "name": "LeanMirror 3.0.1",
+        "published": "2026-12-29T16:14:36Z",
+        "prerelease": false,
+        "body": "## LeanMirror 3.0.1\n\nAdds **in-app OTA updates** to the universal phone + TV app.\n\n- Silent update check on launch (skipped while casting) plus a **Check for updates** button in the phone Cast tab and TV Transmitir tab.\n- Same release contract as RTA 31 and Universal EQ: public OTA repository `Proveyron/universal-eq-releases`, tags `leanmirror-v<versionCode>`, `update.json` + APK assets.\n- Verifies SHA-256, package name, `versionCode` and signing certificate before opening Android's installer. \"Not now\" remembers the dismissed version.\n- No token is embedded; checks and downloads are anonymous.\n\nExisting 3.0 installs need this APK installed once manually (3.0 has no updater); every later version can update from inside the app.\n\n### Assets\n- `LeanMirror-3.0.1-universal.apk` — same APK for the TV box and the phone.\n- `LeanMirrorAudioHelper.jar` — optional ADB helper daemon for audio-on-TV-only and 5G hotspot control.",
+        "assets": [
+          {
+            "name": "LeanMirror-3.0.1-universal.apk",
+            "size": 384168,
+            "downloads": 0,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/LeanMirror/releases/download/v3.0.1/LeanMirror-3.0.1-universal.apk"
+          },
+          {
+            "name": "LeanMirrorAudioHelper.jar",
+            "size": 9657,
+            "downloads": 0,
+            "contentType": "application/java-archive",
+            "url": "https://github.com/Proveyron/LeanMirror/releases/download/v3.0.1/LeanMirrorAudioHelper.jar"
+          }
+        ]
+      },
+      {
+        "tag": "v3.0",
+        "name": "LeanMirror 3.0",
+        "published": "2026-12-29T05:57:27Z",
+        "prerelease": false,
+        "body": "## LeanMirror 3.0 — MVP\n\nLow-latency **1080p60** screen mirroring from an Android phone to an Android TV box over local Wi-Fi or the phone's 5G hotspot. One universal APK for both devices (Android 9+).\n\n### Highlights\n\n- **1080p60 H.264** streaming, VBR bitrate steps 8–50 Mbps.\n- **Movie mode** (default, audio-clock A/V sync) and **Game mode** (lowest glass-to-glass latency).\n- **Rotation**: portrait shown whole, landscape fills 16:9 — fixed-VirtualDisplay crop avoids resize glitches.\n- **Audio on the TV only**: helper daemon mutes the phone speaker while casting; phone media volume is never changed. Fallback to `AudioPlaybackCapture` when the helper is not installed.\n- **TV remote / air mouse / keyboard**: taps, click-and-drag, Back/Home/Recents, volume/media keys, QWERTY text input.\n- **Always-on TV receiver**: background foreground service, starts on boot and app updates, opens the receiver automatically when the phone connects.\n- **5G router mode**: phone hotspot + streaming over the same network.\n- **Quick Settings tile** on the phone: start casting without opening the app.\n- English + Português (Brasil) UI. No ads, no telemetry, no logging/diagnostics.\n\n### Assets\n\n- `LeanMirror-3.0-universal.apk` — install this same APK on the **TV box** and on the **phone**.\n- `LeanMirrorAudioHelper.jar` — optional ADB helper daemon for audio-on-TV-only and 5G hotspot control. `scripts\\phone-audio-helper.bat` pushes and starts it (`scripts\\setup-phone.bat` also grants the remote-control permissions).\n\n### Quick start\n\n1. Install the APK on the TV box and on the phone, both connected to the same Wi-Fi.\n2. Open LeanMirror once on the TV box; its receiver service then stays running in the background.\n3. On the phone open **Transmitir**, pick the TV and tap **Iniciar espelhamento**; accept Android's capture prompt.\n4. For TV-only audio, remote control and 5G router mode, run `scripts\\setup-phone.bat <PHONE_SERIAL>` with phone ADB (see the README).\n\n**Note:** the APK is signed with the Android debug keystore (sideloading). DRM-protected apps cannot be captured.",
+        "assets": [
+          {
+            "name": "LeanMirror-3.0-universal.apk",
+            "size": 358940,
+            "downloads": 1,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/LeanMirror/releases/download/v3.0/LeanMirror-3.0-universal.apk"
+          },
+          {
+            "name": "LeanMirrorAudioHelper.jar",
+            "size": 9657,
+            "downloads": 1,
+            "contentType": "application/java-archive",
+            "url": "https://github.com/Proveyron/LeanMirror/releases/download/v3.0/LeanMirrorAudioHelper.jar"
           }
         ]
       }

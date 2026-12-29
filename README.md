@@ -1,28 +1,38 @@
-# Proveyron — Android Hub
+# Proveyron - Android Hub
 
-A download hub for every Android app published under
-[github.com/Proveyron](https://github.com/Proveyron). It lists the latest APK, the
-full version history, real file sizes, real download counts and the release notes
-that were published on GitHub.
+**Live hub: https://proveyron.github.io/android-hub/**
 
-> This started as a Bolt template full of invented apps, versions, screenshots and
-> download counts. All of that is gone: `src/data.ts` is derived from GitHub
-> Releases and `src/apps.config.ts` only contains copy pulled from each app's
-> README/release notes.
+A download hub for the Android apps published under
+[github.com/Proveyron](https://github.com/Proveyron). It lists the latest APK, the full version
+history, real file sizes, real download counts and the release notes published on GitHub. Every
+listed APK uses in-app OTA updates through the public releases-only repository
+`Proveyron/universal-eq-releases`.
 
 ## What is in the hub
 
-| App | Category | Latest | APK repository |
-| --- | --- | --- | --- |
-| Universal EQ | Audio | 2.2.26 | `universal-eq-releases` |
-| RTA 31 | Audio | 1.1.4 | `universal-eq-releases` |
-| Quieto | Utilities | 1.0.1 | `universal-eq-releases` |
-| QR Studio | Utilities | 1.0.2 | `universal-eq-releases` |
-| NFS Web | Gaming | 3.6 (arm64) | `universal-eq-releases` |
-| NFS Collection | Gaming | source only | `nfs-native` |
+| App | Category | Latest | APK / OTA repository | In-app OTA |
+| --- | --- | --- | --- | --- |
+| LeanMirror | Utilities | 3.0.1 | `universal-eq-releases` (`leanmirror-v*`) + `LeanMirror` | yes |
+| Universal EQ | Audio | 2.2.30 | `universal-eq-releases` (`universal-eq-v*`) | yes |
+| RTA 31 | Audio | 1.1.7 | `universal-eq-releases` (`rta31-v*`) | yes |
+| Quieto | Utilities | 1.0.1 | `universal-eq-releases` (`quieto-v*`) | yes |
+| QR Studio | Utilities | 1.0.2 | `universal-eq-releases` (`qrstudio-v*`) | yes |
+| NFS Web | Gaming | 3.6 (arm64) | `universal-eq-releases` (`nfsweb-v*`) | yes |
+| NFS Collection | Gaming | source only | `nfs-native` | — |
 
-Every row is generated. When a new release is published, run the sync script and
-the hub picks it up.
+Every row is generated from GitHub Releases. When a new release is published (including OTA
+releases in `universal-eq-releases`), the scheduled workflow syncs the hub and redeploys it
+automatically; a manual sync is `npm run sync`.
+
+## OTA contract (shared by all apps)
+
+- OTA repository: public `Proveyron/universal-eq-releases` (artifacts only, no source or tokens).
+- Tags: `<app>-v<versionCode>` — `leanmirror-v*`, `universal-eq-v*`, `rta31-v*`, `quieto-v*`,
+  `qrstudio-v*`, `nfsweb-v*`.
+- Assets: the APK plus `update.json` with `package`, `versionCode`, `versionName`, `apk`,
+  `sha256`, `notes`.
+- Each app filters by its own tag prefix and `package`, downloads anonymously, verifies SHA-256,
+  package name, versionCode and signing certificate, then opens Android's installer.
 
 ## Stack
 
@@ -35,7 +45,7 @@ the hub picks it up.
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173
+npm run dev        # http://localhost:5173/android-hub/
 npm run build      # static build in dist/
 npm run typecheck
 npm run lint
@@ -47,13 +57,12 @@ npm run lint
 npm run sync
 ```
 
-`scripts/sync-releases.mjs` reads the repositories listed in `RELEASE_REPOS`
-(currently `universal-eq-releases` and `universal-eq`) and writes
-`src/releases.json`. Point `GITHUB_TOKEN` at a token if you hit the anonymous
-API rate limit:
+`scripts/sync-releases.mjs` reads the repositories listed in `RELEASE_REPOS` (currently
+`universal-eq-releases`, `universal-eq` and `LeanMirror`) and writes `src/releases.json`. Point
+`GITHUB_TOKEN` at a token if you hit the anonymous API rate limit:
 
 ```powershell
-$env:GITHUB_TOKEN = "ghp_..."
+$env:GITHUB_TOKEN = (gh auth token)
 npm run sync
 ```
 
@@ -67,26 +76,26 @@ src/apps.config.ts (name, copy, category, icons)  ->  src/data.ts  ->  UI
 
 For each app in `src/apps.config.ts`:
 
-- `releasesRepos` is searched in order. The first repository wins when the same
-  version exists twice (for example during the OTA repository migration).
+- `releasesRepos` is searched in order. The first repository wins when the same version exists
+  twice (the canonical OTA repository is listed first).
 - `tagPrefixes` filters releases that belong to the app.
 - `apkPattern` selects the APK asset inside a release.
-- The version is read from the APK filename, e.g. `Universal-EQ-2.2.26.apk`.
+- The version is read from the APK filename, e.g. `LeanMirror-3.0.1-universal.apk`.
 - Download counts are GitHub's per-asset counters at sync time.
 - `status` becomes `in-development` automatically when no APK was found.
 
-Version notes are intentionally left in the language they were published in
-(mostly Portuguese).
+Version notes are intentionally left in the language they were published in (mostly Portuguese).
 
 ## Adding an app
 
-1. Publish at least one GitHub Release with an `.apk` asset.
-2. Add an entry to `src/apps.config.ts` (`releasesRepos`, `tagPrefixes`,
-   `apkPattern`, package name, copy, category, icon).
+1. Publish at least one GitHub Release with an `.apk` asset (ideally an OTA release in
+   `universal-eq-releases`).
+2. Add an entry to `src/apps.config.ts` (`releasesRepos`, `tagPrefixes`, `apkPattern`, package
+   name, copy, category, icon).
 3. If the APK comes from a new repository, add it to `RELEASE_REPOS` in
    `scripts/sync-releases.mjs`.
-4. Drop a launcher icon in `public/icons/` and screenshots in `public/shots/`,
-   then reference them from the config.
+4. Drop a launcher icon in `public/icons/` and screenshots in `public/shots/`, then reference
+   them from the config.
 5. Run `npm run sync` and `npm run dev`.
 
 ## Project layout
@@ -104,10 +113,16 @@ public/
   shots/                real store screenshots (Quieto, RTA 31)
 scripts/
   sync-releases.mjs
+.github/workflows/
+  pages.yml             sync releases + build + deploy to GitHub Pages (push, daily, manual)
 ```
 
 ## Deploying
 
-`npm run build` produces a fully static `dist/`. Any static host works
-(Netlify, Vercel, Cloudflare Pages, GitHub Pages). No environment variables are
-needed at runtime — the release snapshot is baked into the bundle.
+The site is a static build in `dist/` deployed to GitHub Pages by
+`.github/workflows/pages.yml`:
+https://proveyron.github.io/android-hub/
+
+Any static host works too (Netlify, Vercel, Cloudflare Pages); the release snapshot is baked into
+the bundle, so no environment variables are needed at runtime. Vite's `base` is `/android-hub/`
+for the GitHub Pages project path.
