@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T16:53:14.570Z",
+  "generatedAt": "2026-12-29T16:54:30.607Z",
   "owner": "Proveyron",
   "repos": {
     "universal-eq-releases": [
@@ -730,6 +730,29 @@
             "downloads": 2,
             "contentType": "application/json",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v13/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "leanmirror-v6",
+        "name": "LeanMirror 3.0.3",
+        "published": "2026-12-29T16:54:15Z",
+        "prerelease": false,
+        "body": "## LeanMirror 3.0.3\n\nCorrige o áudio que continuava saindo no alto-falante do celular durante a transmissão (ex.: Galaxy S24 Ultra).\n\n- **Protetor de mudo no app:** durante qualquer transmissão (com o helper ou no fallback `AudioPlaybackCapture`) o app aplica `ADJUST_MUTE` no `STREAM_MUSIC`. É só o sinalizador de mudo: o valor/etapas de volume definidos pelo usuário nunca são alterados e o áudio capturado continua em nível cheio na TV (as duas capturas são pré-volume).\n- Se o usuário mexer no volume durante a transmissão, um receptor de `VOLUME_CHANGED` reaplica o mudo — o celular continua silencioso e o volume fica no valor que o usuário deixou.\n- Ao desconectar, o estado original de mudo é restaurado. Se o app for encerrado à força no meio de uma transmissão, o mudo pendente é limpo ao abrir o app, ao iniciar o serviço ou no boot/atualização.\n- Handshake do helper agora espera até 3 s (antes 1,5 s), dando tempo para OEMs como a Samsung registrarem a política de loopback antes de cair no fallback.\n- O volume do celular continua sem ser escrito pelo app; o audio-helper não mudou.\n\n### Assets\n- `LeanMirror-3.0.3-universal.apk` — mesmo APK para TV e celular.\n- `LeanMirrorAudioHelper.jar` — helper ADB opcional para áudio só na TV e controle do hotspot 5G.",
+        "assets": [
+          {
+            "name": "LeanMirror-3.0.3-universal.apk",
+            "size": 386184,
+            "downloads": 0,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v6/LeanMirror-3.0.3-universal.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 410,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v6/update.json"
           }
         ]
       },
@@ -1617,6 +1640,29 @@
       }
     ],
     "LeanMirror": [
+      {
+        "tag": "v3.0.3",
+        "name": "LeanMirror 3.0.3",
+        "published": "2026-12-29T16:54:18Z",
+        "prerelease": false,
+        "body": "## LeanMirror 3.0.3\n\nCorrige o áudio que continuava saindo no alto-falante do celular durante a transmissão (ex.: Galaxy S24 Ultra).\n\n- **Protetor de mudo no app:** durante qualquer transmissão (com o helper ou no fallback `AudioPlaybackCapture`) o app aplica `ADJUST_MUTE` no `STREAM_MUSIC`. É só o sinalizador de mudo: o valor/etapas de volume definidos pelo usuário nunca são alterados e o áudio capturado continua em nível cheio na TV (as duas capturas são pré-volume).\n- Se o usuário mexer no volume durante a transmissão, um receptor de `VOLUME_CHANGED` reaplica o mudo — o celular continua silencioso e o volume fica no valor que o usuário deixou.\n- Ao desconectar, o estado original de mudo é restaurado. Se o app for encerrado à força no meio de uma transmissão, o mudo pendente é limpo ao abrir o app, ao iniciar o serviço ou no boot/atualização.\n- Handshake do helper agora espera até 3 s (antes 1,5 s), dando tempo para OEMs como a Samsung registrarem a política de loopback antes de cair no fallback.\n- O volume do celular continua sem ser escrito pelo app; o audio-helper não mudou.\n\n### Assets\n- `LeanMirror-3.0.3-universal.apk` — mesmo APK para TV e celular.\n- `LeanMirrorAudioHelper.jar` — helper ADB opcional para áudio só na TV e controle do hotspot 5G.",
+        "assets": [
+          {
+            "name": "LeanMirror-3.0.3-universal.apk",
+            "size": 386184,
+            "downloads": 0,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/LeanMirror/releases/download/v3.0.3/LeanMirror-3.0.3-universal.apk"
+          },
+          {
+            "name": "LeanMirrorAudioHelper.jar",
+            "size": 9657,
+            "downloads": 0,
+            "contentType": "application/java-archive",
+            "url": "https://github.com/Proveyron/LeanMirror/releases/download/v3.0.3/LeanMirrorAudioHelper.jar"
+          }
+        ]
+      },
       {
         "tag": "v3.0.2",
         "name": "LeanMirror 3.0.2",
