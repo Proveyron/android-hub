@@ -19,8 +19,7 @@ listed APK uses in-app OTA updates through the public releases-only repository
 | RTA 31 | Audio | 1.1.7 | `universal-eq-releases` (`rta31-v*`) + `rta31` | yes |
 | Quieto | Utilities | 1.0.1 | `universal-eq-releases` (`quieto-v*`) + `quieto` | yes |
 | QR Studio | Utilities | 1.0.2 | `universal-eq-releases` (`qrstudio-v*`) + `qr-studio` | yes |
-| NFS Web | Gaming | 3.6 (arm64) | `universal-eq-releases` (`nfsweb-v*`) | yes |
-| NFS Collection | Gaming | source only | `nfs-native` | — |
+| NFS Web | Gaming | 3.6 (arm64) | `universal-eq-releases` (`nfsweb-v*`) | yes (verified in APK) |
 
 Every row is generated from GitHub Releases. When a new release is published (including OTA
 releases in `universal-eq-releases`), the scheduled workflow syncs the hub and redeploys it
