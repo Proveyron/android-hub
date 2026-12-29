@@ -70,7 +70,7 @@ export function Library({ apps, query, category, onCategory, onOpen, onReset }: 
       : apps.filter((app) => app.category === option).length;
 
   return (
-    <section id="library" className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+    <section id="library" className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
       <SectionHeading
         title="Biblioteca de apps"
         subtitle={`${filtered.length} de ${apps.length} apps · todas as versões a um clique`}
@@ -138,7 +138,7 @@ export function Library({ apps, query, category, onCategory, onOpen, onReset }: 
       </div>
 
       {sorted.length > 0 ? (
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {sorted.map((app) => (
             <AppCard key={app.id} app={app} onOpen={onOpen} />
           ))}

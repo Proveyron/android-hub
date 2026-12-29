@@ -1,4 +1,4 @@
-export type Category = 'Áudio' | 'Utilitários' | 'Finanças' | 'Jogos' | 'Experimentais';
+export type Category = 'Áudio' | 'Utilitários' | 'Finanças' | 'Jogos' | 'Web' | 'Experimentais';
 
 export type Architecture = 'ARM64' | 'ARMv7' | 'Universal' | 'x86_64';
 
@@ -43,6 +43,8 @@ export interface AndroidApp {
   status: 'released' | 'in-development';
   releasesUrl: string;
   sourceUrl?: string;
+  /** Site externo de apps web (abre no navegador, sem APK). */
+  webUrl?: string;
   screenshots: Screenshot[];
   features: string[];
 

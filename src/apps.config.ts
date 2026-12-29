@@ -23,6 +23,8 @@ export interface AppConfig {
   /** Seleciona o APK correto entre os assets de uma release. */
   apkPattern: string;
   sourceRepo?: string;
+  /** Para apps que são apenas uma página web: abre no navegador. */
+  webUrl?: string;
   screenshots: Screenshot[];
 }
 
@@ -298,6 +300,37 @@ export const appConfigs: AppConfig[] = [
       { src: '/shots/nfs-web-1.jpg', alt: 'NFS II SE no navegador' },
       { src: '/shots/nfs-web-2.jpg', alt: 'NFS III: Hot Pursuit' },
       { src: '/shots/nfs-web-3.jpg', alt: 'NFS: High Stakes' },
+    ],
+  },
+  {
+    id: 'sorteador',
+    name: 'Sorteador',
+    packageName: '',
+    tagline: 'Sorteador online de números, nomes, dados e cara ou coroa.',
+    description:
+      'O Sorteador é uma página web gratuita e sem anúncios para sortear números aleatórios em qualquer intervalo (1 a 10, 1 a 100, 2 a 200, 1 a 1000 ou o que você definir), nomes de uma lista de participantes, dados de RPG e cara ou coroa. Roda direto no navegador, sem instalar nada e sem cadastro.',
+    features: [
+      'Sorteio de números em qualquer intervalo, sem repetir',
+      'Sorteio de nomes de uma lista de participantes',
+      'Dados de RPG e cara ou coroa',
+      'Histórico de resultados',
+      'Grátis, sem anúncios e sem instalação',
+      'Abre direto no navegador',
+    ],
+    category: 'Web',
+    icon: 'sorteador',
+    iconUrl: '/icons/sorteador.png',
+    color: '#A855F7',
+    minAndroid: 'Navegador',
+    architectures: ['Universal'],
+    featured: false,
+    status: 'released',
+    releasesRepos: [],
+    tagPrefixes: [],
+    apkPattern: '^$',
+    webUrl: 'https://sorteador-web.vercel.app/',
+    screenshots: [
+      { src: '/shots/sorteador-1.jpg', alt: 'Sorteador online de números e nomes' },
     ],
   },
 ];

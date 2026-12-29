@@ -11,8 +11,6 @@ import {
   Copy,
   Cpu,
   Download,
-  GitBranch,
-  Github,
   HardDrive,
   History,
   Info,
@@ -47,11 +45,14 @@ export function AppModal({ app, closing = false, onClose }: AppModalProps) {
 
   if (!app) return null;
 
-  const released = app.status === 'released' && app.versions.length > 0;
+  const hasApk = app.status === 'released' && app.versions.length > 0;
+  const isWeb = Boolean(app.webUrl);
   const latest = app.versions[0];
   const visibleVersions = showAll ? app.versions : app.versions.slice(0, 5);
+  const webHost = isWeb ? app.webUrl!.replace(/^https?:\/\//, '').replace(/\/$/, '') : '';
 
   const copyPackage = async () => {
+    if (!app.packageName) return;
     try {
       await navigator.clipboard.writeText(app.packageName);
       setCopied(true);
@@ -104,7 +105,11 @@ export function AppModal({ app, closing = false, onClose }: AppModalProps) {
                 <span className="inline-flex items-center gap-1 rounded-full border border-accent-cyan/30 bg-accent-cyan/10 px-2 py-0.5 text-[10px] font-medium text-accent-cyan">
                   <Tag size={9} /> {app.category}
                 </span>
-                {released ? (
+                {isWeb ? (
+                  <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-[10px] text-gray-300">
+                    Web
+                  </span>
+                ) : hasApk ? (
                   <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-[10px] text-gray-300">
                     v{latest.version}
                   </span>
@@ -166,171 +171,144 @@ export function AppModal({ app, closing = false, onClose }: AppModalProps) {
                   <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-ink-900 to-transparent" />
                 </div>
                 <p className="mt-1 text-[10px] text-gray-600">
-                  Arte da loja do repositório do app · clique para abrir em tamanho real
+                  Arte do app · clique para abrir em tamanho real
                 </p>
               </Section>
             )}
 
-            <Section
-              title="Histórico de versões"
-              right={
-                released ? (
-                  <a
-                    href={app.releasesUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-[11px] text-gray-500 transition hover:text-accent-cyan"
-                  >
-                    Todos os lançamentos <ArrowUpRight size={11} />
-                  </a>
-                ) : undefined
-              }
-            >
-              {released ? (
-                <>
-                  <p className="mb-2 text-[10px] text-gray-600">
-                    As notas são copiadas do GitHub exatamente como foram publicadas.
-                  </p>
-                  <div className="space-y-2">
-                    {visibleVersions.map((version) => (
-                      <div
-                        key={version.tag}
-                        className="flex items-start gap-3 rounded-lg border border-white/5 bg-white/[0.02] p-3"
-                      >
-                        <div className="min-w-0 flex-1">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-mono text-sm text-white">v{version.version}</span>
-                            {version === latest && (
-                              <span className="rounded-full border border-accent-cyan/30 bg-accent-cyan/10 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-accent-cyan">
-                                Mais recente
-                              </span>
-                            )}
-                            <span className="text-[11px] text-gray-500">
-                              {formatDate(version.date)}
-                            </span>
-                          </div>
-                          <p className="mt-1.5 line-clamp-3 whitespace-pre-line text-xs leading-relaxed text-gray-400">
-                            {version.notes}
-                          </p>
-                          <p className="mt-1.5 truncate font-mono text-[10px] text-gray-600">
-                            {version.apkName} · {formatBytes(version.sizeBytes)} ·{' '}
-                            {formatCount(version.downloads)}{' '}
-                            {version.downloads === 1 ? 'download' : 'downloads'}
-                          </p>
-                        </div>
-                        <a
-                          href={version.apkUrl}
-                          download={version.apkName}
-                          className="mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-lg border border-white/10 bg-white/5 p-2 text-gray-300 transition hover:border-accent-blue/40 hover:bg-accent-blue/10 hover:text-accent-blue"
-                          aria-label={`Baixar ${app.name} ${version.version}`}
-                          title={`Baixar ${version.apkName}`}
-                        >
-                          <Download size={14} />
-                        </a>
-                      </div>
-                    ))}
-                  </div>
-
-                  {app.versions.length > 5 && (
-                    <button
-                      onClick={() => setShowAll((value) => !value)}
-                      className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.02] px-3 py-1.5 text-xs text-gray-400 transition hover:bg-white/5 hover:text-white"
+            {hasApk && (
+              <Section title="Histórico de versões">
+                <p className="mb-2 text-[10px] text-gray-600">
+                  As notas são copiadas das releases exatamente como publicadas.
+                </p>
+                <div className="space-y-2">
+                  {visibleVersions.map((version) => (
+                    <div
+                      key={version.tag}
+                      className="flex items-start gap-3 rounded-lg border border-white/5 bg-white/[0.02] p-3"
                     >
-                      <ChevronDown
-                        size={13}
-                        className={`transition-transform ${showAll ? 'rotate-180' : ''}`}
-                      />
-                      {showAll
-                        ? 'Mostrar menos versões'
-                        : `Mostrar todas as ${app.versions.length} versões`}
-                    </button>
-                  )}
-                </>
-              ) : (
-                <div className="rounded-lg border border-white/5 bg-white/[0.02] p-4 text-sm text-gray-400">
-                  Ainda não há APK público. O código está no GitHub enquanto a build amadurece.
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-mono text-sm text-white">v{version.version}</span>
+                          {version === latest && (
+                            <span className="rounded-full border border-accent-cyan/30 bg-accent-cyan/10 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-accent-cyan">
+                              Mais recente
+                            </span>
+                          )}
+                          <span className="text-[11px] text-gray-500">
+                            {formatDate(version.date)}
+                          </span>
+                        </div>
+                        <p className="mt-1.5 line-clamp-3 whitespace-pre-line text-xs leading-relaxed text-gray-400">
+                          {version.notes}
+                        </p>
+                        <p className="mt-1.5 truncate font-mono text-[10px] text-gray-600">
+                          {version.apkName} · {formatBytes(version.sizeBytes)} ·{' '}
+                          {formatCount(version.downloads)}{' '}
+                          {version.downloads === 1 ? 'download' : 'downloads'}
+                        </p>
+                      </div>
+                      <a
+                        href={version.apkUrl}
+                        download={version.apkName}
+                        className="mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-lg border border-white/10 bg-white/5 p-2 text-gray-300 transition hover:border-accent-blue/40 hover:bg-accent-blue/10 hover:text-accent-blue"
+                        aria-label={`Baixar ${app.name} ${version.version}`}
+                        title={`Baixar ${version.apkName}`}
+                      >
+                        <Download size={14} />
+                      </a>
+                    </div>
+                  ))}
                 </div>
-              )}
-            </Section>
 
-            <div className="mt-6 flex items-start gap-2 rounded-lg border border-white/5 bg-white/[0.015] p-3 text-[11px] leading-relaxed text-gray-500">
-              <Info size={14} className="mt-0.5 shrink-0 text-accent-cyan" />
-              <p>
-                O Android vai pedir para permitir instalações pelo navegador na primeira vez. Os
-                arquivos são servidos pelo GitHub Releases; builds mais novas podem ser instaladas
-                por cima das antigas.
-              </p>
-            </div>
+                {app.versions.length > 5 && (
+                  <button
+                    onClick={() => setShowAll((value) => !value)}
+                    className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.02] px-3 py-1.5 text-xs text-gray-400 transition hover:bg-white/5 hover:text-white"
+                  >
+                    <ChevronDown
+                      size={13}
+                      className={`transition-transform ${showAll ? 'rotate-180' : ''}`}
+                    />
+                    {showAll
+                      ? 'Mostrar menos versões'
+                      : `Mostrar todas as ${app.versions.length} versões`}
+                  </button>
+                )}
+              </Section>
+            )}
+
+            {isWeb ? (
+              <div className="mt-6 flex items-start gap-2 rounded-lg border border-white/5 bg-white/[0.015] p-3 text-[11px] leading-relaxed text-gray-500">
+                <Info size={14} className="mt-0.5 shrink-0 text-accent-cyan" />
+                <p>Este projeto é um site: abre direto no navegador, sem instalar nada.</p>
+              </div>
+            ) : (
+              <div className="mt-6 flex items-start gap-2 rounded-lg border border-white/5 bg-white/[0.015] p-3 text-[11px] leading-relaxed text-gray-500">
+                <Info size={14} className="mt-0.5 shrink-0 text-accent-cyan" />
+                <p>
+                  O Android vai pedir para permitir instalações pelo navegador na primeira vez. Os
+                  arquivos são servidos pelo serviço de releases; builds mais novas podem ser
+                  instaladas por cima das antigas.
+                </p>
+              </div>
+            )}
           </div>
 
           {/* Lateral */}
           <aside className="border-t border-white/5 p-6 sm:p-7 md:border-l md:border-t-0">
             <dl className="space-y-3 text-xs">
-              <Meta icon={<Package size={11} />} label="Pacote" value={app.packageName} mono />
-              <Meta
-                icon={<HardDrive size={11} />}
-                label="Tamanho mais recente"
-                value={released ? formatBytes(app.sizeBytes) : 'Sem build'}
-              />
-              <Meta icon={<Smartphone size={11} />} label="Requer" value={app.minAndroid} />
-              <Meta
-                icon={<Cpu size={11} />}
-                label="Arquitetura"
-                value={app.architectures.join(', ')}
-              />
-              <Meta
-                icon={<Calendar size={11} />}
-                label="Primeiro lançamento"
-                value={released ? formatDate(app.releasedAt) : 'Ainda não'}
-              />
-              <Meta
-                icon={<Download size={11} />}
-                label="Downloads do APK"
-                value={formatCount(app.downloads)}
-              />
-              <Meta
-                icon={<History size={11} />}
-                label="Versões"
-                value={released ? `${app.versions.length} publicadas` : '-'}
-              />
+              {isWeb ? (
+                <>
+                  <Meta icon={<Info size={11} />} label="Endereço" value={webHost} mono />
+                  <Meta icon={<Smartphone size={11} />} label="Requer" value={app.minAndroid} />
+                  <Meta icon={<Tag size={11} />} label="Categoria" value={app.category} />
+                  <Meta icon={<Calendar size={11} />} label="Acesso" value="Grátis, sem instalação" />
+                </>
+              ) : (
+                <>
+                  <Meta icon={<Package size={11} />} label="Pacote" value={app.packageName} mono />
+                  <Meta
+                    icon={<HardDrive size={11} />}
+                    label="Tamanho mais recente"
+                    value={hasApk ? formatBytes(app.sizeBytes) : 'Sem build'}
+                  />
+                  <Meta icon={<Smartphone size={11} />} label="Requer" value={app.minAndroid} />
+                  <Meta
+                    icon={<Cpu size={11} />}
+                    label="Arquitetura"
+                    value={app.architectures.join(', ')}
+                  />
+                  <Meta
+                    icon={<Calendar size={11} />}
+                    label="Primeiro lançamento"
+                    value={hasApk ? formatDate(app.releasedAt) : 'Ainda não'}
+                  />
+                  <Meta
+                    icon={<Download size={11} />}
+                    label="Downloads do APK"
+                    value={formatCount(app.downloads)}
+                  />
+                  <Meta
+                    icon={<History size={11} />}
+                    label="Versões"
+                    value={hasApk ? `${app.versions.length} publicadas` : '-'}
+                  />
+                </>
+              )}
             </dl>
 
-            <div className="mt-4 flex flex-wrap gap-2">
-              <button
-                onClick={copyPackage}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.02] px-2.5 py-1.5 text-[11px] text-gray-400 transition hover:bg-white/5 hover:text-white"
-              >
-                {copied ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
-                {copied ? 'Copiado' : 'Copiar pacote'}
-              </button>
-            </div>
-
-            <div className="mt-5 space-y-2 border-t border-white/5 pt-4">
-              <a
-                href={app.releasesUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between gap-2 text-[11px] text-gray-400 transition hover:text-accent-cyan"
-              >
-                <span className="inline-flex items-center gap-1.5">
-                  <Github size={12} /> Lançamentos no GitHub
-                </span>
-                <ArrowUpRight size={11} />
-              </a>
-              {app.sourceUrl && (
-                <a
-                  href={app.sourceUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between gap-2 text-[11px] text-gray-400 transition hover:text-accent-cyan"
+            {!isWeb && app.packageName && (
+              <div className="mt-4 flex flex-wrap gap-2">
+                <button
+                  onClick={copyPackage}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.02] px-2.5 py-1.5 text-[11px] text-gray-400 transition hover:bg-white/5 hover:text-white"
                 >
-                  <span className="inline-flex items-center gap-1.5">
-                    <GitBranch size={12} /> Código-fonte
-                  </span>
-                  <ArrowUpRight size={11} />
-                </a>
-              )}
-            </div>
+                  {copied ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
+                  {copied ? 'Copiado' : 'Copiar pacote'}
+                </button>
+              </div>
+            )}
           </aside>
         </div>
 
@@ -341,7 +319,9 @@ export function AppModal({ app, closing = false, onClose }: AppModalProps) {
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="min-w-0 text-xs text-gray-500">
-              {released ? (
+              {isWeb ? (
+                <span>Site externo · abre no navegador</span>
+              ) : hasApk ? (
                 <>
                   <span className="font-mono text-gray-300">{latest.apkName}</span>
                   <span className="mx-2">·</span>
@@ -353,30 +333,18 @@ export function AppModal({ app, closing = false, onClose }: AppModalProps) {
                 <span>Ainda sem build pública.</span>
               )}
             </div>
-            {released ? (
-              <div className="flex items-center gap-2">
-                <a
-                  href={app.releasesUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs font-medium text-gray-300 transition hover:bg-white/10 hover:text-white"
-                >
-                  <Github size={13} /> Lançamentos
-                </a>
-                <DownloadButton apkUrl={latest.apkUrl} variant="large" />
-              </div>
-            ) : (
-              app.sourceUrl && (
-                <a
-                  href={app.sourceUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs font-medium text-gray-300 transition hover:bg-white/10 hover:text-white"
-                >
-                  <GitBranch size={13} /> Ver código
-                </a>
-              )
-            )}
+            {isWeb ? (
+              <a
+                href={app.webUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-accent-blue to-accent-cyan px-5 py-3 text-sm font-semibold text-white shadow-glow transition hover:shadow-glow-violet"
+              >
+                Abrir site <ArrowUpRight size={16} />
+              </a>
+            ) : hasApk ? (
+              <DownloadButton apkUrl={latest.apkUrl} variant="large" />
+            ) : null}
           </div>
         </div>
       </div>

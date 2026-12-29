@@ -21,7 +21,7 @@ const steps = [
 
 export function InstallGuide() {
   return (
-    <section id="install" className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+    <section id="install" className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
       <SectionHeading
         title="Instalação em três passos"
         subtitle="Sem loja, sem conta — só um APK assinado no seu aparelho"

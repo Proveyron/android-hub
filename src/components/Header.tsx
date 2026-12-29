@@ -1,4 +1,4 @@
-import { Github, Menu, Search, Smartphone, X } from 'lucide-react';
+import { Menu, Search, Smartphone, X } from 'lucide-react';
 import { useState } from 'react';
 
 interface HeaderProps {
@@ -73,17 +73,6 @@ export function Header({ query, onQuery, onJump }: HeaderProps) {
             </button>
           ))}
         </nav>
-
-        <a
-          href="https://github.com/Proveyron"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex h-9 shrink-0 items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 text-gray-300 transition hover:bg-white/10 hover:text-white"
-          aria-label="Proveyron no GitHub"
-        >
-          <Github size={16} />
-          <span className="hidden text-xs font-medium xl:inline">GitHub</span>
-        </a>
 
         <button
           onClick={() => setOpen((value) => !value)}

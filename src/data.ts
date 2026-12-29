@@ -109,10 +109,12 @@ function toApp(config: AppConfig, registry: ReleaseRegistry): AndroidApp {
   const versions = collectVersions(config, registry);
   const latest = versions[0];
   const oldest = versions[versions.length - 1];
+  const isWeb = Boolean(config.webUrl);
+  const active = isWeb || versions.length > 0;
 
   return {
     ...config,
-    status: versions.length > 0 ? config.status : 'in-development',
+    status: active ? config.status : 'in-development',
     releasesUrl: config.releasesRepos[0]
       ? `https://github.com/${OWNER}/${config.releasesRepos[0]}/releases`
       : `https://github.com/${OWNER}`,

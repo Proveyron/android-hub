@@ -1,4 +1,4 @@
-import { Github } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 import { formatCount } from '@/lib/format';
 
 interface HeroProps {
@@ -14,22 +14,22 @@ export function Hero({ totalApps, totalReleases, totalDownloads }: HeroProps) {
       <div className="absolute -left-32 top-0 h-72 w-72 rounded-full bg-accent-blue/10 blur-3xl" />
       <div className="absolute -right-32 top-10 h-72 w-72 rounded-full bg-accent-violet/10 blur-3xl" />
 
-      <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
+      <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-gray-400">
-          <Github size={12} className="text-accent-cyan" />
-          Todos os APKs publicados em github.com/Proveyron
+          <Sparkles size={12} className="text-accent-cyan" />
+          Apps e ferramentas publicados por Proveyron
         </span>
 
-        <h1 className="mt-5 text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
+        <h1 className="mt-4 text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
           Tudo o que eu publico,
           <br />
           <span className="text-gradient">pronto para instalar.</span>
         </h1>
 
-        <dl className="mt-10 grid max-w-lg grid-cols-3 gap-4">
+        <dl className="mt-6 grid max-w-lg grid-cols-3 gap-4">
           <Stat label="Apps" value={`${totalApps}`} sub="disponíveis" />
           <Stat label="Versões" value={formatCount(totalReleases)} sub="de APK" />
-          <Stat label="Downloads" value={formatCount(totalDownloads)} sub="no GitHub" />
+          <Stat label="Downloads" value={formatCount(totalDownloads)} sub="nas releases" />
         </dl>
       </div>
     </section>

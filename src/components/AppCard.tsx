@@ -9,6 +9,7 @@ const categoryColor: Record<Category, string> = {
   'Utilitários': 'text-accent-cyan border-accent-cyan/30 bg-accent-cyan/10',
   'Finanças': 'text-lime-400 border-lime-400/30 bg-lime-400/10',
   'Jogos': 'text-accent-violet border-accent-violet/30 bg-accent-violet/10',
+  'Web': 'text-fuchsia-400 border-fuchsia-400/30 bg-fuchsia-400/10',
   'Experimentais': 'text-amber-400 border-amber-400/30 bg-amber-400/10',
 };
 
@@ -18,7 +19,9 @@ interface AppCardProps {
 }
 
 export function AppCard({ app, onOpen }: AppCardProps) {
-  const released = app.status === 'released' && Boolean(app.apkUrl);
+  const hasApk = app.status === 'released' && Boolean(app.apkUrl);
+  const isWeb = Boolean(app.webUrl);
+  const released = hasApk || (isWeb && app.status === 'released');
 
   return (
     <article
@@ -55,7 +58,7 @@ export function AppCard({ app, onOpen }: AppCardProps) {
       <dl className="grid grid-cols-2 gap-2 text-[11px] text-gray-400">
         <div className="flex items-center gap-1.5">
           <HardDrive size={12} className="text-gray-600" />
-          <span>{released ? formatBytes(app.sizeBytes) : 'Sem build ainda'}</span>
+          <span>{isWeb ? 'Site externo' : hasApk ? formatBytes(app.sizeBytes) : 'Sem build ainda'}</span>
         </div>
         <div className="flex items-center gap-1.5">
           <Smartphone size={12} className="text-gray-600" />
@@ -63,32 +66,36 @@ export function AppCard({ app, onOpen }: AppCardProps) {
         </div>
         <div className="flex items-center gap-1.5">
           <Calendar size={12} className="text-gray-600" />
-          <span>{released ? formatDate(app.updatedAt) : '-'}</span>
+          <span>{isWeb ? 'Sempre online' : hasApk ? formatDate(app.updatedAt) : '-'}</span>
         </div>
         <div className="flex items-center gap-1.5">
           <Download size={12} className="text-gray-600" />
           <span>
-            {formatCount(app.downloads)} {app.downloads === 1 ? 'download' : 'downloads'}
+            {isWeb
+              ? 'Grátis'
+              : `${formatCount(app.downloads)} ${app.downloads === 1 ? 'download' : 'downloads'}`}
           </span>
         </div>
       </dl>
 
       <div className="mt-auto flex items-center justify-between gap-2 border-t border-white/5 pt-3">
         <span className="font-mono text-xs text-gray-500">
-          {released ? `v${app.version}` : 'Só código-fonte'}
+          {isWeb ? 'Navegador' : hasApk ? `v${app.version}` : 'Só código-fonte'}
         </span>
-        {released ? (
-          <DownloadButton apkUrl={app.apkUrl} />
-        ) : (
+        {isWeb ? (
           <a
-            href={app.sourceUrl ?? app.releasesUrl}
+            href={app.webUrl}
             target="_blank"
             rel="noopener noreferrer"
             onClick={(event) => event.stopPropagation()}
-            className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-gray-300 transition hover:bg-white/10 hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-accent-blue/40 bg-accent-blue/10 px-3 py-1.5 text-xs font-semibold text-accent-blue transition hover:border-accent-blue/60 hover:bg-accent-blue/20 hover:shadow-glow"
           >
-            Ver código <ArrowUpRight size={12} />
+            Abrir site <ArrowUpRight size={12} />
           </a>
+        ) : hasApk ? (
+          <DownloadButton apkUrl={app.apkUrl} />
+        ) : (
+          <span className="text-xs text-gray-500">Em breve</span>
         )}
       </div>
     </article>
