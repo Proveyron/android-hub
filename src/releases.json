@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T16:15:44.020Z",
+  "generatedAt": "2026-12-29T16:33:41.466Z",
   "owner": "Proveyron",
   "repos": {
     "universal-eq-releases": [
@@ -27,7 +27,7 @@
           {
             "name": "update.json",
             "size": 543,
-            "downloads": 0,
+            "downloads": 1,
             "contentType": "application/json",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v33/update.json"
           }
@@ -290,7 +290,7 @@
           {
             "name": "update.json",
             "size": 470,
-            "downloads": 4,
+            "downloads": 5,
             "contentType": "application/json",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/rta31-v9/update.json"
           }
@@ -405,7 +405,7 @@
           {
             "name": "update.json",
             "size": 319,
-            "downloads": 3,
+            "downloads": 4,
             "contentType": "application/json",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/quieto-v2/update.json"
           }
@@ -421,14 +421,14 @@
           {
             "name": "QRStudio-1.0.2.apk",
             "size": 1875204,
-            "downloads": 2,
+            "downloads": 3,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/qrstudio-v3/QRStudio-1.0.2.apk"
           },
           {
             "name": "update.json",
             "size": 332,
-            "downloads": 4,
+            "downloads": 5,
             "contentType": "application/json",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/qrstudio-v3/update.json"
           }
@@ -743,16 +743,62 @@
           {
             "name": "LeanMirror-3.0.1-universal.apk",
             "size": 384168,
-            "downloads": 0,
+            "downloads": 2,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v4/LeanMirror-3.0.1-universal.apk"
           },
           {
             "name": "update.json",
             "size": 371,
-            "downloads": 0,
+            "downloads": 1,
             "contentType": "application/json",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v4/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "leanhome-v4",
+        "name": "LeanHome 1.3",
+        "published": "2026-12-29T16:31:12Z",
+        "prerelease": false,
+        "body": "## LeanHome 1.3\n\nAdds **in-app OTA updates** to the Android TV launcher.\n\n- Silent update check on launch and **Settings > Check for updates**.\n- Uses the same release contract as LeanMirror / RTA 31 / Universal EQ: public `Proveyron/universal-eq-releases`, tags `leanhome-v<versionCode>`, APK + `update.json`.\n- Verifies SHA-256, package name, versionCode and signing certificate before opening Android's installer.\n- Network permission is used only for update checks/downloads (no analytics, accounts or remote feeds).\n\n### Asset\n- `LeanHome-1.3.apk` - Android 9+ TV launcher (`com.leanhome.tv`).",
+        "assets": [
+          {
+            "name": "LeanHome-1.3.apk",
+            "size": 1240463,
+            "downloads": 0,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanhome-v4/LeanHome-1.3.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 332,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanhome-v4/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "cryptoportfolio-v3",
+        "name": "Crypto Portfolio 1.1.1",
+        "published": "2026-12-29T16:33:17Z",
+        "prerelease": false,
+        "body": "## Crypto Portfolio 1.1.1\n\n- **Atualizações OTA:** verificação automática ao abrir o app, usando o mesmo contrato dos outros apps (repositório público `Proveyron/universal-eq-releases`, tags `cryptoportfolio-v<versionCode>`, APK + `update.json`).\n- Download anônimo com verificação de SHA-256, pacote, `versionCode` e certificado de assinatura antes de abrir o instalador do Android. \"Agora não\" lembra a versão dispensada.\n- APK assinado com a chave de desenvolvimento (instale uma vez por cima da 1.1.0; as próximas versões chegam por OTA).\n\n### Asset\n- `CryptoPortfolio-1.1.1.apk` - Android 7.0+ (`com.cryptoportfolio.app`).",
+        "assets": [
+          {
+            "name": "CryptoPortfolio-1.1.1.apk",
+            "size": 6697733,
+            "downloads": 0,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/cryptoportfolio-v3/CryptoPortfolio-1.1.1.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 383,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/cryptoportfolio-v3/update.json"
           }
         ]
       }
@@ -1558,7 +1604,7 @@
           {
             "name": "LeanMirror-3.0.1-universal.apk",
             "size": 384168,
-            "downloads": 0,
+            "downloads": 1,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/LeanMirror/releases/download/v3.0.1/LeanMirror-3.0.1-universal.apk"
           },

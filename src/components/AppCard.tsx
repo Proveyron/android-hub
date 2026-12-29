@@ -7,6 +7,7 @@ import { formatBytes, formatCount, formatDate } from '@/lib/format';
 const categoryColor: Record<Category, string> = {
   Audio: 'text-emerald-400 border-emerald-400/30 bg-emerald-400/10',
   Utilities: 'text-accent-cyan border-accent-cyan/30 bg-accent-cyan/10',
+  Finance: 'text-lime-400 border-lime-400/30 bg-lime-400/10',
   Gaming: 'text-accent-violet border-accent-violet/30 bg-accent-violet/10',
   Experimental: 'text-amber-400 border-amber-400/30 bg-amber-400/10',
 };

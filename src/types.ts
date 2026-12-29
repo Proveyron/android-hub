@@ -1,4 +1,4 @@
-export type Category = 'Audio' | 'Utilities' | 'Gaming' | 'Experimental';
+export type Category = 'Audio' | 'Utilities' | 'Finance' | 'Gaming' | 'Experimental';
 
 export type Architecture = 'ARM64' | 'ARMv7' | 'Universal' | 'x86_64';
 

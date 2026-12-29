@@ -1,6 +1,6 @@
 # Proveyron - Android Hub
 
-**Live hub: https://android-hub-gamma.vercel.app/**
+**Live hub: https://proveyron.vercel.app/**
 
 A download hub for the Android apps published under
 [github.com/Proveyron](https://github.com/Proveyron). It lists the latest APK, the full version
@@ -13,10 +13,12 @@ listed APK uses in-app OTA updates through the public releases-only repository
 | App | Category | Latest | APK / OTA repository | In-app OTA |
 | --- | --- | --- | --- | --- |
 | LeanMirror | Utilities | 3.0.1 | `universal-eq-releases` (`leanmirror-v*`) + `LeanMirror` | yes |
-| Universal EQ | Audio | 2.2.30 | `universal-eq-releases` (`universal-eq-v*`) | yes |
-| RTA 31 | Audio | 1.1.7 | `universal-eq-releases` (`rta31-v*`) | yes |
-| Quieto | Utilities | 1.0.1 | `universal-eq-releases` (`quieto-v*`) | yes |
-| QR Studio | Utilities | 1.0.2 | `universal-eq-releases` (`qrstudio-v*`) | yes |
+| LeanHome | Utilities | 1.3 | `universal-eq-releases` (`leanhome-v*`) + `LeanHome` | yes |
+| Crypto Portfolio | Finance | 1.1.1 | `universal-eq-releases` (`cryptoportfolio-v*`) + `crypto-portfolio` | yes |
+| Universal EQ | Audio | 2.2.30 | `universal-eq-releases` (`universal-eq-v*`) + `universal-eq-source` | yes |
+| RTA 31 | Audio | 1.1.7 | `universal-eq-releases` (`rta31-v*`) + `rta31` | yes |
+| Quieto | Utilities | 1.0.1 | `universal-eq-releases` (`quieto-v*`) + `quieto` | yes |
+| QR Studio | Utilities | 1.0.2 | `universal-eq-releases` (`qrstudio-v*`) + `qr-studio` | yes |
 | NFS Web | Gaming | 3.6 (arm64) | `universal-eq-releases` (`nfsweb-v*`) | yes |
 | NFS Collection | Gaming | source only | `nfs-native` | — |
 
@@ -27,8 +29,8 @@ automatically; a manual sync is `npm run sync`.
 ## OTA contract (shared by all apps)
 
 - OTA repository: public `Proveyron/universal-eq-releases` (artifacts only, no source or tokens).
-- Tags: `<app>-v<versionCode>` — `leanmirror-v*`, `universal-eq-v*`, `rta31-v*`, `quieto-v*`,
-  `qrstudio-v*`, `nfsweb-v*`.
+- Tags: `<app>-v<versionCode>` — `leanmirror-v*`, `leanhome-v*`, `cryptoportfolio-v*`,
+  `universal-eq-v*`, `rta31-v*`, `quieto-v*`, `qrstudio-v*`, `nfsweb-v*`.
 - Assets: the APK plus `update.json` with `package`, `versionCode`, `versionName`, `apk`,
   `sha256`, `notes`.
 - Each app filters by its own tag prefix and `package`, downloads anonymously, verifies SHA-256,
@@ -119,7 +121,7 @@ scripts/
 
 ## Deploying
 
-The site is live on **Vercel**: https://android-hub-gamma.vercel.app/ (project
+The site is live on **Vercel**: https://proveyron.vercel.app/ (project
 `proveyrons-projects/android-hub`, connected to this GitHub repository, so every push to `main`
 redeploys production).
 
