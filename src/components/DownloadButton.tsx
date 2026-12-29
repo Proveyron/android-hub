@@ -30,14 +30,14 @@ export function DownloadButton({ apkUrl, variant = 'compact', className = '' }: 
         trigger();
       }}
       className={`${base} ${sizes} ${tone} ${className}`}
-      aria-label={busy ? 'Starting download' : 'Download APK'}
+      aria-label={busy ? 'Iniciando download' : 'Baixar APK'}
     >
       {busy ? (
         <Loader2 size={variant === 'large' ? 16 : 13} className="animate-spin" />
       ) : (
         <Download size={variant === 'large' ? 16 : 13} />
       )}
-      {busy ? 'Starting…' : variant === 'large' ? 'Download APK' : 'Download'}
+      {busy ? 'Iniciando…' : variant === 'large' ? 'Baixar APK' : 'Baixar'}
     </button>
   );
 }

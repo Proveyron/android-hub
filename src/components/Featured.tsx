@@ -18,8 +18,8 @@ export function Featured({ apps, onOpen }: FeaturedProps) {
   return (
     <section id="featured" className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
       <SectionHeading
-        title="Featured Apps"
-        subtitle="The ones I would hand you first"
+        title="Apps em destaque"
+        subtitle="Os que eu recomendaria primeiro"
         icon={<Star size={14} className="text-accent-cyan" />}
       />
 
@@ -33,7 +33,7 @@ export function Featured({ apps, onOpen }: FeaturedProps) {
           />
           <div className="relative">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-accent-cyan/30 bg-accent-cyan/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-accent-cyan">
-              <Star size={10} /> Featured app
+              <Star size={10} /> App em destaque
             </span>
 
             <div className="mt-6 flex items-center gap-4">
@@ -79,7 +79,7 @@ export function Featured({ apps, onOpen }: FeaturedProps) {
                 onClick={() => onOpen(primary)}
                 className="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-gray-300 transition hover:bg-white/10 hover:text-white"
               >
-                View details
+                Ver detalhes
               </button>
               <DownloadButton apkUrl={primary.apkUrl} />
             </div>
@@ -118,11 +118,11 @@ export function Featured({ apps, onOpen }: FeaturedProps) {
 
           <div className="rounded-2xl border border-dashed border-white/10 bg-white/[0.015] p-4 text-xs leading-relaxed text-gray-500">
             <span className="inline-flex items-center gap-1.5 font-semibold text-gray-400">
-              <StarOff size={13} /> No store in the middle
+              <StarOff size={13} /> Sem loja no meio
             </span>
             <p className="mt-1.5">
-              Builds are attached to GitHub Releases by me. Older versions stay available, so a
-              rollback never means hunting for a mirror.
+              As builds ficam anexadas ao GitHub Releases por mim. Versões antigas continuam
+              disponíveis, então voltar atrás nunca significa caçar um espelho.
             </p>
           </div>
         </div>

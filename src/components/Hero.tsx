@@ -27,24 +27,25 @@ export function Hero({
       <div className="absolute -left-32 top-0 h-72 w-72 rounded-full bg-accent-blue/10 blur-3xl" />
       <div className="absolute -right-32 top-10 h-72 w-72 rounded-full bg-accent-violet/10 blur-3xl" />
 
-      <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20">
+      <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-gray-400">
               <Github size={12} className="text-accent-cyan" />
-              Every APK published on github.com/Proveyron
+              Todos os APKs publicados em github.com/Proveyron
             </span>
 
             <h1 className="mt-5 text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Everything I ship,
+              Tudo o que eu publico,
               <br />
-              <span className="text-gradient">ready to install.</span>
+              <span className="text-gradient">pronto para instalar.</span>
             </h1>
 
             <p className="mt-5 max-w-xl text-base leading-relaxed text-gray-400 sm:text-lg">
-              Android apps built by Lucas Silva — screen mirroring, TV launcher, portfolio tracker,
-              equalizers, analyzers, privacy tools and games. Pick the latest build or go back to
-              any version; every file comes straight from GitHub Releases.
+              Apps Android feitos por Lucas Silva — espelhamento de tela, launcher de TV, controle de
+              portfólio, equalizadores, analisadores, ferramentas de privacidade e jogos. Escolha a
+              build mais recente ou volte para qualquer versão; todos os arquivos vêm direto do
+              GitHub Releases.
             </p>
 
             <div className="mt-7 flex flex-wrap gap-3">
@@ -52,7 +53,7 @@ export function Hero({
                 onClick={onExplore}
                 className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-accent-blue to-accent-cyan px-5 py-3 text-sm font-semibold text-white shadow-glow transition hover:shadow-glow-violet"
               >
-                Browse the library
+                Explorar a biblioteca
                 <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
               </button>
               <a
@@ -60,14 +61,14 @@ export function Hero({
                 className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-5 py-3 text-sm font-semibold text-gray-200 transition hover:bg-white/[0.06]"
               >
                 <History size={16} className="text-accent-violet" />
-                Latest releases
+                Últimos lançamentos
               </a>
             </div>
 
             <dl className="mt-10 grid max-w-lg grid-cols-3 gap-4">
-              <Stat label="Apps" value={`${totalApps}`} sub="available now" />
-              <Stat label="Releases" value={formatCount(totalReleases)} sub="APK versions" />
-              <Stat label="Downloads" value={formatCount(totalDownloads)} sub="on GitHub" />
+              <Stat label="Apps" value={`${totalApps}`} sub="disponíveis agora" />
+              <Stat label="Versões" value={formatCount(totalReleases)} sub="de APK" />
+              <Stat label="Downloads" value={formatCount(totalDownloads)} sub="no GitHub" />
             </dl>
           </div>
 
@@ -77,7 +78,7 @@ export function Hero({
               <div className="relative rounded-3xl border border-white/10 bg-ink-900/80 p-6 backdrop-blur-xl">
                 <div className="flex items-center justify-between">
                   <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-widest text-accent-cyan">
-                    <Sparkles size={11} /> Newest build
+                    <Sparkles size={11} /> Build mais recente
                   </span>
                   <span className="font-mono text-[11px] text-gray-500">v{latestApp.version}</span>
                 </div>
@@ -113,7 +114,7 @@ export function Hero({
                     onClick={() => onOpen(latestApp)}
                     className="rounded-lg border border-white/10 bg-white/5 px-3 py-3 text-xs font-semibold text-gray-300 transition hover:bg-white/10 hover:text-white"
                   >
-                    Details
+                    Detalhes
                   </button>
                 </div>
               </div>

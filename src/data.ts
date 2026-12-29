@@ -23,15 +23,15 @@ const registry = releases.repos as Record<string, RawRelease[]>;
 
 export const lastSynced: string = releases.generatedAt;
 
-/** Extracts "2.2.26" out of "Universal-EQ-2.2.26.apk". */
+/** Extrai "2.2.30" de "Universal-EQ-2.2.30.apk". */
 function versionFromAsset(assetName: string): string | undefined {
   return assetName.match(/(\d+\.\d+(?:\.\d+)?)/)?.[1];
 }
 
 /**
- * Collects every release that ships an APK for an app. Repositories are read in
- * the order declared in the config, so the canonical OTA repository wins when
- * the same build was published twice during a migration.
+ * Reúne todas as releases que trazem um APK para o app. Os repositórios são lidos na
+ * ordem declarada na configuração, então o repositório canônico de OTA vence quando
+ * a mesma build foi publicada duas vezes durante uma migração.
  */
 function collectVersions(config: AppConfig): AppVersion[] {
   if (config.releasesRepos.length === 0) return [];
@@ -55,7 +55,7 @@ function collectVersions(config: AppConfig): AppVersion[] {
           version,
           tag: release.tag,
           date: (release.published || '').slice(0, 10),
-          notes: release.body || 'No release notes provided.',
+          notes: release.body || 'Sem notas de lançamento.',
           sizeBytes: asset.size,
           apkName: asset.name,
           apkUrl: asset.url,
@@ -99,10 +99,10 @@ function toApp(config: AppConfig): AndroidApp {
 
 export const apps: AndroidApp[] = appConfigs.map(toApp);
 
-export type CategoryFilter = 'All Apps' | Category;
+export type CategoryFilter = 'Todos os apps' | Category;
 
 export const categories: CategoryFilter[] = [
-  'All Apps',
+  'Todos os apps',
   ...Array.from(new Set(apps.map((app) => app.category))),
 ];
 

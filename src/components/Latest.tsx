@@ -20,8 +20,8 @@ export function Latest({ apps, onOpen }: LatestProps) {
   return (
     <section id="latest" className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
       <SectionHeading
-        title="Latest Releases"
-        subtitle="Every app is on GitHub Releases — here is what changed most recently"
+        title="Últimos lançamentos"
+        subtitle="Todos os apps estão no GitHub Releases — veja o que mudou mais recentemente"
         icon={<Clock size={14} className="text-accent-violet" />}
         right={
           <a
@@ -30,7 +30,7 @@ export function Latest({ apps, onOpen }: LatestProps) {
             rel="noopener noreferrer"
             className="text-xs text-gray-500 transition hover:text-accent-cyan"
           >
-            All repositories ↗
+            Todos os repositórios ↗
           </a>
         }
       />
@@ -51,7 +51,7 @@ export function Latest({ apps, onOpen }: LatestProps) {
               </p>
             </div>
             <div className="shrink-0 text-right">
-              <div className="text-[10px] uppercase tracking-wider text-gray-600">Updated</div>
+              <div className="text-[10px] uppercase tracking-wider text-gray-600">Atualizado</div>
               <div className="font-mono text-[11px] text-gray-300">{formatDate(app.updatedAt)}</div>
             </div>
             <ArrowRight

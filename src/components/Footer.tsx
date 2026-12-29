@@ -5,14 +5,14 @@ import { formatDate } from '@/lib/format';
 export function Footer() {
   return (
     <footer className="mt-12 border-t border-white/5 bg-ink-950/60">
-      <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-8 pb-[calc(2rem+env(safe-area-inset-bottom,0px))] sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <div className="flex items-start gap-2.5 text-sm text-gray-500">
           <Smartphone size={16} className="mt-0.5 shrink-0 text-accent-cyan" />
           <p className="leading-relaxed">
-            <span className="font-semibold text-gray-300">Proveyron Android Hub</span> — APKs
-            hosted on GitHub Releases.
+            <span className="font-semibold text-gray-300">Proveyron — Hub Android</span> · APKs
+            hospedados no GitHub Releases.
             <span className="block text-[11px] text-gray-600">
-              Release data synced {formatDate(lastSynced.slice(0, 10))}.
+              Dados de lançamento sincronizados em {formatDate(lastSynced.slice(0, 10))}.
             </span>
           </p>
         </div>
@@ -24,7 +24,7 @@ export function Footer() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 transition hover:text-gray-300"
           >
-            <Github size={14} /> Repositories
+            <Github size={14} /> Repositórios
           </a>
           <a
             href="https://github.com/Proveyron/universal-eq-releases/releases"
@@ -32,10 +32,10 @@ export function Footer() {
             rel="noopener noreferrer"
             className="transition hover:text-gray-300"
           >
-            Release feed
+            Feed de lançamentos
           </a>
           <span className="inline-flex items-center gap-1.5 text-gray-600">
-            Built with <Heart size={12} className="text-accent-violet" /> React
+            Feito com <Heart size={12} className="text-accent-violet" /> React
           </span>
         </div>
       </div>

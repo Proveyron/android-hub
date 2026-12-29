@@ -4,18 +4,18 @@ import { SectionHeading } from './SectionHeading';
 const steps = [
   {
     icon: Download,
-    title: 'Download the APK',
-    body: 'Pick an app and download the latest build — or open its version history and grab an older one.',
+    title: 'Baixe o APK',
+    body: 'Escolha um app e baixe a build mais recente — ou abra o histórico de versões e pegue uma mais antiga.',
   },
   {
     icon: ShieldCheck,
-    title: 'Allow this source',
-    body: 'Android asks once per browser or file manager before it will install an app from outside the Play Store.',
+    title: 'Permita esta fonte',
+    body: 'O Android pergunta uma vez por navegador ou gerenciador de arquivos antes de instalar um app fora da Play Store.',
   },
   {
     icon: PackageCheck,
-    title: 'Install and update',
-    body: 'Open the downloaded file and confirm. Apps with the built-in updater can pull newer builds themselves.',
+    title: 'Instale e atualize',
+    body: 'Abra o arquivo baixado e confirme. Apps com atualização integrada podem baixar builds mais novas sozinhos.',
   },
 ];
 
@@ -23,8 +23,8 @@ export function InstallGuide() {
   return (
     <section id="install" className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
       <SectionHeading
-        title="Sideloading, in three steps"
-        subtitle="No store, no account — just a signed APK on your device"
+        title="Instalação em três passos"
+        subtitle="Sem loja, sem conta — só um APK assinado no seu aparelho"
         icon={<PackageCheck size={14} className="text-emerald-400" />}
       />
       <div className="grid gap-3 md:grid-cols-3">
@@ -45,8 +45,8 @@ export function InstallGuide() {
         ))}
       </div>
       <p className="mt-3 text-[11px] leading-relaxed text-gray-600">
-        Android may warn that the file comes from outside the Play Store. That is expected for
-        sideloaded apps; check the package name and version above if you want to be certain.
+        O Android pode avisar que o arquivo veio de fora da Play Store. Isso é esperado em apps
+        instalados por APK; confira o nome do pacote e a versão acima se quiser ter certeza.
       </p>
     </section>
   );

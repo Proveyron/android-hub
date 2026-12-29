@@ -8,7 +8,7 @@ export interface AppConfig {
   description: string;
   features: string[];
   category: Category;
-  /** Fallback glyph key used when there is no real icon, see AppIcon. */
+  /** Chave do glifo de fallback usada quando não há ícone real, veja AppIcon. */
   icon: string;
   iconUrl?: string;
   color: string;
@@ -16,39 +16,39 @@ export interface AppConfig {
   architectures: Architecture[];
   featured: boolean;
   status: 'released' | 'in-development';
-  /** Repository that publishes the APKs. Listed in order of preference. */
+  /** Repositório que publica os APKs. Listado em ordem de preferência. */
   releasesRepos: string[];
-  /** Release tag prefixes that belong to this app. */
+  /** Prefixos de tag de release que pertencem a este app. */
   tagPrefixes: string[];
-  /** Matches the correct APK among a release's assets. */
+  /** Seleciona o APK correto entre os assets de uma release. */
   apkPattern: string;
   sourceRepo?: string;
   screenshots: Screenshot[];
 }
 
 /**
- * Everything here is real: descriptions come from each app's README and
- * release notes, and versions/downloads come from GitHub Releases
- * (see src/releases.json, refreshed with `npm run sync`).
+ * Tudo aqui é real: as descrições vêm do README e das notas de cada app, e as
+ * versões/downloads vêm do GitHub Releases (veja src/releases.json, atualizado
+ * com `npm run sync`).
  */
 export const appConfigs: AppConfig[] = [
   {
     id: 'leanmirror',
     name: 'LeanMirror',
     packageName: 'com.leanhome.mirror',
-    tagline: 'Low-latency 1080p60 screen mirroring from phone to Android TV.',
+    tagline: 'Espelhamento de tela em 1080p60 com baixa latência do celular para a TV Android.',
     description:
-      "LeanMirror mirrors an Android phone's screen and audio to an Android TV box over local Wi-Fi - no Miracast, no dongle and no internet needed for streaming. One universal APK runs on both ends: the TV box keeps an always-on background receiver that opens automatically when the phone connects, and the phone sends the screen with Movie mode (audio-clock A/V sync) or Game mode (lowest latency). The TV remote, air mouse or keyboard controls the phone, and updates arrive in-app from GitHub Releases.",
+      'O LeanMirror espelha a tela e o áudio de um celular Android para uma TV Android pela Wi-Fi local — sem Miracast, sem dongle e sem internet para transmitir. Um único APK universal roda nos dois lados: a TV mantém um receptor ativo em segundo plano que abre sozinho quando o celular conecta, e o celular envia a tela no modo Filme (sincronia A/V pelo relógio de áudio) ou no modo Jogo (menor latência). O controle remoto, air mouse ou teclado da TV controla o celular, e as atualizações chegam pelo próprio app via GitHub Releases.',
     features: [
-      '1080p60 H.264 mirroring, VBR 8-50 Mbps',
-      'Movie mode (A/V sync) and Game mode (low latency)',
-      'Portrait/landscape rotation with fixed-VirtualDisplay crop',
-      'TV-only audio with the optional ADB helper; phone media volume is never changed',
-      'TV remote, air mouse and keyboard control (tap, drag, QWERTY)',
-      'Always-on TV receiver, 5G router mode and Quick Settings tile',
-      'In-app OTA updates from GitHub Releases',
+      'Espelhamento H.264 em 1080p60, VBR de 8 a 50 Mbps',
+      'Modo Filme (sincronia A/V) e modo Jogo (baixa latência)',
+      'Rotação retrato/paisagem com recorte de VirtualDisplay fixo',
+      'Áudio só na TV com o helper ADB opcional; o volume de mídia do celular nunca é alterado',
+      'Controle por controle remoto, air mouse e teclado da TV (toque, arrastar, QWERTY)',
+      'Receptor sempre ativo na TV, modo roteador 5G e bloco rápido nas Configurações Rápidas',
+      'Atualizações OTA pelo próprio app via GitHub Releases',
     ],
-    category: 'Utilities',
+    category: 'Utilitários',
     icon: 'mirror',
     iconUrl: '/icons/leanmirror.png',
     color: '#4F9DFF',
@@ -66,19 +66,19 @@ export const appConfigs: AppConfig[] = [
     id: 'leanhome',
     name: 'LeanHome',
     packageName: 'com.leanhome.tv',
-    tagline: 'Fast, bloat-free Android TV launcher with OTA updates.',
+    tagline: 'Launcher Android TV rápido, sem bloat e com atualizações OTA.',
     description:
-      'LeanHome is a fast, zero-bloat Android TV launcher: one compact APK with a Google TV-style home (featured hero, Favorite Apps, Play Next, More Apps), live app search, a Discover panel and a Manage apps screen. App rows come from what is really installed on the box - no accounts, no analytics, no remote feeds and no sponsored tiles. Network access is used only for in-app OTA updates from GitHub Releases.',
+      'O LeanHome é um launcher Android TV rápido e sem excessos: um APK compacto com tela inicial estilo Google TV (destaque em carrossel, Apps Favoritos, Continuar assistindo, Mais apps), busca ao vivo de apps, painel Descobrir e tela Gerenciar apps. As fileiras vêm do que está realmente instalado na TV — sem contas, sem analytics, sem feeds remotos e sem anúncios. A rede é usada apenas para atualizações OTA pelo GitHub Releases.',
     features: [
-      'Google TV-style home with hero carousel and app shelves',
-      'Live search with on-screen D-pad keyboard and physical keyboard support',
-      'Discover panel: apps, system settings, Wi-Fi, IP and free storage',
-      'Manage apps: show or hide any installed app from Home',
-      'Air-mouse friendly: arrows move focus, clicks land under the cursor',
-      'No ads, no trackers, no accounts; network only for updates',
-      'In-app OTA updates from GitHub Releases',
+      'Tela inicial estilo Google TV com carrossel de destaque e prateleiras de apps',
+      'Busca ao vivo com teclado na tela via D-pad e suporte a teclado físico',
+      'Painel Descobrir: apps, configurações do sistema, Wi-Fi, IP e armazenamento livre',
+      'Gerenciar apps: mostre ou oculte qualquer app instalado na tela inicial',
+      'Compatível com air mouse: setas movem o foco, cliques vão para o que está sob o cursor',
+      'Sem anúncios, rastreadores ou contas; rede só para atualizações',
+      'Atualizações OTA pelo próprio app via GitHub Releases',
     ],
-    category: 'Utilities',
+    category: 'Utilitários',
     icon: 'tv',
     iconUrl: '/icons/leanhome.png',
     color: '#2563EB',
@@ -96,18 +96,18 @@ export const appConfigs: AppConfig[] = [
     id: 'crypto-portfolio',
     name: 'Crypto Portfolio',
     packageName: 'com.cryptoportfolio.app',
-    tagline: 'Local-first crypto portfolio tracker for Android.',
+    tagline: 'Controle de portfólio de criptomoedas local-first para Android.',
     description:
-      'Crypto Portfolio is an Android-first, local-first app to track a crypto portfolio with real CoinGecko quotes, manual buys and sells, weighted average cost, realized and unrealized profit, cash control, goals and local backup. The wallet starts empty and is built from operations you register; it never connects to exchanges, moves assets or stores private keys. Includes an optional AI advisor/monitor with locally encrypted API key.',
+      'O Crypto Portfolio é um app Android local-first para acompanhar um portfólio de criptomoedas com cotações reais da CoinGecko, compras e vendas manuais, custo médio ponderado, lucro realizado e não realizado, controle de caixa, metas e backup local. A carteira começa vazia e é montada pelas operações que você registra; nunca conecta a corretoras, não movimenta ativos e não guarda chaves privadas. Inclui um consultor/monitor de IA opcional com chave de API criptografada no aparelho.',
     features: [
-      'Real quotes and historical charts from CoinGecko in BRL/USD',
-      'Manual buy/sell ledger with average cost, fees and profit',
-      'Cash control, goals, portfolio allocation and local backup/restore',
-      'Decimal-precise financial calculations',
-      'Optional AI advisor and background alerts (key encrypted on-device)',
-      'In-app OTA updates from GitHub Releases',
+      'Cotações reais e gráficos históricos da CoinGecko em BRL/USD',
+      'Livro manual de compras e vendas com custo médio, taxas e lucro',
+      'Controle de caixa, metas, alocação da carteira e backup/restauração local',
+      'Cálculos financeiros com precisão decimal',
+      'Consultor de IA e alertas em segundo plano opcionais (chave criptografada no aparelho)',
+      'Atualizações OTA pelo próprio app via GitHub Releases',
     ],
-    category: 'Finance',
+    category: 'Finanças',
     icon: 'portfolio',
     iconUrl: '/icons/crypto-portfolio.png',
     color: '#10B981',
@@ -125,18 +125,18 @@ export const appConfigs: AppConfig[] = [
     id: 'universal-eq',
     name: 'Universal EQ',
     packageName: 'com.proveyron.yaeq',
-    tagline: 'System-wide parametric EQ with a profile for every album.',
+    tagline: 'Equalizador paramétrico para todo o sistema com um perfil para cada álbum.',
     description:
-      'Universal EQ applies a parametric equalizer to everything your phone plays. It keeps a separate profile for each album, remembers the USB DAC you are listening through, and compensates gain automatically so boosted bands never clip. Updates are delivered in-app from GitHub Releases.',
+      'O Universal EQ aplica um equalizador paramétrico a tudo o que o celular reproduz. Ele guarda um perfil separado para cada álbum, lembra o DAC USB que você está usando e compensa o ganho automaticamente para que bandas reforçadas nunca saturem. As atualizações chegam pelo próprio app via GitHub Releases.',
     features: [
-      'Parametric bands with individual gain and Q',
-      'Per-album preset library with smart matching',
-      'USB DAC detection with a profile per DAC',
-      'Automatic gain compensation (AUTO GAIN)',
-      'Loudness reinforcement, themes and undo',
-      'In-app OTA updates from GitHub Releases',
+      'Bandas paramétricas com ganho e Q individuais',
+      'Biblioteca de presets por álbum com correspondência inteligente',
+      'Detecção de DAC USB com um perfil por DAC',
+      'Compensação automática de ganho (AUTO GAIN)',
+      'Reforço de loudness, temas e desfazer',
+      'Atualizações OTA pelo próprio app via GitHub Releases',
     ],
-    category: 'Audio',
+    category: 'Áudio',
     icon: 'eq',
     iconUrl: '/icons/universal-eq.png',
     color: '#F59E0B',
@@ -154,18 +154,18 @@ export const appConfigs: AppConfig[] = [
     id: 'rta31',
     name: 'RTA 31',
     packageName: 'com.proveyron.rta31',
-    tagline: '31-band real-time spectrum analyzer for live audio.',
+    tagline: 'Analisador de espectro em tempo real de 31 bandas para áudio ao vivo.',
     description:
-      'RTA 31 turns your phone into a one-third-octave spectrum analyzer. Thirty-one bands from 20 Hz to 20 kHz refresh every 25 ms, with peak hold, the loudest band highlighted, and level, peak and total dB readouts. Bars and spectrogram views are included, and updates arrive in-app.',
+      'O RTA 31 transforma o celular em um analisador de espectro de um terço de oitava. Trinta e uma bandas de 20 Hz a 20 kHz são atualizadas a cada 25 ms, com retenção de pico, banda mais forte destacada e leituras de nível, pico e dB total. Inclui modos de barras e espectrograma, e as atualizações chegam pelo próprio app.',
     features: [
-      '31 one-third-octave bands from 20 Hz to 20 kHz',
-      'Live readings refreshed every 25 ms',
-      'Peak hold and loudest-band marker',
-      'Level, peak and total dB readouts',
-      'Bars and spectrogram display modes',
-      'OTA updates from GitHub Releases',
+      '31 bandas de um terço de oitava, de 20 Hz a 20 kHz',
+      'Leituras ao vivo atualizadas a cada 25 ms',
+      'Retenção de pico e marcador da banda mais forte',
+      'Leituras de nível, pico e dB total',
+      'Modos de exibição em barras e espectrograma',
+      'Atualizações OTA via GitHub Releases',
     ],
-    category: 'Audio',
+    category: 'Áudio',
     icon: 'spectrum',
     iconUrl: '/icons/rta31.png',
     color: '#34D399',
@@ -178,27 +178,27 @@ export const appConfigs: AppConfig[] = [
     apkPattern: '^RTA31-.*\\.apk$',
     sourceRepo: 'rta31',
     screenshots: [
-      { src: '/shots/rta31-1.jpg', alt: '31 bands with the loudest band highlighted' },
-      { src: '/shots/rta31-2.jpg', alt: 'One-third-octave bands updating every 25 ms' },
-      { src: '/shots/rta31-3.jpg', alt: 'RTA 31 splash screen' },
+      { src: '/shots/rta31-1.jpg', alt: '31 bandas com a mais forte destacada' },
+      { src: '/shots/rta31-2.jpg', alt: 'Bandas de um terço de oitava atualizando a cada 25 ms' },
+      { src: '/shots/rta31-3.jpg', alt: 'Tela de abertura do RTA 31' },
     ],
   },
   {
     id: 'quieto',
     name: 'Quieto',
     packageName: 'com.proveyron.quieto',
-    tagline: "Silence calls you don't want — without the ring.",
+    tagline: 'Silencie chamadas indesejadas — sem tocar.',
     description:
-      "Quieto registers as Android's call-screening app and rejects calls before they ring: either all of them, or only numbers that are not in your contacts (hidden numbers included). It can also dismiss carrier voicemail notifications. Calls, contacts and notifications stay on the device.",
+      'O Quieto se registra como o app de triagem de chamadas do Android e rejeita chamadas antes de tocarem: todas elas, ou apenas números que não estão nos seus contatos (incluindo números ocultos). Também pode dispensar notificações de correio de voz da operadora. Chamadas, contatos e notificações ficam no aparelho.',
     features: [
-      'Reject every incoming call',
-      'Reject unknown and hidden numbers',
-      'Dismiss carrier voicemail popups',
-      "Uses Android's CallScreeningService — no root",
-      'Calls and contacts never leave the device',
-      'In-app updates from GitHub Releases',
+      'Rejeitar todas as chamadas recebidas',
+      'Rejeitar números desconhecidos e ocultos',
+      'Dispensar pop-ups de correio de voz da operadora',
+      'Usa o CallScreeningService do Android — sem root',
+      'Chamadas e contatos nunca saem do aparelho',
+      'Atualizações OTA pelo próprio app via GitHub Releases',
     ],
-    category: 'Utilities',
+    category: 'Utilitários',
     icon: 'quieto',
     iconUrl: '/icons/quieto.png',
     color: '#7C6CFF',
@@ -211,30 +211,30 @@ export const appConfigs: AppConfig[] = [
     apkPattern: '^Quieto-.*\\.apk$',
     sourceRepo: 'quieto',
     screenshots: [
-      { src: '/shots/quieto-1.jpg', alt: 'Dashboard filtering unknown callers' },
-      { src: '/shots/quieto-2.jpg', alt: 'All calls blocked, dark theme' },
-      { src: '/shots/quieto-3.jpg', alt: 'Filter setup and permissions' },
-      { src: '/shots/quieto-4.jpg', alt: 'Pix contribution screen' },
-      { src: '/shots/quieto-5.jpg', alt: 'Feedback form' },
+      { src: '/shots/quieto-1.jpg', alt: 'Painel filtrando chamadas desconhecidas' },
+      { src: '/shots/quieto-2.jpg', alt: 'Todas as chamadas bloqueadas, tema escuro' },
+      { src: '/shots/quieto-3.jpg', alt: 'Configuração do filtro e permissões' },
+      { src: '/shots/quieto-4.jpg', alt: 'Tela de contribuição via Pix' },
+      { src: '/shots/quieto-5.jpg', alt: 'Formulário de comentários' },
     ],
   },
   {
     id: 'qr-studio',
     name: 'QR Studio',
     packageName: 'com.lucassilva.qrstudio',
-    tagline: 'Offline QR generator and scanner, with no ads.',
+    tagline: 'Gerador e leitor de QR Code offline, sem anúncios.',
     description:
-      'QR Studio generates QR codes for links, Wi-Fi, Pix, contacts, e-mail, WhatsApp and locations, then renders them at 1440 px with custom palettes, gradients, dot shapes and a centre logo. It also scans images, PDFs and Office documents for one or many codes — entirely on-device.',
+      'O QR Studio gera códigos QR para links, Wi-Fi, Pix, contatos, e-mail, WhatsApp e localizações, e os renderiza em 1440 px com paletas personalizadas, gradientes, formatos de pontos e logo central. Também escaneia imagens, PDFs e documentos do Office em busca de um ou vários códigos — tudo no aparelho.',
     features: [
-      '10 ready-made templates, including Pix BR Code',
-      'Wi-Fi, vCard, geo, SMS and WhatsApp payloads',
-      'Custom palettes, gradients, dot shapes and centre logo',
-      '1440 px PNG export with the required 4-module quiet zone',
-      'Batch scanning of images, PDFs and DOCX files',
-      'Local history of the last 60 codes',
-      'In-app OTA updates from GitHub Releases',
+      '10 modelos prontos, incluindo Pix BR Code',
+      'Conteúdos Wi-Fi, vCard, localização, SMS e WhatsApp',
+      'Paletas personalizadas, gradientes, formatos de pontos e logo central',
+      'Exportação PNG em 1440 px com a zona de silêncio de 4 módulos exigida',
+      'Leitura em lote de imagens, PDFs e arquivos DOCX',
+      'Histórico local dos últimos 60 códigos',
+      'Atualizações OTA pelo próprio app via GitHub Releases',
     ],
-    category: 'Utilities',
+    category: 'Utilitários',
     icon: 'qr',
     color: '#22D3EE',
     minAndroid: 'Android 8.0+',
@@ -251,17 +251,17 @@ export const appConfigs: AppConfig[] = [
     id: 'nfs-web',
     name: 'NFS Web',
     packageName: 'xyz.nfs2se.app',
-    tagline: 'Classic Need for Speed in a native Android shell.',
+    tagline: 'Need for Speed clássico em um shell Android nativo.',
     description:
-      'NFS Web wraps the browser-based Need for Speed builds in a native Android app: a launcher with game cards, touch controls, and a gamepad binder that delivers input straight into the game. Downloads keep running in the background, and update notes are built in.',
+      'O NFS Web embrulha as builds de Need for Speed para navegador em um app Android nativo: um launcher com cartões de jogos, controles de toque e um mapeador de gamepad que entrega o input direto no jogo. Os downloads continuam em segundo plano e as notas de atualização ficam integradas.',
     features: [
-      'Launcher with multiple Need for Speed titles',
-      'Touch controls plus physical gamepad binding',
-      'Foreground-service downloads with progress',
-      'Fixed 2× internal resolution render path',
-      'In-app OTA updates from GitHub Releases (per-game notes)',
+      'Launcher com vários títulos de Need for Speed',
+      'Controles de toque e mapeamento de gamepad físico',
+      'Downloads em serviço em primeiro plano com progresso',
+      'Renderização interna fixa em 2× a resolução',
+      'Atualizações OTA pelo próprio app via GitHub Releases (notas por jogo)',
     ],
-    category: 'Gaming',
+    category: 'Jogos',
     icon: 'drift',
     iconUrl: '/icons/nfsweb.png',
     color: '#F59E0B',

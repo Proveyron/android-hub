@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T16:38:13.390Z",
+  "generatedAt": "2026-12-29T16:44:42.152Z",
   "owner": "Proveyron",
   "repos": {
     "universal-eq-releases": [
@@ -462,7 +462,7 @@
         "name": "NFS Web 3.6",
         "published": "2026-11-26T00:08:31Z",
         "prerelease": false,
-        "body": "Full pad pass-through (bind in-game); perf pass: non-game traffic off, 2x internal resolution, MSAA off.",
+        "body": "Passagem completa do controle (mapeie dentro do jogo); otimização: tráfego fora do jogo desativado, resolução interna 2x, MSAA desligado.",
         "assets": [
           {
             "name": "NFS-Web-3.6-arm64.apk",
@@ -485,7 +485,7 @@
         "name": "NFS Web 3.5",
         "published": "2026-11-25T23:53:54Z",
         "prerelease": false,
-        "body": "Binder uses the game's own key function (window.__nfsKey) - the same path as the on-screen touch controls - instead of DOM key events.",
+        "body": "O mapeador usa a própria função de teclas do jogo (window.__nfsKey) — o mesmo caminho dos controles de toque na tela — em vez de eventos de teclado do DOM.",
         "assets": [
           {
             "name": "NFS-Web-3.5-arm64.apk",
@@ -508,7 +508,7 @@
         "name": "NFS Web 3.4",
         "published": "2026-11-25T23:50:09Z",
         "prerelease": false,
-        "body": "Pad buttons masked in the page (axes kept), so only the binder's keys act; Start = pause by default; action+key toast and live controller readout.",
+        "body": "Botões do controle mascarados na página (eixos mantidos), então só as teclas do mapeador agem; Start = pausa por padrão; aviso de ação+tecla e leitura ao vivo do controle.",
         "assets": [
           {
             "name": "NFS-Web-3.4-arm64.apk",
@@ -531,7 +531,7 @@
         "name": "NFS Web 3.2",
         "published": "2026-11-25T23:41:50Z",
         "prerelease": false,
-        "body": "Binder: pump keys from inside the page (inline script) so they reach the games' own listeners.",
+        "body": "Mapeador: injeta teclas de dentro da página (script inline) para que cheguem aos listeners dos próprios jogos.",
         "assets": [
           {
             "name": "NFS-Web-3.2-arm64.apk",
@@ -554,7 +554,7 @@
         "name": "NFS Web 3.1",
         "published": "2026-11-25T23:34:48Z",
         "prerelease": false,
-        "body": "Binder: dispatch key events in the page realm (page.KeyboardEvent + page.dispatchEvent) so the games actually see them. Launcher shows build; Controller shows live pad input.",
+        "body": "Mapeador: dispara eventos de tecla no contexto da página (page.KeyboardEvent + page.dispatchEvent) para que os jogos realmente os vejam. O launcher mostra a build; o Controle mostra o input ao vivo do gamepad.",
         "assets": [
           {
             "name": "NFS-Web-3.1-arm64.apk",
@@ -577,7 +577,7 @@
         "name": "NFS Web 2.9",
         "published": "2026-11-25T21:37:38Z",
         "prerelease": false,
-        "body": "Binder diagnostics + forced extension update: first bind shows a Binder: toast, DOM path used when the page polls, Gecko key fallback otherwise.",
+        "body": "Diagnóstico do mapeador + atualização forçada da extensão: no primeiro mapeamento aparece um aviso 'Binder:', usa o caminho DOM quando a página faz polling e fallback de teclas Gecko caso contrário.",
         "assets": [
           {
             "name": "NFS-Web-2.9-arm64.apk",
@@ -600,7 +600,7 @@
         "name": "NFS Web 2.8",
         "published": "2026-11-25T21:33:23Z",
         "prerelease": false,
-        "body": "Custom controller binds fixed: binder keys are delivered to the page as DOM key events via the app server (long-poll), so they reach the game.",
+        "body": "Mapeamentos de controle personalizados corrigidos: as teclas do mapeador são entregues à página como eventos de teclado do DOM pelo servidor do app (long-poll), então chegam ao jogo.",
         "assets": [
           {
             "name": "NFS-Web-2.8-arm64.apk",
@@ -623,7 +623,7 @@
         "name": "NFS Web 2.7",
         "published": "2026-11-25T21:28:23Z",
         "prerelease": false,
-        "body": "Background downloads: foreground service + progress notification + wake lock, session kept active, page told it stays visible.",
+        "body": "Downloads em segundo plano: serviço em primeiro plano + notificação de progresso + wake lock, sessão mantida ativa e página informada de que continua visível.",
         "assets": [
           {
             "name": "NFS-Web-2.7-arm64.apk",
@@ -646,7 +646,7 @@
         "name": "NFS Web 2.6",
         "published": "2026-11-25T21:26:19Z",
         "prerelease": false,
-        "body": "Launcher fits the screen in landscape: game cards in one row, compact header and controls, wrapping/ellipsized text.",
+        "body": "Launcher ajustado à tela na horizontal: cartões de jogos em uma linha, cabeçalho e controles compactos, texto com quebra/reticências.",
         "assets": [
           {
             "name": "NFS-Web-2.6-arm64.apk",
@@ -669,7 +669,7 @@
         "name": "NFS Web 2.5",
         "published": "2026-11-25T21:24:21Z",
         "prerelease": false,
-        "body": "Controller fixes: pads setting forced on before the page reads it; start waits for the browser to expose the pad; native stick/trigger->keys fallback if no pad is exposed in 4s.",
+        "body": "Correções do controle: configuração de gamepads forçada antes de a página ler; o início espera o navegador expor o controle; fallback nativo de analógicos/gatilhos para teclas se nenhum controle aparecer em 4 s.",
         "assets": [
           {
             "name": "NFS-Web-2.5-arm64.apk",
@@ -692,7 +692,7 @@
         "name": "NFS Web 2.4",
         "published": "2026-11-25T21:21:11Z",
         "prerelease": false,
-        "body": "2.4 (versionCode 14): back returns to the launcher so another game can be started; no live-site fallback (which caused a second download under a different origin); UI fitted to the screen (scrollable launcher, wrapping labels, scrollable update notes).",
+        "body": "2.4 (versionCode 14): voltar retorna ao launcher para iniciar outro jogo; sem fallback para o site ao vivo (que causava um segundo download em outra origem); interface ajustada à tela (launcher com rolagem, rótulos com quebra, notas de atualização com rolagem).",
         "assets": [
           {
             "name": "NFS-Web-2.4-arm64.apk",
@@ -715,7 +715,7 @@
         "name": "NFS Web 2.3",
         "published": "2026-11-25T21:18:42Z",
         "prerelease": false,
-        "body": "NFS Web 2.3 (versionCode 13). Native-only UI, controller-aware start, download progress. OTA manifest: update.json",
+        "body": "NFS Web 2.3 (versionCode 13). Interface nativa, início ciente do controle, progresso de download. Manifesto OTA: update.json",
         "assets": [
           {
             "name": "NFS-Web-2.3-arm64.apk",
@@ -738,7 +738,7 @@
         "name": "LeanMirror 3.0.1",
         "published": "2026-12-29T16:14:15Z",
         "prerelease": false,
-        "body": "## LeanMirror 3.0.1\n\nAdds **in-app OTA updates** to the universal phone + TV app.\n\n- Silent update check on launch (skipped while casting) plus a **Check for updates** button in the phone Cast tab and TV Transmitir tab.\n- Same release contract as RTA 31 and Universal EQ: public OTA repository `Proveyron/universal-eq-releases`, tags `leanmirror-v<versionCode>`, `update.json` + APK assets.\n- Verifies SHA-256, package name, `versionCode` and signing certificate before opening Android's installer. \"Not now\" remembers the dismissed version.\n- No token is embedded; checks and downloads are anonymous.\n\nExisting 3.0 installs need this APK installed once manually (3.0 has no updater); every later version can update from inside the app.\n\n### Assets\n- `LeanMirror-3.0.1-universal.apk` — same APK for the TV box and the phone.\n- `LeanMirrorAudioHelper.jar` — optional ADB helper daemon for audio-on-TV-only and 5G hotspot control.",
+        "body": "## LeanMirror 3.0.1\n\nAdiciona **atualizações OTA pelo próprio app** ao app universal de celular + TV.\n\n- Verificação silenciosa ao abrir (ignorada durante a transmissão) e botão **Procurar atualizações** na aba Transmitir do celular e na aba Transmitir da TV.\n- Mesmo contrato dos outros apps: repositório público `Proveyron/universal-eq-releases`, tags `leanmirror-v<versionCode>`, assets `update.json` + APK.\n- Verifica SHA-256, pacote, `versionCode` e certificado de assinatura antes de abrir o instalador do Android. “Agora não” lembra a versão dispensada.\n- Nenhum token embutido; verificações e downloads são anônimos.\n\nInstalações 3.0 precisam instalar este APK uma vez manualmente (a 3.0 não tem atualizador); todas as versões seguintes podem atualizar por dentro do app.\n\n### Assets\n- `LeanMirror-3.0.1-universal.apk` — mesmo APK para a TV e para o celular.\n- `LeanMirrorAudioHelper.jar` — daemon auxiliar ADB opcional para áudio só na TV e controle do hotspot 5G.",
         "assets": [
           {
             "name": "LeanMirror-3.0.1-universal.apk",
@@ -761,7 +761,7 @@
         "name": "LeanHome 1.3",
         "published": "2026-12-29T16:31:12Z",
         "prerelease": false,
-        "body": "## LeanHome 1.3\n\nAdds **in-app OTA updates** to the Android TV launcher.\n\n- Silent update check on launch and **Settings > Check for updates**.\n- Uses the same release contract as LeanMirror / RTA 31 / Universal EQ: public `Proveyron/universal-eq-releases`, tags `leanhome-v<versionCode>`, APK + `update.json`.\n- Verifies SHA-256, package name, versionCode and signing certificate before opening Android's installer.\n- Network permission is used only for update checks/downloads (no analytics, accounts or remote feeds).\n\n### Asset\n- `LeanHome-1.3.apk` - Android 9+ TV launcher (`com.leanhome.tv`).",
+        "body": "## LeanHome 1.3\n\nAdiciona **atualizações OTA pelo próprio app** ao launcher Android TV.\n\n- Verificação silenciosa ao abrir e **Configurações > Procurar atualizações**.\n- Usa o mesmo contrato do LeanMirror / RTA 31 / Universal EQ: repositório público `Proveyron/universal-eq-releases`, tags `leanhome-v<versionCode>`, APK + `update.json`.\n- Verifica SHA-256, pacote, versionCode e certificado de assinatura antes de abrir o instalador do Android.\n- A permissão de rede é usada apenas para verificar/baixar atualizações (sem analytics, contas ou feeds remotos).\n\n### Asset\n- `LeanHome-1.3.apk` - launcher Android 9+ (`com.leanhome.tv`).",
         "assets": [
           {
             "name": "LeanHome-1.3.apk",

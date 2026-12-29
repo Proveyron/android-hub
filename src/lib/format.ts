@@ -1,28 +1,32 @@
 export function formatBytes(bytes: number): string {
-  if (!bytes) return '—';
+  if (!bytes) return '-';
   const mb = bytes / (1024 * 1024);
   if (mb >= 0.95) {
-    return `${mb >= 10 ? Math.round(mb) : mb.toFixed(1)} MB`;
+    const value = mb >= 10 ? Math.round(mb) : Number(mb.toFixed(1));
+    return `${value.toLocaleString('pt-BR')} MB`;
   }
   const kb = bytes / 1024;
-  return `${kb >= 10 ? Math.round(kb) : kb.toFixed(1)} KB`;
+  const value = kb >= 10 ? Math.round(kb) : Number(kb.toFixed(1));
+  return `${value.toLocaleString('pt-BR')} KB`;
 }
 
 export function formatDate(iso: string): string {
-  if (!iso) return '—';
+  if (!iso) return '-';
   const date = new Date(`${iso}T00:00:00Z`);
   if (Number.isNaN(date.getTime())) return iso;
-  return new Intl.DateTimeFormat('en-US', {
-    month: 'short',
+  return new Intl.DateTimeFormat('pt-BR', {
     day: 'numeric',
+    month: 'short',
     year: 'numeric',
     timeZone: 'UTC',
-  }).format(date);
+  })
+    .format(date)
+    .replace('.', '');
 }
 
 export function formatCount(count: number): string {
   if (count < 1000) return `${count}`;
-  return new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(
+  return new Intl.NumberFormat('pt-BR', { notation: 'compact', maximumFractionDigits: 1 }).format(
     count,
   );
 }

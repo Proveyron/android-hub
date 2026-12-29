@@ -17,9 +17,9 @@ interface LibraryProps {
 }
 
 const sortLabels: Record<SortKey, string> = {
-  newest: 'Newest',
-  name: 'A → Z',
-  size: 'File size',
+  newest: 'Mais recentes',
+  name: 'A–Z',
+  size: 'Tamanho',
   downloads: 'Downloads',
 };
 
@@ -30,7 +30,7 @@ export function Library({ apps, query, category, onCategory, onOpen, onReset }: 
   const needle = query.trim().toLowerCase();
 
   const filtered = apps.filter((app) => {
-    if (category !== 'All Apps' && app.category !== category) return false;
+    if (category !== 'Todos os apps' && app.category !== category) return false;
     if (onlyFeatured && !app.featured) return false;
     if (!needle) return true;
     return [
@@ -49,7 +49,7 @@ export function Library({ apps, query, category, onCategory, onOpen, onReset }: 
   const sorted = [...filtered].sort((a, b) => {
     switch (sort) {
       case 'name':
-        return a.name.localeCompare(b.name);
+        return a.name.localeCompare(b.name, 'pt-BR');
       case 'size':
         return b.sizeBytes - a.sizeBytes;
       case 'downloads':
@@ -60,13 +60,15 @@ export function Library({ apps, query, category, onCategory, onOpen, onReset }: 
   });
 
   const countByCategory = (option: CategoryFilter) =>
-    option === 'All Apps' ? apps.length : apps.filter((app) => app.category === option).length;
+    option === 'Todos os apps'
+      ? apps.length
+      : apps.filter((app) => app.category === option).length;
 
   return (
     <section id="library" className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
       <SectionHeading
-        title="App Library"
-        subtitle={`${filtered.length} of ${apps.length} apps · every version is one click away`}
+        title="Biblioteca de apps"
+        subtitle={`${filtered.length} de ${apps.length} apps · todas as versões a um clique`}
         icon={<SlidersHorizontal size={14} className="text-accent-blue" />}
       />
 
@@ -105,12 +107,12 @@ export function Library({ apps, query, category, onCategory, onOpen, onReset }: 
               : 'border-white/10 bg-white/[0.02] text-gray-400 hover:text-gray-200'
           }`}
         >
-          <Star size={12} /> Featured only
+          <Star size={12} /> Só destaques
         </button>
 
         {needle && (
           <span className="text-xs text-gray-500">
-            Searching for <span className="text-gray-300">“{query}”</span>
+            Buscando por <span className="text-gray-300">"{query}"</span>
           </span>
         )}
 
@@ -164,18 +166,18 @@ function EmptyState({
       <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/5">
         <SearchX size={24} className="text-gray-500" />
       </span>
-      <h3 className="mt-4 text-base font-semibold text-white">No apps found</h3>
+      <h3 className="mt-4 text-base font-semibold text-white">Nenhum app encontrado</h3>
       <p className="mt-1 max-w-sm text-sm text-gray-500">
         {query
-          ? `Nothing matches "${query}".`
-          : `Nothing in the "${category}" category yet.`}{' '}
-        Try a broader search.
+          ? `Nada corresponde a "${query}".`
+          : `Nada na categoria "${category}" ainda.`}{' '}
+        Tente uma busca mais ampla.
       </p>
       <button
         onClick={onReset}
         className="mt-5 rounded-lg border border-accent-cyan/40 bg-accent-cyan/10 px-4 py-2 text-xs font-semibold text-accent-cyan transition hover:bg-accent-cyan/20"
       >
-        Reset filters
+        Limpar filtros
       </button>
     </div>
   );

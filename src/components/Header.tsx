@@ -8,23 +8,26 @@ interface HeaderProps {
 }
 
 const navLinks = [
-  { id: 'hero', label: 'Overview' },
-  { id: 'featured', label: 'Featured' },
-  { id: 'library', label: 'Library' },
-  { id: 'latest', label: 'Latest' },
-  { id: 'install', label: 'Install' },
+  { id: 'hero', label: 'Visão geral' },
+  { id: 'featured', label: 'Destaques' },
+  { id: 'library', label: 'Biblioteca' },
+  { id: 'latest', label: 'Novidades' },
+  { id: 'install', label: 'Instalação' },
 ];
 
 export function Header({ query, onQuery, onJump }: HeaderProps) {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/5 bg-ink-950/95 backdrop-blur-xl">
+    <header
+      className="sticky top-0 z-40 border-b border-white/5 bg-ink-950/95 backdrop-blur-xl"
+      style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
+    >
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6">
         <button
           onClick={() => onJump('hero')}
           className="flex shrink-0 items-center gap-2.5"
-          aria-label="Android Hub home"
+          aria-label="Início do Hub Android"
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-accent-cyan/30 bg-accent-cyan/10">
             <Smartphone size={18} className="text-accent-cyan" />
@@ -32,7 +35,7 @@ export function Header({ query, onQuery, onJump }: HeaderProps) {
           <span className="hidden text-left sm:block">
             <span className="block text-sm font-bold tracking-tight text-white">PROVEYRON</span>
             <span className="block text-[10px] uppercase tracking-widest text-gray-500">
-              Android Hub
+              Hub Android
             </span>
           </span>
         </button>
@@ -46,15 +49,15 @@ export function Header({ query, onQuery, onJump }: HeaderProps) {
             value={query}
             onChange={(event) => onQuery(event.target.value)}
             onFocus={() => onJump('library')}
-            placeholder="Search apps…"
+            placeholder="Buscar apps..."
             className="w-full rounded-xl border border-white/10 bg-white/[0.03] py-2 pl-9 pr-8 text-sm text-gray-200 placeholder:text-gray-600 transition focus:border-accent-cyan/40 focus:bg-white/[0.05]"
-            aria-label="Search applications"
+            aria-label="Buscar aplicativos"
           />
           {query && (
             <button
               onClick={() => onQuery('')}
               className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-gray-500 hover:text-white"
-              aria-label="Clear search"
+              aria-label="Limpar busca"
             >
               <X size={14} />
             </button>
@@ -78,7 +81,7 @@ export function Header({ query, onQuery, onJump }: HeaderProps) {
           target="_blank"
           rel="noopener noreferrer"
           className="flex h-9 shrink-0 items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 text-gray-300 transition hover:bg-white/10 hover:text-white"
-          aria-label="Proveyron on GitHub"
+          aria-label="Proveyron no GitHub"
         >
           <Github size={16} />
           <span className="hidden text-xs font-medium xl:inline">GitHub</span>
@@ -87,7 +90,7 @@ export function Header({ query, onQuery, onJump }: HeaderProps) {
         <button
           onClick={() => setOpen((value) => !value)}
           className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-gray-300 lg:hidden"
-          aria-label="Toggle navigation"
+          aria-label="Abrir navegação"
           aria-expanded={open}
         >
           {open ? <X size={16} /> : <Menu size={16} />}

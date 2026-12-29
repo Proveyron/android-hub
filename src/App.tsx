@@ -12,7 +12,7 @@ import { Footer } from '@/components/Footer';
 
 export default function App() {
   const [query, setQuery] = useState('');
-  const [category, setCategory] = useState<CategoryFilter>('All Apps');
+  const [category, setCategory] = useState<CategoryFilter>('Todos os apps');
   const [selected, setSelected] = useState<AndroidApp | null>(null);
 
   const featuredApps = useMemo(
@@ -57,7 +57,7 @@ export default function App() {
           onOpen={setSelected}
           onReset={() => {
             setQuery('');
-            setCategory('All Apps');
+            setCategory('Todos os apps');
           }}
         />
 

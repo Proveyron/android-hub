@@ -5,11 +5,11 @@ import { DownloadButton } from './DownloadButton';
 import { formatBytes, formatCount, formatDate } from '@/lib/format';
 
 const categoryColor: Record<Category, string> = {
-  Audio: 'text-emerald-400 border-emerald-400/30 bg-emerald-400/10',
-  Utilities: 'text-accent-cyan border-accent-cyan/30 bg-accent-cyan/10',
-  Finance: 'text-lime-400 border-lime-400/30 bg-lime-400/10',
-  Gaming: 'text-accent-violet border-accent-violet/30 bg-accent-violet/10',
-  Experimental: 'text-amber-400 border-amber-400/30 bg-amber-400/10',
+  'Áudio': 'text-emerald-400 border-emerald-400/30 bg-emerald-400/10',
+  'Utilitários': 'text-accent-cyan border-accent-cyan/30 bg-accent-cyan/10',
+  'Finanças': 'text-lime-400 border-lime-400/30 bg-lime-400/10',
+  'Jogos': 'text-accent-violet border-accent-violet/30 bg-accent-violet/10',
+  'Experimentais': 'text-amber-400 border-amber-400/30 bg-amber-400/10',
 };
 
 interface AppCardProps {
@@ -38,12 +38,12 @@ export function AppCard({ app, onOpen }: AppCardProps) {
             </span>
             {!released && (
               <span className="rounded-full border border-amber-400/30 bg-amber-400/10 px-2 py-0.5 text-[10px] font-medium text-amber-400">
-                In development
+                Em desenvolvimento
               </span>
             )}
             {app.featured && released && (
               <span className="rounded-full border border-accent-violet/30 bg-accent-violet/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-accent-violet">
-                Featured
+                Destaque
               </span>
             )}
           </div>
@@ -55,7 +55,7 @@ export function AppCard({ app, onOpen }: AppCardProps) {
       <dl className="grid grid-cols-2 gap-2 text-[11px] text-gray-400">
         <div className="flex items-center gap-1.5">
           <HardDrive size={12} className="text-gray-600" />
-          <span>{released ? formatBytes(app.sizeBytes) : 'No build yet'}</span>
+          <span>{released ? formatBytes(app.sizeBytes) : 'Sem build ainda'}</span>
         </div>
         <div className="flex items-center gap-1.5">
           <Smartphone size={12} className="text-gray-600" />
@@ -63,7 +63,7 @@ export function AppCard({ app, onOpen }: AppCardProps) {
         </div>
         <div className="flex items-center gap-1.5">
           <Calendar size={12} className="text-gray-600" />
-          <span>{released ? formatDate(app.updatedAt) : '—'}</span>
+          <span>{released ? formatDate(app.updatedAt) : '-'}</span>
         </div>
         <div className="flex items-center gap-1.5">
           <Download size={12} className="text-gray-600" />
@@ -75,7 +75,7 @@ export function AppCard({ app, onOpen }: AppCardProps) {
 
       <div className="mt-auto flex items-center justify-between gap-2 border-t border-white/5 pt-3">
         <span className="font-mono text-xs text-gray-500">
-          {released ? `v${app.version}` : 'Source only'}
+          {released ? `v${app.version}` : 'Só código-fonte'}
         </span>
         {released ? (
           <DownloadButton apkUrl={app.apkUrl} />
@@ -87,7 +87,7 @@ export function AppCard({ app, onOpen }: AppCardProps) {
             onClick={(event) => event.stopPropagation()}
             className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-gray-300 transition hover:bg-white/10 hover:text-white"
           >
-            View source <ArrowUpRight size={12} />
+            Ver código <ArrowUpRight size={12} />
           </a>
         )}
       </div>

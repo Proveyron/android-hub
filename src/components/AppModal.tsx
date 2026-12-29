@@ -63,16 +63,17 @@ export function AppModal({ app, onClose }: AppModalProps) {
   return (
     <div
       className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center sm:p-6"
+      style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="app-modal-title"
     >
       <div
-        className="relative flex max-h-[94vh] w-full max-w-4xl flex-col overflow-hidden rounded-t-3xl border border-white/10 bg-ink-900/95 shadow-2xl animate-scale-in sm:max-h-[92vh] sm:rounded-2xl"
+        className="relative flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-t-3xl border border-white/10 bg-ink-900/95 shadow-2xl animate-scale-in sm:max-h-[90dvh] sm:rounded-2xl"
         onClick={(event) => event.stopPropagation()}
       >
-        {/* Header */}
+        {/* Cabeçalho */}
         <div className="relative shrink-0 overflow-hidden border-b border-white/5 p-6 sm:p-7">
           <div
             className="pointer-events-none absolute inset-0 opacity-60"
@@ -83,7 +84,7 @@ export function AppModal({ app, onClose }: AppModalProps) {
           <button
             onClick={onClose}
             className="absolute right-4 top-4 z-10 rounded-lg border border-white/10 bg-white/5 p-1.5 text-gray-400 transition hover:bg-white/10 hover:text-white"
-            aria-label="Close details"
+            aria-label="Fechar detalhes"
           >
             <X size={16} />
           </button>
@@ -104,24 +105,24 @@ export function AppModal({ app, onClose }: AppModalProps) {
                   </span>
                 ) : (
                   <span className="rounded-full border border-amber-400/30 bg-amber-400/10 px-2 py-0.5 text-[10px] font-medium text-amber-400">
-                    In development
+                    Em desenvolvimento
                   </span>
                 )}
               </div>
-              <p className="mt-1 text-sm text-gray-400">by {app.developer}</p>
+              <p className="mt-1 text-sm text-gray-400">por {app.developer}</p>
               <p className="mt-2 text-sm text-gray-300">{app.tagline}</p>
             </div>
           </div>
         </div>
 
-        {/* Body */}
+        {/* Corpo */}
         <div className="grid flex-1 overflow-y-auto md:grid-cols-[minmax(0,1fr)_250px]">
           <div className="min-w-0 p-6 sm:p-7">
-            <Section title="About">
+            <Section title="Sobre">
               <p className="text-sm leading-relaxed text-gray-300">{app.description}</p>
             </Section>
 
-            <Section title="What it does">
+            <Section title="O que faz">
               <ul className="grid gap-2 sm:grid-cols-2">
                 {app.features.map((feature) => (
                   <li
@@ -136,7 +137,7 @@ export function AppModal({ app, onClose }: AppModalProps) {
             </Section>
 
             {app.screenshots.length > 0 && (
-              <Section title="Screenshots">
+              <Section title="Capturas de tela">
                 <div className="relative">
                   <div className="no-scrollbar flex gap-3 overflow-x-auto pb-2 pr-6">
                     {app.screenshots.map((shot) => (
@@ -160,13 +161,13 @@ export function AppModal({ app, onClose }: AppModalProps) {
                   <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-ink-900 to-transparent" />
                 </div>
                 <p className="mt-1 text-[10px] text-gray-600">
-                  Store artwork from the app repository · click to open full size
+                  Arte da loja do repositório do app · clique para abrir em tamanho real
                 </p>
               </Section>
             )}
 
             <Section
-              title="Version history"
+              title="Histórico de versões"
               right={
                 released ? (
                   <a
@@ -175,7 +176,7 @@ export function AppModal({ app, onClose }: AppModalProps) {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-[11px] text-gray-500 transition hover:text-accent-cyan"
                   >
-                    All releases <ArrowUpRight size={11} />
+                    Todos os lançamentos <ArrowUpRight size={11} />
                   </a>
                 ) : undefined
               }
@@ -183,7 +184,7 @@ export function AppModal({ app, onClose }: AppModalProps) {
               {released ? (
                 <>
                   <p className="mb-2 text-[10px] text-gray-600">
-                    Notes are copied from GitHub exactly as published.
+                    As notas são copiadas do GitHub exatamente como foram publicadas.
                   </p>
                   <div className="space-y-2">
                     {visibleVersions.map((version) => (
@@ -196,7 +197,7 @@ export function AppModal({ app, onClose }: AppModalProps) {
                             <span className="font-mono text-sm text-white">v{version.version}</span>
                             {version === latest && (
                               <span className="rounded-full border border-accent-cyan/30 bg-accent-cyan/10 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-accent-cyan">
-                                Latest
+                                Mais recente
                               </span>
                             )}
                             <span className="text-[11px] text-gray-500">
@@ -216,8 +217,8 @@ export function AppModal({ app, onClose }: AppModalProps) {
                           href={version.apkUrl}
                           download={version.apkName}
                           className="mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-lg border border-white/10 bg-white/5 p-2 text-gray-300 transition hover:border-accent-blue/40 hover:bg-accent-blue/10 hover:text-accent-blue"
-                          aria-label={`Download ${app.name} ${version.version}`}
-                          title={`Download ${version.apkName}`}
+                          aria-label={`Baixar ${app.name} ${version.version}`}
+                          title={`Baixar ${version.apkName}`}
                         >
                           <Download size={14} />
                         </a>
@@ -235,14 +236,14 @@ export function AppModal({ app, onClose }: AppModalProps) {
                         className={`transition-transform ${showAll ? 'rotate-180' : ''}`}
                       />
                       {showAll
-                        ? 'Show fewer versions'
-                        : `Show all ${app.versions.length} versions`}
+                        ? 'Mostrar menos versões'
+                        : `Mostrar todas as ${app.versions.length} versões`}
                     </button>
                   )}
                 </>
               ) : (
                 <div className="rounded-lg border border-white/5 bg-white/[0.02] p-4 text-sm text-gray-400">
-                  No public APK yet. The source is on GitHub while the build matures.
+                  Ainda não há APK público. O código está no GitHub enquanto a build amadurece.
                 </div>
               )}
             </Section>
@@ -250,41 +251,42 @@ export function AppModal({ app, onClose }: AppModalProps) {
             <div className="mt-6 flex items-start gap-2 rounded-lg border border-white/5 bg-white/[0.015] p-3 text-[11px] leading-relaxed text-gray-500">
               <Info size={14} className="mt-0.5 shrink-0 text-accent-cyan" />
               <p>
-                Android will ask you to allow installs from your browser the first time. Files are
-                served by GitHub Releases; newer builds can be installed over older ones.
+                O Android vai pedir para permitir instalações pelo navegador na primeira vez. Os
+                arquivos são servidos pelo GitHub Releases; builds mais novas podem ser instaladas
+                por cima das antigas.
               </p>
             </div>
           </div>
 
-          {/* Aside */}
+          {/* Lateral */}
           <aside className="border-t border-white/5 p-6 sm:p-7 md:border-l md:border-t-0">
             <dl className="space-y-3 text-xs">
-              <Meta icon={<Package size={11} />} label="Package" value={app.packageName} mono />
+              <Meta icon={<Package size={11} />} label="Pacote" value={app.packageName} mono />
               <Meta
                 icon={<HardDrive size={11} />}
-                label="Latest size"
-                value={released ? formatBytes(app.sizeBytes) : 'No build'}
+                label="Tamanho mais recente"
+                value={released ? formatBytes(app.sizeBytes) : 'Sem build'}
               />
-              <Meta icon={<Smartphone size={11} />} label="Requires" value={app.minAndroid} />
+              <Meta icon={<Smartphone size={11} />} label="Requer" value={app.minAndroid} />
               <Meta
                 icon={<Cpu size={11} />}
-                label="Architecture"
+                label="Arquitetura"
                 value={app.architectures.join(', ')}
               />
               <Meta
                 icon={<Calendar size={11} />}
-                label="First release"
-                value={released ? formatDate(app.releasedAt) : 'Not yet'}
+                label="Primeiro lançamento"
+                value={released ? formatDate(app.releasedAt) : 'Ainda não'}
               />
               <Meta
                 icon={<Download size={11} />}
-                label="APK downloads"
+                label="Downloads do APK"
                 value={formatCount(app.downloads)}
               />
               <Meta
                 icon={<History size={11} />}
-                label="Versions"
-                value={released ? `${app.versions.length} published` : '—'}
+                label="Versões"
+                value={released ? `${app.versions.length} publicadas` : '-'}
               />
             </dl>
 
@@ -294,7 +296,7 @@ export function AppModal({ app, onClose }: AppModalProps) {
                 className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.02] px-2.5 py-1.5 text-[11px] text-gray-400 transition hover:bg-white/5 hover:text-white"
               >
                 {copied ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
-                {copied ? 'Copied' : 'Copy package'}
+                {copied ? 'Copiado' : 'Copiar pacote'}
               </button>
             </div>
 
@@ -306,7 +308,7 @@ export function AppModal({ app, onClose }: AppModalProps) {
                 className="flex items-center justify-between gap-2 text-[11px] text-gray-400 transition hover:text-accent-cyan"
               >
                 <span className="inline-flex items-center gap-1.5">
-                  <Github size={12} /> Releases on GitHub
+                  <Github size={12} /> Lançamentos no GitHub
                 </span>
                 <ArrowUpRight size={11} />
               </a>
@@ -318,7 +320,7 @@ export function AppModal({ app, onClose }: AppModalProps) {
                   className="flex items-center justify-between gap-2 text-[11px] text-gray-400 transition hover:text-accent-cyan"
                 >
                   <span className="inline-flex items-center gap-1.5">
-                    <GitBranch size={12} /> Source code
+                    <GitBranch size={12} /> Código-fonte
                   </span>
                   <ArrowUpRight size={11} />
                 </a>
@@ -327,8 +329,11 @@ export function AppModal({ app, onClose }: AppModalProps) {
           </aside>
         </div>
 
-        {/* Footer */}
-        <div className="shrink-0 border-t border-white/10 bg-ink-950/80 px-6 py-4 backdrop-blur">
+        {/* Rodapé */}
+        <div
+          className="shrink-0 border-t border-white/10 bg-ink-950/80 px-6 py-4 backdrop-blur"
+          style={{ paddingBottom: 'calc(1rem + env(safe-area-inset-bottom, 0px))' }}
+        >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="min-w-0 text-xs text-gray-500">
               {released ? (
@@ -340,7 +345,7 @@ export function AppModal({ app, onClose }: AppModalProps) {
                   {formatDate(latest.date)}
                 </>
               ) : (
-                <span>No public build yet.</span>
+                <span>Ainda sem build pública.</span>
               )}
             </div>
             {released ? (
@@ -351,7 +356,7 @@ export function AppModal({ app, onClose }: AppModalProps) {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs font-medium text-gray-300 transition hover:bg-white/10 hover:text-white"
                 >
-                  <Github size={13} /> Releases
+                  <Github size={13} /> Lançamentos
                 </a>
                 <DownloadButton apkUrl={latest.apkUrl} variant="large" />
               </div>
@@ -363,7 +368,7 @@ export function AppModal({ app, onClose }: AppModalProps) {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs font-medium text-gray-300 transition hover:bg-white/10 hover:text-white"
                 >
-                  <GitBranch size={13} /> View source
+                  <GitBranch size={13} /> Ver código
                 </a>
               )
             )}

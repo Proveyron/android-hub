@@ -1,21 +1,21 @@
-export type Category = 'Audio' | 'Utilities' | 'Finance' | 'Gaming' | 'Experimental';
+export type Category = 'Áudio' | 'Utilitários' | 'Finanças' | 'Jogos' | 'Experimentais';
 
 export type Architecture = 'ARM64' | 'ARMv7' | 'Universal' | 'x86_64';
 
 export interface AppVersion {
-  /** Version name extracted from the APK file, e.g. "2.2.26". */
+  /** Nome da versão extraído do arquivo APK, ex.: "2.2.30". */
   version: string;
-  /** GitHub release tag, e.g. "universal-eq-v29". */
+  /** Tag da release no GitHub, ex.: "universal-eq-v33". */
   tag: string;
-  /** Release date (YYYY-MM-DD). */
+  /** Data da release (YYYY-MM-DD). */
   date: string;
-  /** Raw release notes from GitHub. */
+  /** Notas da release como publicadas no GitHub. */
   notes: string;
   sizeBytes: number;
   apkName: string;
   apkUrl: string;
   repo: string;
-  /** GitHub download counter for this APK asset at sync time. */
+  /** Contador de downloads do asset no GitHub no momento da sincronização. */
   downloads: number;
 }
 
@@ -32,9 +32,9 @@ export interface AndroidApp {
   tagline: string;
   description: string;
   category: Category;
-  /** Key for the generated fallback icon. */
+  /** Chave do ícone gerado de fallback. */
   icon: string;
-  /** Real launcher icon extracted from the APK or store assets. */
+  /** Ícone real do launcher (extraído do APK ou de materiais da loja). */
   iconUrl?: string;
   color: string;
   minAndroid: string;
@@ -46,10 +46,10 @@ export interface AndroidApp {
   screenshots: Screenshot[];
   features: string[];
 
-  /** All versions, newest first. Empty for apps that have no public build yet. */
+  /** Todas as versões, mais recentes primeiro. Vazio para apps sem build pública. */
   versions: AppVersion[];
 
-  /** Derived from the newest version. */
+  /** Derivado da versão mais recente. */
   version: string;
   sizeBytes: number;
   updatedAt: string;
