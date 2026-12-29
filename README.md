@@ -23,9 +23,11 @@ A interface do site é totalmente em **português (pt-BR)**.
 | QR Studio | Utilitários | 1.0.2 | `universal-eq-releases` (`qrstudio-v*`) + `qr-studio` | sim |
 | NFS Web | Jogos | 3.6 (arm64) | `universal-eq-releases` (`nfsweb-v*`) | sim (verificado no APK) |
 
-Cada linha é gerada a partir do GitHub Releases. Quando uma nova release é publicada (incluindo
-releases OTA em `universal-eq-releases`), o workflow agendado sincroniza o hub e o Vercel
-reimplanta automaticamente; sincronização manual: `npm run sync`.
+Cada linha é gerada a partir do GitHub Releases. **O hub busca as releases ao vivo a cada
+carregamento da página** (`fetchLiveHubData`, direto na API pública do GitHub): quando uma nova
+release é publicada (incluindo releases OTA em `universal-eq-releases`), ela aparece no hub
+imediatamente, sem commit e sem novo deploy. O `src/releases.json` embutido serve apenas de
+snapshot inicial/fallback se a API estiver indisponível.
 
 ## Contrato de OTA (compartilhado por todos os apps)
 
@@ -55,27 +57,25 @@ npm run typecheck
 npm run lint
 ```
 
-## Atualizando os dados de releases
+## Dados de releases ao vivo
 
-```bash
-npm run sync
-```
+Nada precisa ser commitado quando um app lança uma versão nova. No carregamento da página o
+front-end consulta `https://api.github.com/repos/Proveyron/<repo>/releases` para os repositórios
+listados em `RELEASE_REPOS` (`universal-eq-releases`, `universal-eq` e `LeanMirror`), combina com
+`src/apps.config.ts` e atualiza versões, tamanhos, downloads e notas na hora.
 
-`scripts/sync-releases.mjs` lê os repositórios listados em `RELEASE_REPOS` (atualmente
-`universal-eq-releases`, `universal-eq` e `LeanMirror`) e grava `src/releases.json`. Use um token
-em `GITHUB_TOKEN` se atingir o limite da API anônima:
-
-```powershell
-$env:GITHUB_TOKEN = (gh auth token)
-npm run sync
-```
+- Sem a API disponível (offline/limite de taxa), o site usa o snapshot de `src/releases.json`
+  embutido no bundle.
+- `npm run sync` continua disponível apenas para atualizar esse snapshot de fallback manualmente
+  (`GITHUB_TOKEN` opcional), mas não é mais agendado nem necessário para publicar releases.
 
 ## Como os dados são montados
 
 ```
-GitHub Releases  ->  scripts/sync-releases.mjs  ->  src/releases.json
-                                                          |
-src/apps.config.ts (nome, textos, categoria, ícones) ->  src/data.ts  ->  UI
+API do GitHub (ao vivo no carregamento) ─┐
+                                         ├─> buildHubData() -> UI
+src/releases.json (fallback embutido) ───┤
+src/apps.config.ts (textos, ícones) ─────┘
 ```
 
 Para cada app em `src/apps.config.ts`:
@@ -113,9 +113,7 @@ public/
   icons/                ícones reais dos apps (APK ou assets da loja)
   shots/                capturas reais (Quieto, RTA 31)
 scripts/
-  sync-releases.mjs
-.github/workflows/
-  sync-releases.yml     atualiza src/releases.json diária/manualmente (Vercel reimplanta no push)
+  sync-releases.mjs     atualização manual opcional do snapshot de fallback
 ```
 
 ## Deploy
@@ -124,10 +122,9 @@ O site está no ar na **Vercel**: https://proveyron.vercel.app/ (projeto
 `proveyrons-projects/android-hub`, conectado a este repositório do GitHub — todo push para `main`
 reimplanta a produção).
 
-`npm run build` gera um bundle estático em `dist/` com o snapshot de releases embutido; nenhuma
-variável de ambiente é necessária em runtime. O workflow `.github/workflows/sync-releases.yml`
-atualiza `src/releases.json` todo dia (e manualmente via dispatch) e faz commit, o que dispara o
-deploy na Vercel.
+`npm run build` gera um bundle estático em `dist/`; nenhuma variável de ambiente é necessária em
+runtime. O Vercel reimplanta a produção a cada push em `main`. Não há workflow agendado nem commit
+automático de releases: as versões novas são carregadas ao vivo no navegador do visitante.
 
 Deploy manual a partir da raiz do repositório:
 

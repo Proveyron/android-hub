@@ -1,8 +1,7 @@
 import { Github, Heart, Smartphone } from 'lucide-react';
-import { lastSynced } from '@/data';
 import { formatDate } from '@/lib/format';
 
-export function Footer() {
+export function Footer({ lastSynced }: { lastSynced: string }) {
   return (
     <footer className="mt-12 border-t border-white/5 bg-ink-950/60">
       <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-8 pb-[calc(2rem+env(safe-area-inset-bottom,0px))] sm:flex-row sm:items-center sm:justify-between sm:px-6">

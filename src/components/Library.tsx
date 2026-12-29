@@ -1,11 +1,12 @@
 import type { AndroidApp } from '@/types';
-import { categories, type CategoryFilter } from '@/data';
 import { AppCard } from './AppCard';
 import { SectionHeading } from './SectionHeading';
 import { ArrowDownUp, SearchX, SlidersHorizontal, Star } from 'lucide-react';
 import { useState } from 'react';
 
 type SortKey = 'newest' | 'name' | 'size' | 'downloads';
+
+type CategoryFilter = 'Todos os apps' | AndroidApp['category'];
 
 interface LibraryProps {
   apps: AndroidApp[];
@@ -28,6 +29,10 @@ export function Library({ apps, query, category, onCategory, onOpen, onReset }: 
   const [onlyFeatured, setOnlyFeatured] = useState(false);
 
   const needle = query.trim().toLowerCase();
+  const categoryOptions: CategoryFilter[] = [
+    'Todos os apps',
+    ...Array.from(new Set(apps.map((app) => app.category))),
+  ];
 
   const filtered = apps.filter((app) => {
     if (category !== 'Todos os apps' && app.category !== category) return false;
@@ -73,7 +78,7 @@ export function Library({ apps, query, category, onCategory, onOpen, onReset }: 
       />
 
       <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
-        {categories.map((option) => {
+        {categoryOptions.map((option) => {
           const active = option === category;
           return (
             <button
