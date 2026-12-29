@@ -24,11 +24,6 @@ body {
   padding-right: env(safe-area-inset-right, 0px);
 }
 
-/* Âncoras de seção nunca ficam por baixo do cabeçalho no celular. */
-section[id] {
-  scroll-margin-top: calc(4.75rem + env(safe-area-inset-top, 0px));
-}
-
 /* Scrollbar */
 ::-webkit-scrollbar {
   width: 10px;

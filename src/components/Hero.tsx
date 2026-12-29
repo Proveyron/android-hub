@@ -66,7 +66,7 @@ export function Hero({
             </div>
 
             <dl className="mt-10 grid max-w-lg grid-cols-3 gap-4">
-              <Stat label="Apps" value={`${totalApps}`} sub="disponíveis agora" />
+              <Stat label="Apps" value={`${totalApps}`} sub="disponíveis" />
               <Stat label="Versões" value={formatCount(totalReleases)} sub="de APK" />
               <Stat label="Downloads" value={formatCount(totalDownloads)} sub="no GitHub" />
             </dl>
