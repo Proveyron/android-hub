@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T16:44:42.152Z",
+  "generatedAt": "2026-12-29T16:53:14.570Z",
   "owner": "Proveyron",
   "repos": {
     "universal-eq-releases": [
@@ -13,7 +13,7 @@
           {
             "name": "Universal-EQ-2.2.30.apk",
             "size": 822171,
-            "downloads": 2,
+            "downloads": 3,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v33/Universal-EQ-2.2.30.apk"
           },
@@ -27,7 +27,7 @@
           {
             "name": "update.json",
             "size": 543,
-            "downloads": 1,
+            "downloads": 2,
             "contentType": "application/json",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v33/update.json"
           }
@@ -283,14 +283,14 @@
           {
             "name": "RTA31-1.1.7.apk",
             "size": 361892,
-            "downloads": 3,
+            "downloads": 4,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/rta31-v9/RTA31-1.1.7.apk"
           },
           {
             "name": "update.json",
             "size": 470,
-            "downloads": 5,
+            "downloads": 6,
             "contentType": "application/json",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/rta31-v9/update.json"
           }
@@ -398,14 +398,14 @@
           {
             "name": "Quieto-1.0.1.apk",
             "size": 2301416,
-            "downloads": 2,
+            "downloads": 3,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/quieto-v2/Quieto-1.0.1.apk"
           },
           {
             "name": "update.json",
             "size": 319,
-            "downloads": 4,
+            "downloads": 5,
             "contentType": "application/json",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/quieto-v2/update.json"
           }
@@ -421,14 +421,14 @@
           {
             "name": "QRStudio-1.0.2.apk",
             "size": 1875204,
-            "downloads": 3,
+            "downloads": 4,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/qrstudio-v3/QRStudio-1.0.2.apk"
           },
           {
             "name": "update.json",
             "size": 332,
-            "downloads": 5,
+            "downloads": 6,
             "contentType": "application/json",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/qrstudio-v3/update.json"
           }
@@ -467,14 +467,14 @@
           {
             "name": "NFS-Web-3.6-arm64.apk",
             "size": 96041283,
-            "downloads": 2,
+            "downloads": 4,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v26/NFS-Web-3.6-arm64.apk"
           },
           {
             "name": "update.json",
             "size": 438,
-            "downloads": 2,
+            "downloads": 4,
             "contentType": "application/json",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v26/update.json"
           }
@@ -734,6 +734,29 @@
         ]
       },
       {
+        "tag": "leanmirror-v5",
+        "name": "LeanMirror 3.0.2",
+        "published": "2026-12-29T16:53:03Z",
+        "prerelease": false,
+        "body": "## LeanMirror 3.0.2\n\nCorrige o áudio que continuava saindo no alto-falante do celular durante a transmissão (ex.: Galaxy S24 Ultra).\n\n- **Protetor de mudo no app:** durante qualquer transmissão (com o helper ou no fallback `AudioPlaybackCapture`) o app aplica `ADJUST_MUTE` no `STREAM_MUSIC`. É só o sinalizador de mudo: o valor/etapas de volume definidos pelo usuário nunca são alterados e o áudio capturado continua em nível cheio na TV (as duas capturas são pré-volume).\n- Se o usuário mexer no volume durante a transmissão, um receptor de `VOLUME_CHANGED` reaplica o mudo — o celular continua silencioso e o volume fica no valor que o usuário deixou.\n- Ao desconectar, o estado original de mudo é restaurado; mudos deixados por sessões encerradas à força são limpos ao iniciar o serviço.\n- Handshake do helper agora espera até 3 s (antes 1,5 s), dando tempo para OEMs como a Samsung registrarem a política de loopback antes de cair no fallback.\n- O volume do celular continua sem ser escrito pelo app; o audio-helper não mudou (não precisa reenviar o JAR).\n\n### Assets\n- `LeanMirror-3.0.2-universal.apk` — mesmo APK para TV e celular.\n- `LeanMirrorAudioHelper.jar` — helper ADB opcional para áudio só na TV e controle do hotspot 5G.",
+        "assets": [
+          {
+            "name": "LeanMirror-3.0.2-universal.apk",
+            "size": 386140,
+            "downloads": 0,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v5/LeanMirror-3.0.2-universal.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 385,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v5/update.json"
+          }
+        ]
+      },
+      {
         "tag": "leanmirror-v4",
         "name": "LeanMirror 3.0.1",
         "published": "2026-12-29T16:14:15Z",
@@ -743,14 +766,14 @@
           {
             "name": "LeanMirror-3.0.1-universal.apk",
             "size": 384168,
-            "downloads": 2,
+            "downloads": 4,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v4/LeanMirror-3.0.1-universal.apk"
           },
           {
             "name": "update.json",
             "size": 371,
-            "downloads": 1,
+            "downloads": 2,
             "contentType": "application/json",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v4/update.json"
           }
@@ -766,14 +789,14 @@
           {
             "name": "LeanHome-1.3.apk",
             "size": 1240463,
-            "downloads": 0,
+            "downloads": 2,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanhome-v4/LeanHome-1.3.apk"
           },
           {
             "name": "update.json",
             "size": 332,
-            "downloads": 0,
+            "downloads": 1,
             "contentType": "application/json",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanhome-v4/update.json"
           }
@@ -789,14 +812,14 @@
           {
             "name": "CryptoPortfolio-1.1.1.apk",
             "size": 6697733,
-            "downloads": 0,
+            "downloads": 2,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/cryptoportfolio-v3/CryptoPortfolio-1.1.1.apk"
           },
           {
             "name": "update.json",
             "size": 383,
-            "downloads": 0,
+            "downloads": 1,
             "contentType": "application/json",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/cryptoportfolio-v3/update.json"
           }
@@ -1594,6 +1617,29 @@
       }
     ],
     "LeanMirror": [
+      {
+        "tag": "v3.0.2",
+        "name": "LeanMirror 3.0.2",
+        "published": "2026-12-29T16:53:06Z",
+        "prerelease": false,
+        "body": "## LeanMirror 3.0.2\n\nCorrige o áudio que continuava saindo no alto-falante do celular durante a transmissão (ex.: Galaxy S24 Ultra).\n\n- **Protetor de mudo no app:** durante qualquer transmissão (com o helper ou no fallback `AudioPlaybackCapture`) o app aplica `ADJUST_MUTE` no `STREAM_MUSIC`. É só o sinalizador de mudo: o valor/etapas de volume definidos pelo usuário nunca são alterados e o áudio capturado continua em nível cheio na TV (as duas capturas são pré-volume).\n- Se o usuário mexer no volume durante a transmissão, um receptor de `VOLUME_CHANGED` reaplica o mudo — o celular continua silencioso e o volume fica no valor que o usuário deixou.\n- Ao desconectar, o estado original de mudo é restaurado; mudos deixados por sessões encerradas à força são limpos ao iniciar o serviço.\n- Handshake do helper agora espera até 3 s (antes 1,5 s), dando tempo para OEMs como a Samsung registrarem a política de loopback antes de cair no fallback.\n- O volume do celular continua sem ser escrito pelo app; o audio-helper não mudou (não precisa reenviar o JAR).\n\n### Assets\n- `LeanMirror-3.0.2-universal.apk` — mesmo APK para TV e celular.\n- `LeanMirrorAudioHelper.jar` — helper ADB opcional para áudio só na TV e controle do hotspot 5G.",
+        "assets": [
+          {
+            "name": "LeanMirror-3.0.2-universal.apk",
+            "size": 386140,
+            "downloads": 0,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/LeanMirror/releases/download/v3.0.2/LeanMirror-3.0.2-universal.apk"
+          },
+          {
+            "name": "LeanMirrorAudioHelper.jar",
+            "size": 9657,
+            "downloads": 0,
+            "contentType": "application/java-archive",
+            "url": "https://github.com/Proveyron/LeanMirror/releases/download/v3.0.2/LeanMirrorAudioHelper.jar"
+          }
+        ]
+      },
       {
         "tag": "v3.0.1",
         "name": "LeanMirror 3.0.1",
