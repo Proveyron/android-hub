@@ -190,8 +190,20 @@ async function fetchRepoReleases(repo: string, signal?: AbortSignal): Promise<Ra
  */
 export async function fetchLiveHubData(signal?: AbortSignal): Promise<HubData> {
   const entries = await Promise.all(
-    RELEASE_REPOS.map(async (repo) => [repo, await fetchRepoReleases(repo, signal)] as const),
+    RELEASE_REPOS.map(async (repo) => {
+      try {
+        return [repo, await fetchRepoReleases(repo, signal)] as const;
+      } catch (error) {
+        if (signal?.aborted) throw error;
+        // Um repositório privado/indisponível (ex.: universal-eq antigo) não pode derrubar os
+        // outros: segue com os que responderam.
+        return [repo, [] as RawRelease[]] as const;
+      }
+    }),
   );
+  if (entries.every(([, releases]) => releases.length === 0)) {
+    throw new Error('Nenhum repositório respondeu');
+  }
   const registry: ReleaseRegistry = Object.fromEntries(entries);
   return buildHubData(registry, new Date().toISOString());
 }
