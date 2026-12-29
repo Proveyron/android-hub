@@ -9,9 +9,7 @@ interface HeaderProps {
 
 const navLinks = [
   { id: 'hero', label: 'Visão geral' },
-  { id: 'featured', label: 'Destaques' },
   { id: 'library', label: 'Biblioteca' },
-  { id: 'latest', label: 'Novidades' },
   { id: 'install', label: 'Instalação' },
 ];
 

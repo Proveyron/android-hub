@@ -1,20 +1,22 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { AndroidApp } from '@/types';
 import { fallbackHubData, fetchLiveHubData, type HubData } from '@/data';
 import type { CategoryFilter } from '@/data';
 import { Header } from '@/components/Header';
 import { Hero } from '@/components/Hero';
-import { Featured } from '@/components/Featured';
-import { Latest } from '@/components/Latest';
 import { Library } from '@/components/Library';
 import { InstallGuide } from '@/components/InstallGuide';
 import { AppModal } from '@/components/AppModal';
 import { Footer } from '@/components/Footer';
 
+const MODAL_EXIT_MS = 180;
+
 export default function App() {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<CategoryFilter>('Todos os apps');
   const [selected, setSelected] = useState<AndroidApp | null>(null);
+  const [closing, setClosing] = useState(false);
+  const closeTimer = useRef<number | undefined>(undefined);
   const [hub, setHub] = useState<HubData>(fallbackHubData);
 
   // Atualiza as versões ao vivo do GitHub a cada carregamento, sem depender de um novo
@@ -29,20 +31,25 @@ export default function App() {
     return () => controller.abort();
   }, []);
 
+  useEffect(() => () => window.clearTimeout(closeTimer.current), []);
+
+  const openApp = (app: AndroidApp) => {
+    window.clearTimeout(closeTimer.current);
+    setClosing(false);
+    setSelected(app);
+  };
+
+  const closeApp = () => {
+    if (!selected || closing) return;
+    setClosing(true);
+    window.clearTimeout(closeTimer.current);
+    closeTimer.current = window.setTimeout(() => {
+      setSelected(null);
+      setClosing(false);
+    }, MODAL_EXIT_MS);
+  };
+
   const apps = hub.apps;
-
-  const featuredApps = useMemo(
-    () => apps.filter((app) => app.featured && app.status === 'released'),
-    [apps],
-  );
-
-  const latestApp = useMemo(
-    () =>
-      [...apps]
-        .filter((app) => app.status === 'released')
-        .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0] ?? apps[0],
-    [apps],
-  );
 
   const jump = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -57,20 +64,14 @@ export default function App() {
           totalApps={hub.hubStats.apps}
           totalReleases={hub.hubStats.versions}
           totalDownloads={hub.hubStats.downloads}
-          latestApp={latestApp}
-          onExplore={() => jump('library')}
-          onOpen={setSelected}
         />
-
-        <Featured apps={featuredApps} onOpen={setSelected} />
-        <Latest apps={apps} onOpen={setSelected} />
 
         <Library
           apps={apps}
           query={query}
           category={category}
           onCategory={setCategory}
-          onOpen={setSelected}
+          onOpen={openApp}
           onReset={() => {
             setQuery('');
             setCategory('Todos os apps');
@@ -82,7 +83,12 @@ export default function App() {
 
       <Footer lastSynced={hub.lastSynced} />
 
-      <AppModal key={selected?.id ?? 'none'} app={selected} onClose={() => setSelected(null)} />
+      <AppModal
+        key={selected?.id ?? 'none'}
+        app={selected}
+        closing={closing}
+        onClose={closeApp}
+      />
     </div>
   );
 }

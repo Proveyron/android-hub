@@ -24,10 +24,11 @@ import {
 
 interface AppModalProps {
   app: AndroidApp | null;
+  closing?: boolean;
   onClose: () => void;
 }
 
-export function AppModal({ app, onClose }: AppModalProps) {
+export function AppModal({ app, closing = false, onClose }: AppModalProps) {
   const [showAll, setShowAll] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -62,7 +63,9 @@ export function AppModal({ app, onClose }: AppModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center sm:p-6"
+      className={`fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center sm:p-6 ${
+        closing ? 'animate-overlay-out pointer-events-none' : 'animate-overlay-in'
+      }`}
       style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
       onClick={onClose}
       role="dialog"
@@ -70,7 +73,9 @@ export function AppModal({ app, onClose }: AppModalProps) {
       aria-labelledby="app-modal-title"
     >
       <div
-        className="relative flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-t-3xl border border-white/10 bg-ink-900/95 shadow-2xl animate-scale-in sm:max-h-[90dvh] sm:rounded-2xl"
+        className={`relative flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-t-3xl border border-white/10 bg-ink-900/95 shadow-2xl sm:max-h-[90dvh] sm:rounded-2xl ${
+          closing ? 'animate-scale-out' : 'animate-scale-in'
+        }`}
         onClick={(event) => event.stopPropagation()}
       >
         {/* Cabeçalho */}

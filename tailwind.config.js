@@ -38,6 +38,18 @@ export default {
           '0%': { opacity: '0', transform: 'scale(0.97)' },
           '100%': { opacity: '1', transform: 'scale(1)' },
         },
+        'scale-out': {
+          '0%': { opacity: '1', transform: 'scale(1)' },
+          '100%': { opacity: '0', transform: 'scale(0.97)' },
+        },
+        'overlay-in': {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
+        'overlay-out': {
+          '0%': { opacity: '1' },
+          '100%': { opacity: '0' },
+        },
         shimmer: {
           '0%': { backgroundPosition: '-200% 0' },
           '100%': { backgroundPosition: '200% 0' },
@@ -50,6 +62,9 @@ export default {
       animation: {
         'fade-in': 'fade-in 0.4s ease-out both',
         'scale-in': 'scale-in 0.2s ease-out both',
+        'scale-out': 'scale-out 0.18s ease-in both',
+        'overlay-in': 'overlay-in 0.2s ease-out both',
+        'overlay-out': 'overlay-out 0.18s ease-in both',
         shimmer: 'shimmer 2.5s linear infinite',
       },
     },

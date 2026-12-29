@@ -60,7 +60,10 @@ export const appConfigs: AppConfig[] = [
     tagPrefixes: ['leanmirror-v', 'v'],
     apkPattern: '^LeanMirror-.*\\.apk$',
     sourceRepo: 'LeanMirror',
-    screenshots: [],
+    screenshots: [
+      { src: '/shots/leanmirror-1.jpg', alt: 'Tela Receber aguardando o celular' },
+      { src: '/shots/leanmirror-2.jpg', alt: 'Aba Transmitir da TV com opções de escala e atualização' },
+    ],
   },
   {
     id: 'leanhome',
@@ -90,7 +93,12 @@ export const appConfigs: AppConfig[] = [
     tagPrefixes: ['leanhome-v'],
     apkPattern: '^LeanHome-.*\\.apk$',
     sourceRepo: 'LeanHome',
-    screenshots: [],
+    screenshots: [
+      { src: '/shots/leanhome-1.jpg', alt: 'Tela inicial com destaque e apps favoritos' },
+      { src: '/shots/leanhome-2.jpg', alt: 'Painel Descobrir com atalhos do sistema' },
+      { src: '/shots/leanhome-3.jpg', alt: 'Grade completa de apps instalados' },
+      { src: '/shots/leanhome-4.jpg', alt: 'Menu Configurações' },
+    ],
   },
   {
     id: 'crypto-portfolio',
@@ -119,7 +127,13 @@ export const appConfigs: AppConfig[] = [
     tagPrefixes: ['cryptoportfolio-v'],
     apkPattern: '^CryptoPortfolio-.*\\.apk$',
     sourceRepo: 'crypto-portfolio',
-    screenshots: [],
+    screenshots: [
+      { src: '/shots/crypto-portfolio-1.jpg', alt: 'Tela inicial do portfólio' },
+      { src: '/shots/crypto-portfolio-2.jpg', alt: 'Mercado com cotações reais' },
+      { src: '/shots/crypto-portfolio-3.jpg', alt: 'Metas e marcos' },
+      { src: '/shots/crypto-portfolio-4.jpg', alt: 'Histórico de operações' },
+      { src: '/shots/crypto-portfolio-5.jpg', alt: 'Detalhe do ativo com gráfico' },
+    ],
   },
   {
     id: 'universal-eq',
@@ -148,7 +162,12 @@ export const appConfigs: AppConfig[] = [
     tagPrefixes: ['universal-eq-v'],
     apkPattern: '^Universal-EQ-.*\\.apk$',
     sourceRepo: 'universal-eq-source',
-    screenshots: [],
+    screenshots: [
+      { src: '/shots/universal-eq-1.jpg', alt: 'Equalizador gráfico de 31 bandas no celular' },
+      { src: '/shots/universal-eq-2.jpg', alt: 'Equalizador paramétrico no celular' },
+      { src: '/shots/universal-eq-3.jpg', alt: 'Equalizador em tela larga' },
+      { src: '/shots/universal-eq-4.jpg', alt: 'EQ do sistema ativo em tela larga' },
+    ],
   },
   {
     id: 'rta31',
@@ -245,7 +264,10 @@ export const appConfigs: AppConfig[] = [
     tagPrefixes: ['qrstudio-v'],
     apkPattern: '^QRStudio-.*\\.apk$',
     sourceRepo: 'qr-studio',
-    screenshots: [],
+    screenshots: [
+      { src: '/shots/qr-studio-1.jpg', alt: 'Tela inicial com modelos prontos' },
+      { src: '/shots/qr-studio-2.jpg', alt: 'Editor de link gerando um QR Code' },
+    ],
   },
   {
     id: 'nfs-web',
@@ -272,6 +294,10 @@ export const appConfigs: AppConfig[] = [
     releasesRepos: ['universal-eq-releases'],
     tagPrefixes: ['nfsweb-v'],
     apkPattern: '^NFS-Web-.*\\.apk$',
-    screenshots: [],
+    screenshots: [
+      { src: '/shots/nfs-web-1.jpg', alt: 'NFS II SE no navegador' },
+      { src: '/shots/nfs-web-2.jpg', alt: 'NFS III: Hot Pursuit' },
+      { src: '/shots/nfs-web-3.jpg', alt: 'NFS: High Stakes' },
+    ],
   },
 ];
