@@ -1,6 +1,6 @@
 # Proveyron - Android Hub
 
-**Live hub: https://proveyron.github.io/android-hub/**
+**Live hub: https://android-hub-gamma.vercel.app/**
 
 A download hub for the Android apps published under
 [github.com/Proveyron](https://github.com/Proveyron). It lists the latest APK, the full version
@@ -45,7 +45,7 @@ automatically; a manual sync is `npm run sync`.
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173/android-hub/
+npm run dev        # http://localhost:5173/
 npm run build      # static build in dist/
 npm run typecheck
 npm run lint
@@ -114,15 +114,22 @@ public/
 scripts/
   sync-releases.mjs
 .github/workflows/
-  pages.yml             sync releases + build + deploy to GitHub Pages (push, daily, manual)
+  sync-releases.yml     refresh src/releases.json daily/manually (Vercel redeploys on push)
 ```
 
 ## Deploying
 
-The site is a static build in `dist/` deployed to GitHub Pages by
-`.github/workflows/pages.yml`:
-https://proveyron.github.io/android-hub/
+The site is live on **Vercel**: https://android-hub-gamma.vercel.app/ (project
+`proveyrons-projects/android-hub`, connected to this GitHub repository, so every push to `main`
+redeploys production).
 
-Any static host works too (Netlify, Vercel, Cloudflare Pages); the release snapshot is baked into
-the bundle, so no environment variables are needed at runtime. Vite's `base` is `/android-hub/`
-for the GitHub Pages project path.
+`npm run build` produces a static `dist/` bundle with the release snapshot baked in; no environment
+variables are needed at runtime. `.github/workflows/sync-releases.yml` refreshes
+`src/releases.json` every day (and on manual dispatch) and commits it, which triggers the Vercel
+deployment.
+
+Manual deploy from the repository root:
+
+```bash
+vercel --prod
+```
