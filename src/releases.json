@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T14:54:34.185Z",
+  "generatedAt": "2026-12-30T17:33:13.644Z",
   "owner": "Proveyron",
   "repos": {
     "universal-eq-releases": [
@@ -27,6 +27,29 @@
         ]
       },
       {
+        "tag": "leanmirror-v13",
+        "name": "LeanMirror 3.3.0",
+        "published": "2026-12-30T17:27:10Z",
+        "prerelease": false,
+        "body": "LeanMirror 3.3.0\n\n- Audio v2: Opus 192 kbps stereo (48 kHz, 20 ms frames) codificado pelo MediaCodec e enviado por UDP (porta 47813) com FEC 3+2 (A fec: qualquer 2 pacotes perdidos por bloco sao reconstruidos sem retransmissao); fallback automatico para TCP (47812) se o receptor nao confirmar UDP em 700 ms.\n- Receptor de audio reescrito: decodificacao Opus para PCM 16-bit, jitter buffer por modo (45 ms jogo / 110 ms filme), FEC, ocultacao de perdas por fade em vez de underrun do AudioTrack, compensacao de relogio celular<->TV por resample (±2%) e controle de cadencia do jitter buffer (±1,5%).\n- Modo Jogo: buffer do AudioTrack de 100 ms, prefill de 85 ms, jitter de 45 ms + 60 ms de colchao extra na partida; video continua renderizando imediatamente.\n- Modo Filme: buffer de 200 ms, prefill de 150 ms, jitter de 110 ms; sincronia A/V 1:1 pelo relogio de audio.\n- Limpeza: removidos overlay/logs de depuracao de latencia e arquivos de UI antigos nao usados.\n- Maior SO_RCVBUF do audio (64 KB) e encoder/decoder Opus com CSD correto (csd-0 OpusHead, csd-1 codec delay, csd-2 seek pre-roll).\n\nAsset: LeanMirror-3.3.0-universal.apk (mesmo APK para TV e celular).",
+        "assets": [
+          {
+            "name": "LeanMirror-3.3.0-universal.apk",
+            "size": 396548,
+            "downloads": 0,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v13/LeanMirror-3.3.0-universal.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 1401,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v13/update.json"
+          }
+        ]
+      },
+      {
         "tag": "leanmirror-v12",
         "name": "LeanMirror 3.2.2",
         "published": "2026-12-30T14:20:51Z",
@@ -36,7 +59,7 @@
           {
             "name": "LeanMirror-3.2.2-universal.apk",
             "size": 394740,
-            "downloads": 3,
+            "downloads": 5,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v12/LeanMirror-3.2.2-universal.apk"
           },
@@ -920,6 +943,22 @@
     ],
     "LeanMirror": [
       {
+        "tag": "v3.3.0",
+        "name": "LeanMirror 3.3.0",
+        "published": "2026-12-30T17:27:13Z",
+        "prerelease": false,
+        "body": "LeanMirror 3.3.0\n\n- Audio v2: Opus 192 kbps stereo (48 kHz, 20 ms frames) codificado pelo MediaCodec e enviado por UDP (porta 47813) com FEC 3+2 (A fec: qualquer 2 pacotes perdidos por bloco sao reconstruidos sem retransmissao); fallback automatico para TCP (47812) se o receptor nao confirmar UDP em 700 ms.\n- Receptor de audio reescrito: decodificacao Opus para PCM 16-bit, jitter buffer por modo (45 ms jogo / 110 ms filme), FEC, ocultacao de perdas por fade em vez de underrun do AudioTrack, compensacao de relogio celular<->TV por resample (±2%) e controle de cadencia do jitter buffer (±1,5%).\n- Modo Jogo: buffer do AudioTrack de 100 ms, prefill de 85 ms, jitter de 45 ms + 60 ms de colchao extra na partida; video continua renderizando imediatamente.\n- Modo Filme: buffer de 200 ms, prefill de 150 ms, jitter de 110 ms; sincronia A/V 1:1 pelo relogio de audio.\n- Limpeza: removidos overlay/logs de depuracao de latencia e arquivos de UI antigos nao usados.\n- Maior SO_RCVBUF do audio (64 KB) e encoder/decoder Opus com CSD correto (csd-0 OpusHead, csd-1 codec delay, csd-2 seek pre-roll).\n\nAsset: LeanMirror-3.3.0-universal.apk (mesmo APK para TV e celular).",
+        "assets": [
+          {
+            "name": "LeanMirror-3.3.0-universal.apk",
+            "size": 396548,
+            "downloads": 0,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/LeanMirror/releases/download/v3.3.0/LeanMirror-3.3.0-universal.apk"
+          }
+        ]
+      },
+      {
         "tag": "v3.2.2",
         "name": "LeanMirror 3.2.2",
         "published": "2026-12-30T14:20:54Z",
@@ -1096,20 +1135,20 @@
         ]
       }
     ],
-    "live-rig": [
+    "liverig-host": [
       {
-        "tag": "v1.0.0",
-        "name": "Live Rig 1.0.0",
-        "published": "2026-12-30T14:53:25Z",
+        "tag": "v0.9.34",
+        "name": "LiveRig Host 0.9.34",
+        "published": "2026-12-30T17:31:58Z",
         "prerelease": false,
-        "body": "## Live Rig 1.0.0\n\nRig de transmissão e medição para Windows → LeanMirror.\n\n- `sender.py`: captura a tela do Windows (Desktop Duplication/`ddagrab`), codifica em H.264 zero-latency e envia vídeo + áudio PCM para o protocolo do LeanMirror (`--host`, `--mode game/movie`, `--fps`, `--duration`).\n- `clock.html` / `open_clock.bat`: relógio em tela cheia com ms e barra binária de 32 bits.\n- `measure_overlay.py`, `measure.py`, `run_test.py`: medições automáticas de latência PC→TV com screenshots/overlay.\n- `replay_sender.py`: reproduz H.264 Annex-B pré-codificado com áudio sincronizado (soak tests 60 fps 24/30 Mbps).\n- `analyze_log.py`: analisa logs de telemetria do LeanMirror.\n\nRequisitos: Windows 10/11 x64, Python 3.11 (`pip install -r requirements.txt`), FFmpeg com `ddagrab`, Chrome, ADB opcional. Extraia o ZIP e leia o `README.md`.",
+        "body": "LiveRig Host 0.9.34 (Windows x64) - host de plugins ao vivo com VST3, ASIO, rack e mixer, plugins integrados (EQ15, GEQ31, Comp, Gate, 20 plugins analogicos, 10 reverbs), AES67 experimental e manual completo em pt-BR. Pacote: LiveRig Host.exe portatil (sem instalador), Manual do LiveRig Host.pdf, README e licenca. A compilacao Android experimental nao esta incluida neste pacote.",
         "assets": [
           {
-            "name": "LiveRig-1.0.0-win-x64.zip",
-            "size": 20550,
+            "name": "LiveRigHost-0.9.34-win64.zip",
+            "size": 23365416,
             "downloads": 0,
             "contentType": "application/zip",
-            "url": "https://github.com/Proveyron/live-rig/releases/download/v1.0.0/LiveRig-1.0.0-win-x64.zip"
+            "url": "https://github.com/Proveyron/liverig-host/releases/download/v0.9.34/LiveRigHost-0.9.34-win64.zip"
           }
         ]
       }

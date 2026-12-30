@@ -20,7 +20,7 @@ const RELEASE_REPOS = [
   'LeanMirror',
   'pt-ffmpeg-bridge',
   'limitless-limiter-releases',
-  'live-rig',
+  'liverig-host',
 ];
 
 const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
