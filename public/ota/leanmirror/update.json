@@ -1,8 +1,8 @@
 {
   "package": "com.leanhome.mirror",
-  "versionCode": 9,
-  "versionName": "3.1.0",
-  "apk": "LeanMirror-3.1.0-universal.apk",
-  "sha256": "6347dee0c30ae3563b9fe1c98bafb9e33a55e09d34232449c20f357fc98bbd0b",
-  "notes": "Nova interface única para todos os dispositivos, página de dispositivos online com ícone/nome/IP/modelo, engrenagem com todas as configurações e recepção em tela cheia automática."
+  "versionCode": 10,
+  "versionName": "3.2.0",
+  "apk": "LeanMirror-3.2.0-universal.apk",
+  "sha256": "8f7b557aedb60591721160dbe59382abc198c61d3a21ed05e936dc96a233d624",
+  "notes": "Modo jogo 24 Mbps (piso 18) com buffer de áudio de 100 ms e vídeo adiantado 8 ms; modo Filme 30 Mbps (piso 24) com buffer de 150 ms e vídeo adiantado 16 ms. Vídeo sincronizado pelo relógio de áudio nos dois modos, watchdog de transmissão travada e decodificador com prioridade em tempo real."
 }

@@ -39,7 +39,7 @@ Cada APK fica em `public/downloads/` e é servido pela Vercel com
 
 ## OTA do LeanMirror
 
-O LeanMirror 3.1.0+ usa o hub como fonte principal de OTA:
+O LeanMirror 3.2.0+ usa o hub como fonte principal de OTA:
 
 - Manifesto: **https://proveyron.vercel.app/ota/leanmirror/update.json**
 - APK: **https://proveyron.vercel.app/downloads/<apk>**
