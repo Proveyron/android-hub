@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T18:15:38.128Z",
+  "generatedAt": "2026-12-30T18:56:47.924Z",
   "owner": "Proveyron",
   "repos": {
     "universal-eq-releases": [
@@ -27,6 +27,29 @@
         ]
       },
       {
+        "tag": "leanmirror-v15",
+        "name": "LeanMirror 3.3.2 (versionCode 15)",
+        "published": "2026-12-30T18:55:55Z",
+        "prerelease": false,
+        "body": "LeanMirror 3.3.2 (versionCode 15)\n\n- Orquestracao entre aparelhos (arrastar e soltar): todos os dispositivos online aparecem em todas as instancias, inclusive este aparelho (ponto verde no canto do cartao). Arraste o cartao de um aparelho sobre outro para fazer o aparelho arrastado transmitir ao destino (TV box -> Windows, Windows -> celular, etc.); no controle remoto, segure OK para marcar a origem, mova ate o destino e pressione OK. Cada instancia atende GET /cast?host=<ip-destino> na porta 8080 (no Android 10+ com notificacao para confirmar a captura).\n- TV box / Android 9: o VirtualDisplay agora desenha direto na superficie do encoder e aparelhos de TV capturam em 720p (mais que dobra o fps pratico em boxes cujo espelhamento 1080p fica em ~8-10 fps). O audio local do aparelho que transmite e silenciado durante toda a transmissao (inclusive somente video), sem alterar os passos de volume, e o estado mudo original e restaurado ao parar.\n- Engrenagem com o mesmo tamanho de caixa e icone do botao Atualizar (38 dp).\n- Windows 3.3.1: visual polido (icones vetoriais, contraste), ponto verde no cartao do proprio PC, secao Audio na engrenagem (dispositivo de saida da recepcao e dispositivo de captura do sistema para transmissao), servidor /cast na porta 8080 e correcao do ACK UDP de audio no receptor (UDP+FEC passa a ser usado de verdade).\n\nAsset: LeanMirror-3.3.2-universal.apk (mesmo APK para TV e celular).",
+        "assets": [
+          {
+            "name": "LeanMirror-3.3.2-universal.apk",
+            "size": 410092,
+            "downloads": 0,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v15/LeanMirror-3.3.2-universal.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 1640,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v15/update.json"
+          }
+        ]
+      },
+      {
         "tag": "leanmirror-v14",
         "name": "LeanMirror 3.3.1",
         "published": "2026-12-30T18:15:24Z",
@@ -36,14 +59,14 @@
           {
             "name": "LeanMirror-3.3.1-universal.apk",
             "size": 397832,
-            "downloads": 0,
+            "downloads": 3,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v14/LeanMirror-3.3.1-universal.apk"
           },
           {
             "name": "update.json",
             "size": 1182,
-            "downloads": 0,
+            "downloads": 2,
             "contentType": "application/json",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v14/update.json"
           }
@@ -966,6 +989,29 @@
     ],
     "LeanMirror": [
       {
+        "tag": "v3.3.2",
+        "name": "LeanMirror 3.3.2 (Android) + LeanMirror 3.3.1 (Windows)",
+        "published": "2026-12-30T18:55:52Z",
+        "prerelease": false,
+        "body": "# LeanMirror 3.3.2 (Android) + LeanMirror 3.3.1 (Windows)\n\n## Android — um APK universal para TV, celular, tablet e PC Android\n\n- **Orquestração entre aparelhos (arrastar e soltar):** todos os dispositivos online aparecem em **todas** as instâncias, inclusive este aparelho (marcado com um **ponto verde** no canto do cartão). Arraste o cartão de um aparelho sobre outro para fazer o aparelho arrastado transmitir ao destino — TV box → Windows, Windows → celular, celular → TV etc. No controle remoto, segure **OK** para marcar a origem, mova até o destino e pressione **OK**. Cada instância atende `GET http://<ip>:8080/cast?host=<ip-destino>`; no Android 10+ o pedido abre a notificação de confirmação de captura.\n- **TV box / Android 9:** o VirtualDisplay agora desenha direto na superfície de entrada do encoder (sem a etapa GL intermediária) e aparelhos de TV capturam em **720p** — mais que dobra o fps prático em boxes cujo espelhamento 1080p fica em ~8–10 fps. O áudio local do aparelho que transmite agora é **silenciado durante toda a transmissão** (inclusive somente vídeo), sem alterar os passos de volume, e o mudo original é restaurado ao parar.\n- **Botão de engrenagem** com o mesmo tamanho de caixa (38 dp) e de ícone do botão **Atualizar**.\n- Diálogo de consentimento de captura e notificação para pedidos remotos de transmissão.\n\n## Windows — LeanMirror 3.3.1 (`LeanMirror-3.3.1-windows-x64.zip`)\n\n- **Visual polido:** ícones vetoriais nos cartões de dispositivo e nos botões (engrenagem e atualizar com o mesmo tamanho), contraste maior nos textos, status em ponto desenhado.\n- **Ponto verde** no canto do cartão do próprio PC (que sempre aparece na grade, junto com os outros aparelhos).\n- **Seção Áudio na engrenagem:** escolha o **dispositivo de saída** para a recepção e o **dispositivo de captura do sistema** (WASAPI loopback) para a transmissão; as listas são recarregadas ao abrir a engrenagem.\n- **Arrastar e soltar** entre cartões e servidor HTTP `/cast?host=<ip>` na porta 8080.\n- **Correção do ACK UDP de áudio:** o receptor Windows não confirmava os pacotes UDP (`LMU2`), então o áudio caía sempre para TCP; agora o áudio usa UDP + FEC 3+2 de verdade e para na hora quando o aparelho que transmite encerra ou o usuário clica em Parar.\n\n## Assets\n\n- `LeanMirror-3.3.2-universal.apk` — Android 9+ (TV, celular, tablet, PC Android).\n- `LeanMirror-3.3.1-windows-x64.zip` — Windows 10/11 x64 (pasta autocontida com `LeanMirror.exe`; requer FFmpeg no `PATH`).",
+        "assets": [
+          {
+            "name": "LeanMirror-3.3.1-windows-x64.zip",
+            "size": 95715496,
+            "downloads": 0,
+            "contentType": "application/zip",
+            "url": "https://github.com/Proveyron/LeanMirror/releases/download/v3.3.2/LeanMirror-3.3.1-windows-x64.zip"
+          },
+          {
+            "name": "LeanMirror-3.3.2-universal.apk",
+            "size": 410092,
+            "downloads": 0,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/LeanMirror/releases/download/v3.3.2/LeanMirror-3.3.2-universal.apk"
+          }
+        ]
+      },
+      {
         "tag": "v3.3.1",
         "name": "LeanMirror 3.3.1",
         "published": "2026-12-30T18:15:27Z",
@@ -975,7 +1021,7 @@
           {
             "name": "LeanMirror-3.3.1-universal.apk",
             "size": 397832,
-            "downloads": 0,
+            "downloads": 3,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/LeanMirror/releases/download/v3.3.1/LeanMirror-3.3.1-universal.apk"
           }
@@ -998,7 +1044,7 @@
           {
             "name": "LeanMirror-3.3.0-windows-x64.zip",
             "size": 95696890,
-            "downloads": 1,
+            "downloads": 2,
             "contentType": "application/zip",
             "url": "https://github.com/Proveyron/LeanMirror/releases/download/v3.3.0/LeanMirror-3.3.0-windows-x64.zip"
           }
