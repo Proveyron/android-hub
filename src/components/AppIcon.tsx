@@ -1,5 +1,6 @@
 import type { LucideIcon } from 'lucide-react';
 import {
+  Activity,
   AudioLines,
   Cable,
   Car,
@@ -25,6 +26,7 @@ const iconMap: Record<string, LucideIcon> = {
   sorteador: Shuffle,
   bridge: Cable,
   limiter: Gauge,
+  rig: Activity,
 };
 
 interface AppIconProps {

@@ -29,6 +29,7 @@ de repositório no GitHub — apenas os downloads das releases.
 | NFS Web | Android | Jogos | 3.6 (arm64) | `Proveyron/universal-eq-releases` · `nfsweb-v26/NFS-Web-3.6-arm64.apk` |
 | pt-ffmpeg-bridge | Windows | Windows | 0.1.0 | `Proveyron/pt-ffmpeg-bridge` · `v0.1.0/pt-ffmpeg-bridge-setup-0.1.0.exe` |
 | Limitless Limiter | Windows | Windows | 1.0.0 | `Proveyron/limitless-limiter-releases` · `limitless-limiter-v1/LimitlessLimiter-1.0.0-win-x64.exe` |
+| Live Rig | Windows | Windows | 1.0.0 | `Proveyron/live-rig` · `v1.0.0/LiveRig-1.0.0-win-x64.zip` |
 | Sorteador | Web | Web | — | site externo: https://sorteador-web.vercel.app/ |
 
 ### Apps Windows
@@ -40,6 +41,9 @@ de repositório no GitHub — apenas os downloads das releases.
   PyInstaller `LimitlessLimiter-<versão>-win-x64.exe` para Windows 10/11 x64. O código-fonte fica no
   repositório privado `Proveyron/limitless-limiter`; o repositório de releases guarda apenas o
   README e os binários.
+- **Live Rig** (`Proveyron/live-rig`, público): rig de transmissão e medição de latência do Windows
+  para o LeanMirror, empacotado como `LiveRig-<versão>-win-x64.zip` (scripts Python, relógio em ms,
+  ferramentas de medição e README). Requer Windows 10/11 x64, Python 3.11+ e FFmpeg com `ddagrab`.
 
 ## Modelo de dados (`src/`)
 

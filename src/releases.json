@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T14:28:34.533Z",
+  "generatedAt": "2026-12-30T14:54:34.185Z",
   "owner": "Proveyron",
   "repos": {
     "universal-eq-releases": [
@@ -13,14 +13,14 @@
           {
             "name": "LeanMirror-3.0.5-universal.apk",
             "size": 369668,
-            "downloads": 0,
+            "downloads": 2,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v8/LeanMirror-3.0.5-universal.apk"
           },
           {
             "name": "update.json",
             "size": 386,
-            "downloads": 0,
+            "downloads": 1,
             "contentType": "application/octet-stream",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v8/update.json"
           }
@@ -36,14 +36,14 @@
           {
             "name": "LeanMirror-3.2.2-universal.apk",
             "size": 394740,
-            "downloads": 0,
+            "downloads": 3,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v12/LeanMirror-3.2.2-universal.apk"
           },
           {
             "name": "update.json",
             "size": 1682,
-            "downloads": 0,
+            "downloads": 3,
             "contentType": "application/json",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v12/update.json"
           }
@@ -59,7 +59,7 @@
           {
             "name": "Universal-EQ-2.2.30.apk",
             "size": 822171,
-            "downloads": 4,
+            "downloads": 5,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v33/Universal-EQ-2.2.30.apk"
           },
@@ -89,7 +89,7 @@
           {
             "name": "Universal-EQ-2.2.29.apk",
             "size": 825263,
-            "downloads": 2,
+            "downloads": 3,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v32/Universal-EQ-2.2.29.apk"
           },
@@ -119,7 +119,7 @@
           {
             "name": "Universal-EQ-2.2.28.apk",
             "size": 825371,
-            "downloads": 2,
+            "downloads": 3,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v31/Universal-EQ-2.2.28.apk"
           },
@@ -149,7 +149,7 @@
           {
             "name": "Universal-EQ-2.2.27.apk",
             "size": 822311,
-            "downloads": 2,
+            "downloads": 3,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v30/Universal-EQ-2.2.27.apk"
           },
@@ -179,7 +179,7 @@
           {
             "name": "Universal-EQ-2.2.26.apk",
             "size": 821559,
-            "downloads": 2,
+            "downloads": 3,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v29/Universal-EQ-2.2.26.apk"
           },
@@ -209,7 +209,7 @@
           {
             "name": "Universal-EQ-2.2.25.apk",
             "size": 825915,
-            "downloads": 2,
+            "downloads": 3,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v28/Universal-EQ-2.2.25.apk"
           },
@@ -239,7 +239,7 @@
           {
             "name": "Universal-EQ-2.2.24.apk",
             "size": 825919,
-            "downloads": 6,
+            "downloads": 7,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v27/Universal-EQ-2.2.24.apk"
           },
@@ -269,7 +269,7 @@
           {
             "name": "Universal-EQ-2.2.23.apk",
             "size": 825991,
-            "downloads": 3,
+            "downloads": 4,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v26/Universal-EQ-2.2.23.apk"
           },
@@ -299,7 +299,7 @@
           {
             "name": "Universal-EQ-2.2.22.apk",
             "size": 825819,
-            "downloads": 2,
+            "downloads": 3,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v25/Universal-EQ-2.2.22.apk"
           },
@@ -329,7 +329,7 @@
           {
             "name": "RTA31-1.1.7.apk",
             "size": 361892,
-            "downloads": 4,
+            "downloads": 5,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/rta31-v9/RTA31-1.1.7.apk"
           },
@@ -352,7 +352,7 @@
           {
             "name": "RTA31-1.1.6.apk",
             "size": 361468,
-            "downloads": 2,
+            "downloads": 3,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/rta31-v8/RTA31-1.1.6.apk"
           },
@@ -375,7 +375,7 @@
           {
             "name": "RTA31-1.1.5.apk",
             "size": 360772,
-            "downloads": 3,
+            "downloads": 4,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/rta31-v7/RTA31-1.1.5.apk"
           },
@@ -398,7 +398,7 @@
           {
             "name": "RTA31-1.1.4.apk",
             "size": 360348,
-            "downloads": 3,
+            "downloads": 4,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/rta31-v6/RTA31-1.1.4.apk"
           },
@@ -421,7 +421,7 @@
           {
             "name": "RTA31-1.1.3.apk",
             "size": 360244,
-            "downloads": 1,
+            "downloads": 2,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/rta31-v5/RTA31-1.1.3.apk"
           },
@@ -444,7 +444,7 @@
           {
             "name": "Quieto-1.0.1.apk",
             "size": 2301416,
-            "downloads": 3,
+            "downloads": 4,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/quieto-v2/Quieto-1.0.1.apk"
           },
@@ -467,7 +467,7 @@
           {
             "name": "QRStudio-1.0.2.apk",
             "size": 1875204,
-            "downloads": 5,
+            "downloads": 6,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/qrstudio-v3/QRStudio-1.0.2.apk"
           },
@@ -490,7 +490,7 @@
           {
             "name": "QRStudio-1.0.1.apk",
             "size": 1875200,
-            "downloads": 1,
+            "downloads": 2,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/qrstudio-v2/QRStudio-1.0.1.apk"
           },
@@ -513,7 +513,7 @@
           {
             "name": "NFS-Web-3.6-arm64.apk",
             "size": 96041283,
-            "downloads": 4,
+            "downloads": 5,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v26/NFS-Web-3.6-arm64.apk"
           },
@@ -536,7 +536,7 @@
           {
             "name": "NFS-Web-3.5-arm64.apk",
             "size": 96041815,
-            "downloads": 2,
+            "downloads": 3,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v25/NFS-Web-3.5-arm64.apk"
           },
@@ -559,7 +559,7 @@
           {
             "name": "NFS-Web-3.4-arm64.apk",
             "size": 96041087,
-            "downloads": 2,
+            "downloads": 3,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v24/NFS-Web-3.4-arm64.apk"
           },
@@ -582,7 +582,7 @@
           {
             "name": "NFS-Web-3.2-arm64.apk",
             "size": 96040175,
-            "downloads": 2,
+            "downloads": 3,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v22/NFS-Web-3.2-arm64.apk"
           },
@@ -605,7 +605,7 @@
           {
             "name": "NFS-Web-3.1-arm64.apk",
             "size": 96040235,
-            "downloads": 2,
+            "downloads": 3,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v21/NFS-Web-3.1-arm64.apk"
           },
@@ -628,7 +628,7 @@
           {
             "name": "NFS-Web-2.9-arm64.apk",
             "size": 96039791,
-            "downloads": 2,
+            "downloads": 3,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v19/NFS-Web-2.9-arm64.apk"
           },
@@ -651,7 +651,7 @@
           {
             "name": "NFS-Web-2.8-arm64.apk",
             "size": 96039755,
-            "downloads": 2,
+            "downloads": 3,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v18/NFS-Web-2.8-arm64.apk"
           },
@@ -674,7 +674,7 @@
           {
             "name": "NFS-Web-2.7-arm64.apk",
             "size": 96037947,
-            "downloads": 2,
+            "downloads": 3,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v17/NFS-Web-2.7-arm64.apk"
           },
@@ -697,7 +697,7 @@
           {
             "name": "NFS-Web-2.6-arm64.apk",
             "size": 96036283,
-            "downloads": 2,
+            "downloads": 3,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v16/NFS-Web-2.6-arm64.apk"
           },
@@ -720,7 +720,7 @@
           {
             "name": "NFS-Web-2.5-arm64.apk",
             "size": 96036495,
-            "downloads": 1,
+            "downloads": 2,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v15/NFS-Web-2.5-arm64.apk"
           },
@@ -743,7 +743,7 @@
           {
             "name": "NFS-Web-2.4-arm64.apk",
             "size": 96035971,
-            "downloads": 1,
+            "downloads": 2,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v14/NFS-Web-2.4-arm64.apk"
           },
@@ -766,7 +766,7 @@
           {
             "name": "NFS-Web-2.3-arm64.apk",
             "size": 96035795,
-            "downloads": 2,
+            "downloads": 3,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v13/NFS-Web-2.3-arm64.apk"
           },
@@ -789,7 +789,7 @@
           {
             "name": "LeanMirror-3.0.4-universal.apk",
             "size": 369416,
-            "downloads": 3,
+            "downloads": 4,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v7/LeanMirror-3.0.4-universal.apk"
           },
@@ -812,7 +812,7 @@
           {
             "name": "LeanMirror-3.0.3-universal.apk",
             "size": 386184,
-            "downloads": 2,
+            "downloads": 3,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v6/LeanMirror-3.0.3-universal.apk"
           },
@@ -835,7 +835,7 @@
           {
             "name": "LeanMirror-3.0.2-universal.apk",
             "size": 386140,
-            "downloads": 1,
+            "downloads": 2,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v5/LeanMirror-3.0.2-universal.apk"
           },
@@ -858,7 +858,7 @@
           {
             "name": "LeanMirror-3.0.1-universal.apk",
             "size": 384168,
-            "downloads": 4,
+            "downloads": 5,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v4/LeanMirror-3.0.1-universal.apk"
           },
@@ -881,7 +881,7 @@
           {
             "name": "LeanHome-1.3.apk",
             "size": 1240463,
-            "downloads": 3,
+            "downloads": 4,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanhome-v4/LeanHome-1.3.apk"
           },
@@ -904,7 +904,7 @@
           {
             "name": "CryptoPortfolio-1.1.1.apk",
             "size": 6697733,
-            "downloads": 4,
+            "downloads": 5,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/cryptoportfolio-v3/CryptoPortfolio-1.1.1.apk"
           },
@@ -929,7 +929,7 @@
           {
             "name": "LeanMirror-3.2.2-universal.apk",
             "size": 394740,
-            "downloads": 0,
+            "downloads": 2,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/LeanMirror/releases/download/v3.2.2/LeanMirror-3.2.2-universal.apk"
           }
@@ -945,7 +945,7 @@
           {
             "name": "LeanMirror-3.0.5-universal.apk",
             "size": 369668,
-            "downloads": 0,
+            "downloads": 1,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/LeanMirror/releases/download/v3.0.5/LeanMirror-3.0.5-universal.apk"
           }
@@ -1046,7 +1046,7 @@
           {
             "name": "LeanMirror-3.0-universal.apk",
             "size": 358940,
-            "downloads": 1,
+            "downloads": 2,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/LeanMirror/releases/download/v3.0/LeanMirror-3.0-universal.apk"
           },
@@ -1071,7 +1071,7 @@
           {
             "name": "pt-ffmpeg-bridge-setup-0.1.0.exe",
             "size": 73308503,
-            "downloads": 1,
+            "downloads": 3,
             "contentType": "application/x-msdownload",
             "url": "https://github.com/Proveyron/pt-ffmpeg-bridge/releases/download/v0.1.0/pt-ffmpeg-bridge-setup-0.1.0.exe"
           }
@@ -1089,9 +1089,27 @@
           {
             "name": "LimitlessLimiter-1.0.0-win-x64.exe",
             "size": 103643328,
-            "downloads": 0,
+            "downloads": 3,
             "contentType": "application/x-msdownload",
             "url": "https://github.com/Proveyron/limitless-limiter-releases/releases/download/limitless-limiter-v1/LimitlessLimiter-1.0.0-win-x64.exe"
+          }
+        ]
+      }
+    ],
+    "live-rig": [
+      {
+        "tag": "v1.0.0",
+        "name": "Live Rig 1.0.0",
+        "published": "2026-12-30T14:53:25Z",
+        "prerelease": false,
+        "body": "## Live Rig 1.0.0\n\nRig de transmissão e medição para Windows → LeanMirror.\n\n- `sender.py`: captura a tela do Windows (Desktop Duplication/`ddagrab`), codifica em H.264 zero-latency e envia vídeo + áudio PCM para o protocolo do LeanMirror (`--host`, `--mode game/movie`, `--fps`, `--duration`).\n- `clock.html` / `open_clock.bat`: relógio em tela cheia com ms e barra binária de 32 bits.\n- `measure_overlay.py`, `measure.py`, `run_test.py`: medições automáticas de latência PC→TV com screenshots/overlay.\n- `replay_sender.py`: reproduz H.264 Annex-B pré-codificado com áudio sincronizado (soak tests 60 fps 24/30 Mbps).\n- `analyze_log.py`: analisa logs de telemetria do LeanMirror.\n\nRequisitos: Windows 10/11 x64, Python 3.11 (`pip install -r requirements.txt`), FFmpeg com `ddagrab`, Chrome, ADB opcional. Extraia o ZIP e leia o `README.md`.",
+        "assets": [
+          {
+            "name": "LiveRig-1.0.0-win-x64.zip",
+            "size": 20550,
+            "downloads": 0,
+            "contentType": "application/zip",
+            "url": "https://github.com/Proveyron/live-rig/releases/download/v1.0.0/LiveRig-1.0.0-win-x64.zip"
           }
         ]
       }
