@@ -1,8 +1,8 @@
 {
   "package": "com.leanhome.mirror",
-  "versionCode": 10,
-  "versionName": "3.2.0",
-  "apk": "LeanMirror-3.2.0-universal.apk",
-  "sha256": "8f7b557aedb60591721160dbe59382abc198c61d3a21ed05e936dc96a233d624",
-  "notes": "Modo jogo 24 Mbps (piso 18) com buffer de áudio de 100 ms e vídeo adiantado 8 ms; modo Filme 30 Mbps (piso 24) com buffer de 150 ms e vídeo adiantado 16 ms. Vídeo sincronizado pelo relógio de áudio nos dois modos, watchdog de transmissão travada e decodificador com prioridade em tempo real."
+  "versionCode": 11,
+  "versionName": "3.2.1",
+  "apk": "LeanMirror-3.2.1-universal.apk",
+  "sha256": "d164251829dba1a7d5ccc90dceea1f4d6275ca50bee7e2eeb1e2d391859b9b45",
+  "notes": "Modo jogo 24 Mbps (piso 18) com buffer de áudio de 100 ms e vídeo adiantado 8 ms; modo Filme 30 Mbps (piso 24) com buffer de 200 ms e vídeo adiantado 16 ms. Vídeo sincronizado pelo relógio de áudio nos dois modos, watchdog de transmissão travada e decodificador com prioridade em tempo real."
 }

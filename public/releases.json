@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-12-30T05:55:33.000Z",
+  "generatedAt": "2026-12-30T13:40:52.000Z",
   "owner": "Proveyron",
   "repos": {
     "universal-eq-releases": [
       {
-        "tag": "leanmirror-v10",
-        "name": "LeanMirror 3.2.0",
-        "published": "2026-12-30T03:00:00Z",
+        "tag": "leanmirror-v11",
+        "name": "LeanMirror 3.2.1",
+        "published": "2026-12-30T04:00:00Z",
         "prerelease": false,
-        "body": "Latência e sincronia de áudio 1:1 nos dois modos. Modo jogo: 24 Mbps (piso 18), buffer de áudio de 100 ms e vídeo adiantado 8 ms pelo relógio de áudio; modo Filme (padrão): 30 Mbps (piso 24), buffer de 150 ms e vídeo adiantado 16 ms. Vídeo agora é agendado pelo relógio de áudio também no modo jogo, espera o âncora de áudio na abertura, watchdog de transmissão travada (volta para a página inicial), prioridade/operating-rate no decodificador e limpeza de quadro antigo. Testado em soak de 45 s a 25/31 Mbps com 50 fps, sem quedas de quadros e sobressaltos de sincronia.",
+        "body": "Latência e sincronia de áudio 1:1 nos dois modos. Modo jogo: 24 Mbps (piso 18), buffer de áudio de 100 ms e vídeo adiantado 8 ms pelo relógio de áudio; modo Filme (padrão): 30 Mbps (piso 24), buffer de 200 ms e vídeo adiantado 16 ms. Vídeo agora é agendado pelo relógio de áudio também no modo jogo, espera o âncora de áudio na abertura, watchdog de transmissão travada (volta para a página inicial), prioridade/operating-rate no decodificador e limpeza de quadro antigo. Testado em soak de 45 s a 25/31 Mbps com 50 fps, sem quedas de quadros e sobressaltos de sincronia.",
         "assets": [
           {
-            "name": "LeanMirror-3.2.0-universal.apk",
+            "name": "LeanMirror-3.2.1-universal.apk",
             "size": 391760,
             "downloads": 0,
             "contentType": "application/vnd.android.package-archive",
-            "url": "/downloads/LeanMirror-3.2.0-universal.apk",
-            "sha256": "8f7b557aedb60591721160dbe59382abc198c61d3a21ed05e936dc96a233d624"
+            "url": "/downloads/LeanMirror-3.2.1-universal.apk",
+            "sha256": "d164251829dba1a7d5ccc90dceea1f4d6275ca50bee7e2eeb1e2d391859b9b45"
           }
         ]
       },
