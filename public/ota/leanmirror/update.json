@@ -1,0 +1,8 @@
+{
+  "package": "com.leanhome.mirror",
+  "versionCode": 9,
+  "versionName": "3.1.0",
+  "apk": "LeanMirror-3.1.0-universal.apk",
+  "sha256": "6347dee0c30ae3563b9fe1c98bafb9e33a55e09d34232449c20f357fc98bbd0b",
+  "notes": "Nova interface única para todos os dispositivos, página de dispositivos online com ícone/nome/IP/modelo, engrenagem com todas as configurações e recepção em tela cheia automática."
+}

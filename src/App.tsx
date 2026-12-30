@@ -19,8 +19,8 @@ export default function App() {
   const closeTimer = useRef<number | undefined>(undefined);
   const [hub, setHub] = useState<HubData>(fallbackHubData);
 
-  // Atualiza as versões ao vivo do GitHub a cada carregamento, sem depender de um novo
-  // commit/deploy no repositório do hub. Se a API falhar, fica o snapshot embutido.
+  // Carrega o registry servido pela própria Vercel (/releases.json) a cada carregamento.
+  // Se a busca falhar, fica o snapshot embutido no bundle.
   useEffect(() => {
     const controller = new AbortController();
     fetchLiveHubData(controller.signal)

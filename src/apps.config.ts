@@ -30,8 +30,7 @@ export interface AppConfig {
 
 /**
  * Tudo aqui é real: as descrições vêm do README e das notas de cada app, e as
- * versões/downloads vêm do GitHub Releases (veja src/releases.json, atualizado
- * com `npm run sync`).
+ * versões e downloads vêm do registry local (src/releases.json, espelhado em public/ e servido pela Vercel).
  */
 export const appConfigs: AppConfig[] = [
   {
@@ -40,7 +39,7 @@ export const appConfigs: AppConfig[] = [
     packageName: 'com.leanhome.mirror',
     tagline: 'Espelhamento de tela em 1080p60 com baixa latência do celular para a TV Android.',
     description:
-      'O LeanMirror espelha a tela e o áudio de um celular Android para uma TV Android pela Wi-Fi local — sem Miracast, sem dongle e sem internet para transmitir. Um único APK universal roda nos dois lados: a TV mantém um receptor ativo em segundo plano que abre sozinho quando o celular conecta, e o celular envia a tela no modo Filme (sincronia A/V pelo relógio de áudio) ou no modo Jogo (menor latência). O controle remoto, air mouse ou teclado da TV pode controlar o celular (acessibilidade opcional ativada nas Configurações do Android, sem ADB/root), e as atualizações chegam pelo próprio app via GitHub Releases.',
+      'O LeanMirror espelha a tela e o áudio de um celular Android para uma TV Android pela Wi-Fi local — sem Miracast, sem dongle e sem internet para transmitir. Um único APK universal roda nos dois lados: a TV mantém um receptor ativo em segundo plano que abre sozinho quando o celular conecta, e o celular envia a tela no modo Filme (sincronia A/V pelo relógio de áudio) ou no modo Jogo (menor latência). O controle remoto, air mouse ou teclado da TV pode controlar o celular (acessibilidade opcional ativada nas Configurações do Android, sem ADB/root), e as atualizações chegam pelo próprio app.',
     features: [
       'Espelhamento H.264 em 1080p60, VBR de 8 a 50 Mbps',
       'Modo Filme (sincronia A/V) e modo Jogo (baixa latência)',
@@ -48,7 +47,7 @@ export const appConfigs: AppConfig[] = [
       'Áudio só na TV com mudo automático do celular; o volume de mídia nunca é alterado',
       'Controle pela TV, air mouse e teclado (acessibilidade opcional ativada nas Configurações)',
       'Receptor sempre ativo na TV e bloco rápido nas Configurações Rápidas',
-      'Atualizações OTA pelo próprio app via GitHub Releases',
+      'Atualizações OTA pelo próprio app',
     ],
     category: 'Utilitários',
     icon: 'mirror',
@@ -73,7 +72,7 @@ export const appConfigs: AppConfig[] = [
     packageName: 'com.leanhome.tv',
     tagline: 'Launcher Android TV rápido, sem bloat e com atualizações OTA.',
     description:
-      'O LeanHome é um launcher Android TV rápido e sem excessos: um APK compacto com tela inicial estilo Google TV (destaque em carrossel, Apps Favoritos, Continuar assistindo, Mais apps), busca ao vivo de apps, painel Descobrir e tela Gerenciar apps. As fileiras vêm do que está realmente instalado na TV — sem contas, sem analytics, sem feeds remotos e sem anúncios. A rede é usada apenas para atualizações OTA pelo GitHub Releases.',
+      'O LeanHome é um launcher Android TV rápido e sem excessos: um APK compacto com tela inicial estilo Google TV (destaque em carrossel, Apps Favoritos, Continuar assistindo, Mais apps), busca ao vivo de apps, painel Descobrir e tela Gerenciar apps. As fileiras vêm do que está realmente instalado na TV — sem contas, sem analytics, sem feeds remotos e sem anúncios. A rede é usada apenas para atualizações OTA pelo próprio app.',
     features: [
       'Tela inicial estilo Google TV com carrossel de destaque e prateleiras de apps',
       'Busca ao vivo com teclado na tela via D-pad e suporte a teclado físico',
@@ -81,7 +80,7 @@ export const appConfigs: AppConfig[] = [
       'Gerenciar apps: mostre ou oculte qualquer app instalado na tela inicial',
       'Compatível com air mouse: setas movem o foco, cliques vão para o que está sob o cursor',
       'Sem anúncios, rastreadores ou contas; rede só para atualizações',
-      'Atualizações OTA pelo próprio app via GitHub Releases',
+      'Atualizações OTA pelo próprio app',
     ],
     category: 'Utilitários',
     icon: 'tv',
@@ -115,7 +114,7 @@ export const appConfigs: AppConfig[] = [
       'Controle de caixa, metas, alocação da carteira e backup/restauração local',
       'Cálculos financeiros com precisão decimal',
       'Consultor de IA e alertas em segundo plano opcionais (chave criptografada no aparelho)',
-      'Atualizações OTA pelo próprio app via GitHub Releases',
+      'Atualizações OTA pelo próprio app',
     ],
     category: 'Finanças',
     icon: 'portfolio',
@@ -143,14 +142,14 @@ export const appConfigs: AppConfig[] = [
     packageName: 'com.proveyron.yaeq',
     tagline: 'Equalizador paramétrico para todo o sistema com um perfil para cada álbum.',
     description:
-      'O Universal EQ aplica um equalizador paramétrico a tudo o que o celular reproduz. Ele guarda um perfil separado para cada álbum, lembra o DAC USB que você está usando e compensa o ganho automaticamente para que bandas reforçadas nunca saturem. As atualizações chegam pelo próprio app via GitHub Releases.',
+      'O Universal EQ aplica um equalizador paramétrico a tudo o que o celular reproduz. Ele guarda um perfil separado para cada álbum, lembra o DAC USB que você está usando e compensa o ganho automaticamente para que bandas reforçadas nunca saturem. As atualizações chegam pelo próprio app.',
     features: [
       'Bandas paramétricas com ganho e Q individuais',
       'Biblioteca de presets por álbum com correspondência inteligente',
       'Detecção de DAC USB com um perfil por DAC',
       'Compensação automática de ganho (AUTO GAIN)',
       'Reforço de loudness, temas e desfazer',
-      'Atualizações OTA pelo próprio app via GitHub Releases',
+      'Atualizações OTA pelo próprio app',
     ],
     category: 'Áudio',
     icon: 'eq',
@@ -184,7 +183,7 @@ export const appConfigs: AppConfig[] = [
       'Retenção de pico e marcador da banda mais forte',
       'Leituras de nível, pico e dB total',
       'Modos de exibição em barras e espectrograma',
-      'Atualizações OTA via GitHub Releases',
+      'Atualizações OTA pelo próprio app',
     ],
     category: 'Áudio',
     icon: 'spectrum',
@@ -217,7 +216,7 @@ export const appConfigs: AppConfig[] = [
       'Dispensar pop-ups de correio de voz da operadora',
       'Usa o CallScreeningService do Android — sem root',
       'Chamadas e contatos nunca saem do aparelho',
-      'Atualizações OTA pelo próprio app via GitHub Releases',
+      'Atualizações OTA pelo próprio app',
     ],
     category: 'Utilitários',
     icon: 'quieto',
@@ -253,7 +252,7 @@ export const appConfigs: AppConfig[] = [
       'Exportação PNG em 1440 px com a zona de silêncio de 4 módulos exigida',
       'Leitura em lote de imagens, PDFs e arquivos DOCX',
       'Histórico local dos últimos 60 códigos',
-      'Atualizações OTA pelo próprio app via GitHub Releases',
+      'Atualizações OTA pelo próprio app',
     ],
     category: 'Utilitários',
     icon: 'qr',
@@ -283,7 +282,7 @@ export const appConfigs: AppConfig[] = [
       'Controles de toque e mapeamento de gamepad físico',
       'Downloads em serviço em primeiro plano com progresso',
       'Renderização interna fixa em 2× a resolução',
-      'Atualizações OTA pelo próprio app via GitHub Releases (notas por jogo)',
+      'Atualizações OTA pelo próprio app (notas por jogo)',
     ],
     category: 'Jogos',
     icon: 'drift',
