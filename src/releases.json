@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T17:47:48.283Z",
+  "generatedAt": "2026-12-30T18:15:38.128Z",
   "owner": "Proveyron",
   "repos": {
     "universal-eq-releases": [
@@ -23,6 +23,29 @@
             "downloads": 1,
             "contentType": "application/octet-stream",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v8/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "leanmirror-v14",
+        "name": "LeanMirror 3.3.1",
+        "published": "2026-12-30T18:15:24Z",
+        "prerelease": false,
+        "body": "LeanMirror 3.3.1\n\n- Transmissao a partir de TV box / Android 9 corrigida: o audio (AudioPlaybackCapture + Opus) nao existe nesses aparelhos; agora o app detecta isso e transmite somente video, sem abortar a sessao com \"Audio parou\". Falhas de audio em qualquer aparelho tambem nao encerram mais o video (o audio e opcional).\n- Encoder H.264: selecao automatica de fps conforme a capacidade do encoder (60 fps quando suportado; 30 fps em encoders 1080p30, como o Amlogic da TV box), com GlPacer ajustado ao fps do encoder e nivel H.264 calculado para o fps real.\n- Dimensoes do encoder alinhadas a 16 pixels (exigencia de encoders de hardware como o Amlogic OMX) e orientacao natural de TV/tablet em paisagem preservada (sem forcar retrato em ROTATION_0).\n- Testado: TV box H96 Max X3 (Android 9) transmite para o LeanMirror Windows em 1920x1072 @ 30 fps, somente video, sem erro.\n\nAsset: LeanMirror-3.3.1-universal.apk (mesmo APK para TV e celular).",
+        "assets": [
+          {
+            "name": "LeanMirror-3.3.1-universal.apk",
+            "size": 397832,
+            "downloads": 0,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v14/LeanMirror-3.3.1-universal.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 1182,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v14/update.json"
           }
         ]
       },
@@ -943,11 +966,27 @@
     ],
     "LeanMirror": [
       {
+        "tag": "v3.3.1",
+        "name": "LeanMirror 3.3.1",
+        "published": "2026-12-30T18:15:27Z",
+        "prerelease": false,
+        "body": "LeanMirror 3.3.1\n\n- Transmissao a partir de TV box / Android 9 corrigida: o audio (AudioPlaybackCapture + Opus) nao existe nesses aparelhos; agora o app detecta isso e transmite somente video, sem abortar a sessao com \"Audio parou\". Falhas de audio em qualquer aparelho tambem nao encerram mais o video (o audio e opcional).\n- Encoder H.264: selecao automatica de fps conforme a capacidade do encoder (60 fps quando suportado; 30 fps em encoders 1080p30, como o Amlogic da TV box), com GlPacer ajustado ao fps do encoder e nivel H.264 calculado para o fps real.\n- Dimensoes do encoder alinhadas a 16 pixels (exigencia de encoders de hardware como o Amlogic OMX) e orientacao natural de TV/tablet em paisagem preservada (sem forcar retrato em ROTATION_0).\n- Testado: TV box H96 Max X3 (Android 9) transmite para o LeanMirror Windows em 1920x1072 @ 30 fps, somente video, sem erro.\n\nAsset: LeanMirror-3.3.1-universal.apk (mesmo APK para TV e celular).",
+        "assets": [
+          {
+            "name": "LeanMirror-3.3.1-universal.apk",
+            "size": 397832,
+            "downloads": 0,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/LeanMirror/releases/download/v3.3.1/LeanMirror-3.3.1-universal.apk"
+          }
+        ]
+      },
+      {
         "tag": "v3.3.0",
         "name": "LeanMirror 3.3.0",
         "published": "2026-12-30T17:27:13Z",
         "prerelease": false,
-        "body": "LeanMirror 3.3.0\n\n- Audio v2: Opus 192 kbps stereo (48 kHz, 20 ms frames) codificado pelo MediaCodec e enviado por UDP (porta 47813) com FEC 3+2 (A fec: qualquer 2 pacotes perdidos por bloco sao reconstruidos sem retransmissao); fallback automatico para TCP (47812) se o receptor nao confirmar UDP em 700 ms.\n- Receptor de audio reescrito: decodificacao Opus para PCM 16-bit, jitter buffer por modo (45 ms jogo / 110 ms filme), FEC, ocultacao de perdas por fade em vez de underrun do AudioTrack, compensacao de relogio celular<->TV por resample (±2%) e controle de cadencia do jitter buffer (±1,5%).\n- Modo Jogo: buffer do AudioTrack de 100 ms, prefill de 85 ms, jitter de 45 ms + 60 ms de colchao extra na partida; video continua renderizando imediatamente.\n- Modo Filme: buffer de 200 ms, prefill de 150 ms, jitter de 110 ms; sincronia A/V 1:1 pelo relogio de audio.\n- Limpeza: removidos overlay/logs de depuracao de latencia e arquivos de UI antigos nao usados.\n- Maior SO_RCVBUF do audio (64 KB) e encoder/decoder Opus com CSD correto (csd-0 OpusHead, csd-1 codec delay, csd-2 seek pre-roll).\n\nAsset: LeanMirror-3.3.0-universal.apk (mesmo APK para TV e celular).",
+        "body": "LeanMirror 3.3.0\n\n- Audio v2: Opus 192 kbps stereo (48 kHz, 20 ms frames) codificado pelo MediaCodec e enviado por UDP (porta 47813) com FEC 3+2 (A fec: qualquer 2 pacotes perdidos por bloco sao reconstruidos sem retransmissao); fallback automatico para TCP (47812) se o receptor nao confirmar UDP em 700 ms.\n- Receptor de audio reescrito: decodificacao Opus para PCM 16-bit, jitter buffer por modo (45 ms jogo / 110 ms filme), FEC, ocultacao de perdas por fade em vez de underrun do AudioTrack, compensacao de relogio celular<->TV por resample (±2%) e controle de cadencia do jitter buffer (±1,5%).\n- Modo Jogo: buffer do AudioTrack de 100 ms, prefill de 85 ms, jitter de 45 ms + 60 ms de colchao extra na partida; video continua renderizando imediatamente.\n- Modo Filme: buffer de 200 ms, prefill de 150 ms, jitter de 110 ms; sincronia A/V 1:1 pelo relogio de audio.\n- Limpeza: removidos overlay/logs de depuracao de latencia e arquivos de UI antigos nao usados.\n- Maior SO_RCVBUF do audio (64 KB) e encoder/decoder Opus com CSD correto (csd-0 OpusHead, csd-1 codec delay, csd-2 seek pre-roll).\n\nAsset: LeanMirror-3.3.0-universal.apk (mesmo APK para TV e celular).\n\n\nWindows: asset LeanMirror-3.3.0-windows-x64.zip (build Windows x64 do LeanMirror com pagina unica, descoberta LAN, transmissao de tela+audio via FFmpeg + Opus/UDP/FEC e recepcao de TV/celular; requer FFmpeg no PATH; fonte em windows/).",
         "assets": [
           {
             "name": "LeanMirror-3.3.0-universal.apk",
@@ -958,8 +997,8 @@
           },
           {
             "name": "LeanMirror-3.3.0-windows-x64.zip",
-            "size": 89230915,
-            "downloads": 0,
+            "size": 95696890,
+            "downloads": 1,
             "contentType": "application/zip",
             "url": "https://github.com/Proveyron/LeanMirror/releases/download/v3.3.0/LeanMirror-3.3.0-windows-x64.zip"
           }
