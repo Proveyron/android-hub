@@ -30,6 +30,7 @@ de repositório no GitHub — apenas os downloads das releases.
 | pt-ffmpeg-bridge | Windows | Windows | 0.1.0 | `Proveyron/pt-ffmpeg-bridge` · `v0.1.0/pt-ffmpeg-bridge-setup-0.1.0.exe` |
 | Limitless Limiter | Windows | Windows | 1.0.0 | `Proveyron/limitless-limiter-releases` · `limitless-limiter-v1/LimitlessLimiter-1.0.0-win-x64.exe` |
 | LiveRig Host | Windows | Windows | 0.9.34 | `Proveyron/liverig-host` · `v0.9.34/LiveRigHost-0.9.34-win64.zip` |
+| LeanMirror (Windows) | Windows | Windows | 3.3.0 | `Proveyron/LeanMirror` · `v3.3.0/LeanMirror-3.3.0-windows-x64.zip` |
 | Sorteador | Web | Web | — | site externo: https://sorteador-web.vercel.app/ |
 
 ### Apps Windows
@@ -45,6 +46,10 @@ de repositório no GitHub — apenas os downloads das releases.
   (VST3, ASIO, AES67 experimental, rack/mixer, plugins integrados), empacotado como
   `LiveRigHost-<versão>-win64.zip` com executável portátil, manual em PDF e README. Código-fonte
   C++/JUCE no mesmo repositório. Requer Windows 10/11 x64.
+- **LeanMirror (Windows)** (`Proveyron/LeanMirror`, público): build Windows x64 do LeanMirror
+  (pacote PyInstaller `LeanMirror-<versão>-windows-x64.zip`), com transmissão de tela+áudio do PC
+  (FFmpeg + Opus/UDP/FEC) e recepção de transmissões de TV/celular. Código-fonte em `windows/` no
+  repositório do LeanMirror. Requer Windows 10/11 x64 e FFmpeg no `PATH`.
 
 ## Modelo de dados (`src/`)
 

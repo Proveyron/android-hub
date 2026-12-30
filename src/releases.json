@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T17:33:13.644Z",
+  "generatedAt": "2026-12-30T17:47:48.283Z",
   "owner": "Proveyron",
   "repos": {
     "universal-eq-releases": [
@@ -36,14 +36,14 @@
           {
             "name": "LeanMirror-3.3.0-universal.apk",
             "size": 396548,
-            "downloads": 0,
+            "downloads": 2,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v13/LeanMirror-3.3.0-universal.apk"
           },
           {
             "name": "update.json",
             "size": 1401,
-            "downloads": 0,
+            "downloads": 2,
             "contentType": "application/json",
             "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v13/update.json"
           }
@@ -952,9 +952,16 @@
           {
             "name": "LeanMirror-3.3.0-universal.apk",
             "size": 396548,
-            "downloads": 0,
+            "downloads": 2,
             "contentType": "application/vnd.android.package-archive",
             "url": "https://github.com/Proveyron/LeanMirror/releases/download/v3.3.0/LeanMirror-3.3.0-universal.apk"
+          },
+          {
+            "name": "LeanMirror-3.3.0-windows-x64.zip",
+            "size": 89230915,
+            "downloads": 0,
+            "contentType": "application/zip",
+            "url": "https://github.com/Proveyron/LeanMirror/releases/download/v3.3.0/LeanMirror-3.3.0-windows-x64.zip"
           }
         ]
       },
@@ -1146,7 +1153,7 @@
           {
             "name": "LiveRigHost-0.9.34-win64.zip",
             "size": 23365416,
-            "downloads": 0,
+            "downloads": 2,
             "contentType": "application/zip",
             "url": "https://github.com/Proveyron/liverig-host/releases/download/v0.9.34/LiveRigHost-0.9.34-win64.zip"
           }
