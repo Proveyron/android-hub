@@ -1,5 +1,5 @@
-import type { AndroidApp, Category } from '@/types';
-import { ArrowUpRight, Calendar, Download, HardDrive, Smartphone } from 'lucide-react';
+import type { Category, HubApp } from '@/types';
+import { ArrowUpRight, Calendar, Download, HardDrive, Monitor, Smartphone } from 'lucide-react';
 import { AppIcon } from './AppIcon';
 import { DownloadButton } from './DownloadButton';
 import { formatBytes, formatCount, formatDate } from '@/lib/format';
@@ -9,19 +9,23 @@ const categoryColor: Record<Category, string> = {
   'Utilitários': 'text-accent-cyan border-accent-cyan/30 bg-accent-cyan/10',
   'Finanças': 'text-lime-400 border-lime-400/30 bg-lime-400/10',
   'Jogos': 'text-accent-violet border-accent-violet/30 bg-accent-violet/10',
+  'Windows': 'text-sky-400 border-sky-400/30 bg-sky-400/10',
   'Web': 'text-fuchsia-400 border-fuchsia-400/30 bg-fuchsia-400/10',
   'Experimentais': 'text-amber-400 border-amber-400/30 bg-amber-400/10',
 };
 
 interface AppCardProps {
-  app: AndroidApp;
-  onOpen: (app: AndroidApp) => void;
+  app: HubApp;
+  onOpen: (app: HubApp) => void;
 }
 
 export function AppCard({ app, onOpen }: AppCardProps) {
-  const hasApk = app.status === 'released' && Boolean(app.apkUrl);
-  const isWeb = Boolean(app.webUrl);
-  const released = hasApk || (isWeb && app.status === 'released');
+  const isWeb = app.platform === 'web' || Boolean(app.webUrl);
+  const isWindows = app.platform === 'windows';
+  const hasBuild = app.status === 'released' && Boolean(app.assetUrl);
+  const released = hasBuild || (isWeb && app.status === 'released');
+  const PlatformIcon = isWindows ? Monitor : Smartphone;
+  const downloadLabel = isWindows ? 'Baixar para Windows' : 'Baixar';
 
   return (
     <article
@@ -58,15 +62,15 @@ export function AppCard({ app, onOpen }: AppCardProps) {
       <dl className="grid grid-cols-2 gap-2 text-[11px] text-gray-400">
         <div className="flex items-center gap-1.5">
           <HardDrive size={12} className="text-gray-600" />
-          <span>{isWeb ? 'Site externo' : hasApk ? formatBytes(app.sizeBytes) : 'Sem build ainda'}</span>
+          <span>{isWeb ? 'Site externo' : hasBuild ? formatBytes(app.sizeBytes) : 'Sem build ainda'}</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <Smartphone size={12} className="text-gray-600" />
-          <span className="truncate">{app.minAndroid}</span>
+          <PlatformIcon size={12} className="text-gray-600" />
+          <span className="truncate">{app.requirement}</span>
         </div>
         <div className="flex items-center gap-1.5">
           <Calendar size={12} className="text-gray-600" />
-          <span>{isWeb ? 'Sempre online' : hasApk ? formatDate(app.updatedAt) : '-'}</span>
+          <span>{isWeb ? 'Sempre online' : hasBuild ? formatDate(app.updatedAt) : '-'}</span>
         </div>
         <div className="flex items-center gap-1.5">
           <Download size={12} className="text-gray-600" />
@@ -80,7 +84,7 @@ export function AppCard({ app, onOpen }: AppCardProps) {
 
       <div className="mt-auto flex items-center justify-between gap-2 border-t border-white/5 pt-3">
         <span className="font-mono text-xs text-gray-500">
-          {isWeb ? 'Navegador' : hasApk ? `v${app.version}` : 'Só código-fonte'}
+          {isWeb ? 'Navegador' : hasBuild ? `v${app.version}` : 'Só código-fonte'}
         </span>
         {isWeb ? (
           <a
@@ -92,8 +96,8 @@ export function AppCard({ app, onOpen }: AppCardProps) {
           >
             Abrir site <ArrowUpRight size={12} />
           </a>
-        ) : hasApk ? (
-          <DownloadButton apkUrl={app.apkUrl} />
+        ) : hasBuild ? (
+          <DownloadButton url={app.assetUrl} label={downloadLabel} />
         ) : (
           <span className="text-xs text-gray-500">Em breve</span>
         )}

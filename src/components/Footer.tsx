@@ -1,4 +1,4 @@
-import { Heart, Smartphone } from 'lucide-react';
+import { Heart, LayoutGrid } from 'lucide-react';
 import { formatDate } from '@/lib/format';
 
 export function Footer({ lastSynced }: { lastSynced: string }) {
@@ -6,10 +6,10 @@ export function Footer({ lastSynced }: { lastSynced: string }) {
     <footer className="mt-4 border-t border-white/5 bg-ink-950/60">
       <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <div className="flex items-start gap-2.5 text-sm text-gray-500">
-          <Smartphone size={16} className="mt-0.5 shrink-0 text-accent-cyan" />
+          <LayoutGrid size={16} className="mt-0.5 shrink-0 text-accent-cyan" />
           <p className="leading-relaxed">
-            <span className="font-semibold text-gray-300">Proveyron — Hub Android</span> · APKs e
-            sites sempre atualizados.
+            <span className="font-semibold text-gray-300">Proveyron — Hub de Apps</span> · APKs,
+            instaladores para Windows e sites sempre atualizados.
             <span className="block text-[11px] text-gray-600">
               Dados sincronizados em {formatDate(lastSynced.slice(0, 10))}.
             </span>

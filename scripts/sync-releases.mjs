@@ -1,23 +1,31 @@
 /**
- * Pulls every GitHub Release for the apps in this hub and writes src/releases.json.
+ * Pulls every GitHub Release for the repos used by this hub and writes src/releases.json.
  *
- *   npm run sync                 # uses GITHUB_TOKEN if set
- *   $env:GITHUB_TOKEN="ghp_..."  # optional, raises the API rate limit
+ *   npm run sync                 # uses GITHUB_TOKEN / GH_TOKEN if set (optional, raises rate limit)
+ *   $env:GITHUB_TOKEN="ghp_..."  # PowerShell
  *
- * Add a repository here if a new app starts publishing APKs somewhere else.
- * App metadata (copy, icons, category) lives in src/apps.config.ts.
+ * The site itself fetches these same releases live from the public GitHub API on every page load
+ * (see src/data.ts). src/releases.json is only the bundled fallback snapshot used on first paint
+ * and when the API is unreachable, so refresh it after publishing a new release.
+ *
+ * Keep RELEASE_REPOS in sync with the `releasesRepos` declared in src/apps.config.ts.
  */
 import { writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
-const RELEASE_REPOS = ['universal-eq-releases', 'universal-eq', 'LeanMirror'];
 const OWNER = 'Proveyron';
+const RELEASE_REPOS = [
+  'universal-eq-releases',
+  'LeanMirror',
+  'pt-ffmpeg-bridge',
+  'limitless-limiter-releases',
+];
 
 const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
 const headers = {
   Accept: 'application/vnd.github+json',
-  'User-Agent': 'android-hub-sync',
+  'User-Agent': 'proveyron-hub-sync',
   ...(token ? { Authorization: `Bearer ${token}` } : {}),
 };
 
@@ -35,25 +43,27 @@ async function fetchReleases(repo) {
     releases.push(...batch);
     if (batch.length < 100) break;
   }
-  return releases.map((r) => ({
-    tag: r.tag_name,
-    name: r.name,
-    published: r.published_at || r.created_at,
-    prerelease: r.prerelease,
-    body: (r.body || '').trim(),
-    assets: r.assets.map((a) => ({
-      name: a.name,
-      size: a.size,
-      downloads: a.download_count,
-      contentType: a.content_type,
-      url: a.browser_download_url,
-    })),
-  }));
+  return releases
+    .filter((r) => !r.draft)
+    .map((r) => ({
+      tag: r.tag_name,
+      name: r.name,
+      published: r.published_at || r.created_at,
+      prerelease: Boolean(r.prerelease),
+      body: (r.body || '').trim(),
+      assets: (r.assets || []).map((a) => ({
+        name: a.name,
+        size: a.size,
+        downloads: a.download_count,
+        contentType: a.content_type,
+        url: a.browser_download_url,
+      })),
+    }));
 }
 
 const repos = {};
 for (const repo of RELEASE_REPOS) {
-  process.stdout.write(`Fetching ${OWNER}/${repo}… `);
+  process.stdout.write(`Fetching ${OWNER}/${repo}... `);
   repos[repo] = await fetchReleases(repo);
   console.log(`${repos[repo].length} releases`);
 }

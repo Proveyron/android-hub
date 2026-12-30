@@ -1,73 +1,51 @@
 {
-  "generatedAt": "2026-12-30T13:40:52.000Z",
+  "generatedAt": "2026-12-30T14:28:34.533Z",
   "owner": "Proveyron",
   "repos": {
     "universal-eq-releases": [
       {
-        "tag": "leanmirror-v11",
-        "name": "LeanMirror 3.2.1",
-        "published": "2026-12-30T04:00:00Z",
-        "prerelease": false,
-        "body": "Latência e sincronia de áudio 1:1 nos dois modos. Modo jogo: 24 Mbps (piso 18), buffer de áudio de 100 ms e vídeo adiantado 8 ms pelo relógio de áudio; modo Filme (padrão): 30 Mbps (piso 24), buffer de 200 ms e vídeo adiantado 16 ms. Vídeo agora é agendado pelo relógio de áudio também no modo jogo, espera o âncora de áudio na abertura, watchdog de transmissão travada (volta para a página inicial), prioridade/operating-rate no decodificador e limpeza de quadro antigo. Testado em soak de 45 s a 25/31 Mbps com 50 fps, sem quedas de quadros e sobressaltos de sincronia.",
-        "assets": [
-          {
-            "name": "LeanMirror-3.2.1-universal.apk",
-            "size": 391760,
-            "downloads": 0,
-            "contentType": "application/vnd.android.package-archive",
-            "url": "/downloads/LeanMirror-3.2.1-universal.apk",
-            "sha256": "d164251829dba1a7d5ccc90dceea1f4d6275ca50bee7e2eeb1e2d391859b9b45"
-          }
-        ]
-      },
-      {
-        "tag": "leanmirror-v9",
-        "name": "LeanMirror 3.1.0",
-        "published": "2026-12-29T19:10:00Z",
-        "prerelease": false,
-        "body": "Nova interface única para todos os dispositivos (TV, celular, tablet e PC Android): página principal com os dispositivos online (ícone, nome, IP e modelo), engrenagem fixa no canto superior direito com todas as configurações e recepção em tela cheia automática. Todo aparelho agora recebe, descobre e transmite para qualquer outro. Escala ao vivo, OTA e atualizações agora usam o Android Hub (proveyron.vercel.app) como fonte principal.",
-        "assets": [
-          {
-            "name": "LeanMirror-3.1.0-universal.apk",
-            "size": 381572,
-            "downloads": 0,
-            "contentType": "application/vnd.android.package-archive",
-            "url": "/downloads/LeanMirror-3.1.0-universal.apk",
-            "sha256": "6347dee0c30ae3563b9fe1c98bafb9e33a55e09d34232449c20f357fc98bbd0b"
-          }
-        ]
-      },
-      {
         "tag": "leanmirror-v8",
         "name": "LeanMirror 3.0.5",
-        "published": "2026-12-29T16:00:00Z",
+        "published": "2026-12-29T18:16:42Z",
         "prerelease": false,
-        "body": "Escala ao vivo durante a transmissão: chips no celular atualizam a TV na hora e o botão MENU do controle da TV alterna Preencher/Ajustar/Esticar sem desconectar.",
+        "body": "## LeanMirror 3.0.5\n\nMudança de escala ao vivo, sem desconectar e reconectar.\n\n- **No celular:** tocar em Preencher / Ajustar / Esticar na aba Transmitir envia `GET http://<tv>:8080/scale?m=N` na hora. O app agora permite tráfego HTTP na LAN (`usesCleartextTraffic`), que era o que bloqueava silenciosamente o envio em Android 9+.\n- **Na TV:** durante a transmissão, pressione **MENU** no controle remoto para alternar Preencher 16:9 → Ajustar → Esticar ao vivo; a escolha fica salva para a próxima sessão.\n- A troca é aplicada imediatamente no renderizador GL, sem tocar no encoder nem reiniciar a sessão de vídeo/áudio.\n- O texto de dica de escala agora explica que a mudança vale na hora.\n\n### Asset\n- `LeanMirror-3.0.5-universal.apk` — mesmo APK para TV e celular.",
         "assets": [
           {
             "name": "LeanMirror-3.0.5-universal.apk",
             "size": 369668,
             "downloads": 0,
             "contentType": "application/vnd.android.package-archive",
-            "url": "/downloads/LeanMirror-3.0.5-universal.apk",
-            "sha256": "21d5953c61007a7e2a072976f8a242eaa43999d5ebf88ef31b2d508163d5e59e"
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v8/LeanMirror-3.0.5-universal.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 386,
+            "downloads": 0,
+            "contentType": "application/octet-stream",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v8/update.json"
           }
         ]
       },
       {
-        "tag": "leanhome-v4",
-        "name": "LeanHome 1.3",
-        "published": "2026-12-29T12:00:00Z",
+        "tag": "leanmirror-v12",
+        "name": "LeanMirror 3.2.2",
+        "published": "2026-12-30T14:20:51Z",
         "prerelease": false,
-        "body": "## LeanHome 1.3\n\nAdiciona **atualizações OTA pelo próprio app** ao launcher Android TV.\n\n- Verificação silenciosa ao abrir e **Configurações > Procurar atualizações**.\n- Usa o mesmo contrato do LeanMirror / RTA 31 / Universal EQ: repositório público `Proveyron/universal-eq-releases`, tags `leanhome-v<versionCode>`, APK + `update.json`.\n- Verifica SHA-256, pacote, versionCode e certificado de assinatura antes de abrir o instalador do Android.\n- A permissão de rede é usada apenas para verificar/baixar atualizações (sem analytics, contas ou feeds remotos).\n\n### Asset\n- `LeanHome-1.3.apk` - launcher Android 9+ (`com.leanhome.tv`).",
+        "body": "## LeanMirror 3.2.2\n\nAtualizações OTA de volta ao GitHub Releases, novos modais de atualização no visual do app, cabeçalho de dispositivos repaginado, cantos arredondados globais e nova política de áudio por modo.\n\n### OTA de volta ao GitHub Releases\n- O `OtaUpdater` volta a usar o GitHub Releases como fonte primária: tags `leanmirror-v<versionCode>` em `Proveyron/universal-eq-releases`, com `update.json` e o APK como assets da release.\n- Removidas as constantes/links da Vercel do app; o download continua anônimo e verificado (SHA-256, pacote, `versionCode` e certificado de assinatura).\n\n### Modos de transmissão\n- **Filme = estabilidade + sincronia A/V 1:1:** buffer de áudio de 200 ms com prefill de 150 ms antes do `play()` e vídeo agendado pelo relógio de áudio (lead de 16 ms, espera pelo âncora de áudio no início). Prioridade em zero underruns; latência de até ~500 ms é aceitável. 30 Mbps padrão, piso 24 Mbps.\n- **Jogo = latência mínima:** vídeo renderizado imediatamente ao decodificar, sem esperar o relógio nem o âncora de áudio; áudio com buffer de 100 ms e prefill de 60 ms, sem underruns. 24 Mbps padrão, piso 18 Mbps; pequeno desvio de sincronia A/V é aceitável.\n- Prefill do AudioTrack antes do `play()` nos dois modos para o buffer não iniciar vazio (evita underruns de inicialização).\n\n### Interface\n- **Diálogos de atualização no visual do app:** aviso de nova versão, download com barra de progresso estilizada, permissão para instalar apps desconhecidos e erro agora são modais próprios dentro de `rootFrame` (scrim `#B3000000`, card escuro com borda sutil, fonte Figtree, botão primário de destaque e secundário discreto, foco inicial no primeiro botão na TV, OK do D-pad e Voltar só fecha quando cancelável). Nenhum `AlertDialog` nativo é usado nesses fluxos.\n- **\"Dispositivos online\":** o botão de texto \"Atualizar\" virou um botão de ícone (`ic_refresh`, seta circular), com a mesma área de foco/clique dos outros controles de ícone. O contador de dispositivos agora é um badge quadrado de 38 dp × 38 dp, com a mesma altura do botão de atualizar e número centralizado; continua oculto quando não há dispositivos.\n- **Cantos arredondados globais:** raio único de 9 dp (`RADIUS_DP`) em cards, botões de texto, botões de ícone, campos de texto, card de status, botão Parar, chips de escala, badge de contagem, toast, modal de atualização e controles das configurações. Pontos de status e glifos de dispositivo continuam circulares.\n\n### Assets\n- `LeanMirror-3.2.2-universal.apk` — mesmo APK universal para TV, celular, tablet ou PC Android (Android 9+).\n- `update.json` — manifesto OTA (`package`, `versionCode`, `versionName`, `apk`, `sha256`, `notes`).",
         "assets": [
           {
-            "name": "LeanHome-1.3.apk",
-            "size": 1240463,
-            "downloads": 3,
+            "name": "LeanMirror-3.2.2-universal.apk",
+            "size": 394740,
+            "downloads": 0,
             "contentType": "application/vnd.android.package-archive",
-            "url": "/downloads/LeanHome-1.3.apk",
-            "sha256": "ec9ea6f736b1bab488d7a0bd30ba90e9fd713a9db65a247e577cb33ff7d770d2"
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v12/LeanMirror-3.2.2-universal.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 1682,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v12/update.json"
           }
         ]
       },
@@ -83,25 +61,261 @@
             "size": 822171,
             "downloads": 4,
             "contentType": "application/vnd.android.package-archive",
-            "url": "/downloads/Universal-EQ-2.2.30.apk",
-            "sha256": "7121a896f100ae0d561ae73f6112ad5330c5ed61d7c8bc9a2548779aad5b4f6b"
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v33/Universal-EQ-2.2.30.apk"
+          },
+          {
+            "name": "universal-eq-update.json",
+            "size": 543,
+            "downloads": 11,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v33/universal-eq-update.json"
+          },
+          {
+            "name": "update.json",
+            "size": 543,
+            "downloads": 2,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v33/update.json"
           }
         ]
       },
       {
-        "tag": "cryptoportfolio-v3",
-        "name": "Crypto Portfolio 1.1.1",
-        "published": "2026-12-29T16:33:17Z",
+        "tag": "universal-eq-v32",
+        "name": "Universal EQ 2.2.29",
+        "published": "2026-12-15T14:29:39Z",
         "prerelease": false,
-        "body": "## Crypto Portfolio 1.1.1\n\n- **Atualizações OTA:** verificação automática ao abrir o app, usando o mesmo contrato dos outros apps (repositório público `Proveyron/universal-eq-releases`, tags `cryptoportfolio-v<versionCode>`, APK + `update.json`).\n- Download anônimo com verificação de SHA-256, pacote, `versionCode` e certificado de assinatura antes de abrir o instalador do Android. \"Agora não\" lembra a versão dispensada.\n- APK assinado com a chave de desenvolvimento (instale uma vez por cima da 1.1.0; as próximas versões chegam por OTA).\n\n### Asset\n- `CryptoPortfolio-1.1.1.apk` - Android 7.0+ (`com.cryptoportfolio.app`).",
+        "body": "Tocando agora: os controles de perfis automaticos e de ativar EQ ao tocar midia viraram botoes quadrados (PERF AUTO e AUTO ON) a direita do titulo, no mesmo estilo do AUTO GAIN.",
         "assets": [
           {
-            "name": "CryptoPortfolio-1.1.1.apk",
-            "size": 6697733,
-            "downloads": 4,
+            "name": "Universal-EQ-2.2.29.apk",
+            "size": 825263,
+            "downloads": 2,
             "contentType": "application/vnd.android.package-archive",
-            "url": "/downloads/CryptoPortfolio-1.1.1.apk",
-            "sha256": "b474cfcf33b1cfeea86f553f312fafdb7ec7b4e7b6bc8dd93d1e2bcc05d6ad31"
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v32/Universal-EQ-2.2.29.apk"
+          },
+          {
+            "name": "universal-eq-update.json",
+            "size": 447,
+            "downloads": 2,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v32/universal-eq-update.json"
+          },
+          {
+            "name": "update.json",
+            "size": 447,
+            "downloads": 1,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v32/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "universal-eq-v31",
+        "name": "Universal EQ 2.2.28",
+        "published": "2026-12-15T14:24:26Z",
+        "prerelease": false,
+        "body": "Ativar EQ ao tocar midia: nova opcao em Tocando agora que liga o EQ do sistema assim que uma midia comeca a tocar, mesmo com o app fechado (requer acesso as notificacoes). O atalho rapido agora apenas liga/desliga o EQ, sem abrir o app.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.28.apk",
+            "size": 825371,
+            "downloads": 2,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v31/Universal-EQ-2.2.28.apk"
+          },
+          {
+            "name": "universal-eq-update.json",
+            "size": 506,
+            "downloads": 2,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v31/universal-eq-update.json"
+          },
+          {
+            "name": "update.json",
+            "size": 506,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v31/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "universal-eq-v30",
+        "name": "Universal EQ 2.2.27",
+        "published": "2026-12-11T03:30:44Z",
+        "prerelease": false,
+        "body": "Perfis automaticos: nova opcao para desligar o carregamento automatico de perfis por album, faixa ou artista. Um preset escolhido manualmente (sem vinculo com midia) nao e mais substituido automaticamente; use Retomar automatico para reativar.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.27.apk",
+            "size": 822311,
+            "downloads": 2,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v30/Universal-EQ-2.2.27.apk"
+          },
+          {
+            "name": "universal-eq-update.json",
+            "size": 513,
+            "downloads": 4,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v30/universal-eq-update.json"
+          },
+          {
+            "name": "update.json",
+            "size": 513,
+            "downloads": 1,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v30/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "universal-eq-v29",
+        "name": "Universal EQ 2.2.26",
+        "published": "2026-11-21T17:47:51Z",
+        "prerelease": false,
+        "body": "Limpeza: removida a ponte USB bruta sem uso; deteccao de DAC USB e perfis por DAC mantidos.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.26.apk",
+            "size": 821559,
+            "downloads": 2,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v29/Universal-EQ-2.2.26.apk"
+          },
+          {
+            "name": "universal-eq-update.json",
+            "size": 361,
+            "downloads": 24,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v29/universal-eq-update.json"
+          },
+          {
+            "name": "update.json",
+            "size": 361,
+            "downloads": 1,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v29/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "universal-eq-v28",
+        "name": "Universal EQ 2.2.25",
+        "published": "2026-11-21T17:37:14Z",
+        "prerelease": false,
+        "body": "Ajuste visual: todas as bandas parametricas ativas mostram o mesmo ponto e numero no grafico, inclusive ganho 0.0 dB.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.25.apk",
+            "size": 825915,
+            "downloads": 2,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v28/Universal-EQ-2.2.25.apk"
+          },
+          {
+            "name": "universal-eq-update.json",
+            "size": 387,
+            "downloads": 3,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v28/universal-eq-update.json"
+          },
+          {
+            "name": "update.json",
+            "size": 387,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v28/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "universal-eq-v27",
+        "name": "Universal EQ 2.2.24",
+        "published": "2026-11-21T17:06:20Z",
+        "prerelease": false,
+        "body": "OTA publica sem token, repositorio somente de releases e migracao automatica de qualquer instalacao antiga para o repositorio publico.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.24.apk",
+            "size": 825919,
+            "downloads": 6,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v27/Universal-EQ-2.2.24.apk"
+          },
+          {
+            "name": "universal-eq-update.json",
+            "size": 404,
+            "downloads": 4,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v27/universal-eq-update.json"
+          },
+          {
+            "name": "update.json",
+            "size": 404,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v27/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "universal-eq-v26",
+        "name": "Universal EQ 2.2.23",
+        "published": "2026-11-21T17:03:33Z",
+        "prerelease": false,
+        "body": "OTA publica sem token, repositorio somente de releases, migracao automatica do repositorio privado antigo e correcoes da auditoria.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.23.apk",
+            "size": 825991,
+            "downloads": 3,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v26/Universal-EQ-2.2.23.apk"
+          },
+          {
+            "name": "universal-eq-update.json",
+            "size": 401,
+            "downloads": 3,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v26/universal-eq-update.json"
+          },
+          {
+            "name": "update.json",
+            "size": 401,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v26/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "universal-eq-v25",
+        "name": "Universal EQ 2.2.22",
+        "published": "2026-11-21T16:58:29Z",
+        "prerelease": false,
+        "body": "Atualizacao OTA publica: APK sem token, repositorio somente de releases e correcoes da auditoria completa.",
+        "assets": [
+          {
+            "name": "Universal-EQ-2.2.22.apk",
+            "size": 825819,
+            "downloads": 2,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v25/Universal-EQ-2.2.22.apk"
+          },
+          {
+            "name": "universal-eq-update.json",
+            "size": 376,
+            "downloads": 2,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v25/universal-eq-update.json"
+          },
+          {
+            "name": "update.json",
+            "size": 376,
+            "downloads": 0,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/universal-eq-v25/update.json"
           }
         ]
       },
@@ -117,8 +331,106 @@
             "size": 361892,
             "downloads": 4,
             "contentType": "application/vnd.android.package-archive",
-            "url": "/downloads/RTA31-1.1.7.apk",
-            "sha256": "e48f5ec32cb2d08841e51e83232d8ad13b9cfdc0a11b6258f866dc54230bab58"
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/rta31-v9/RTA31-1.1.7.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 470,
+            "downloads": 6,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/rta31-v9/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "rta31-v8",
+        "name": "RTA 31 1.1.6",
+        "published": "2026-12-02T18:52:56Z",
+        "prerelease": false,
+        "body": "• Alerta da Curva mostra a frequência exata do pico (FFT), não o centro de 1/3 de oitava\n• Marcador e popup do alerta posicionados na frequência exata",
+        "assets": [
+          {
+            "name": "RTA31-1.1.6.apk",
+            "size": 361468,
+            "downloads": 2,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/rta31-v8/RTA31-1.1.6.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 392,
+            "downloads": 2,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/rta31-v8/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "rta31-v7",
+        "name": "RTA 31 1.1.5",
+        "published": "2026-12-02T18:35:08Z",
+        "prerelease": false,
+        "body": "• Curva agora usa a resolução completa do espectro (128 bandas), sem se limitar às 31 barras\n• Ajuste de Resposta (Rápida/Média/Devagar) também suaviza a curva\n• Espectrograma mantém todas as bandas de frequência",
+        "assets": [
+          {
+            "name": "RTA31-1.1.5.apk",
+            "size": 360772,
+            "downloads": 3,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/rta31-v7/RTA31-1.1.5.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 462,
+            "downloads": 2,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/rta31-v7/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "rta31-v6",
+        "name": "RTA 31 1.1.4",
+        "published": "2026-11-21T18:39:58Z",
+        "prerelease": false,
+        "body": "Botao Procurar atualizacoes no menu; verificacao automatica a cada abertura.",
+        "assets": [
+          {
+            "name": "RTA31-1.1.4.apk",
+            "size": 360348,
+            "downloads": 3,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/rta31-v6/RTA31-1.1.4.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 308,
+            "downloads": 4,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/rta31-v6/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "rta31-v5",
+        "name": "RTA 31 1.1.3",
+        "published": "2026-11-21T18:33:11Z",
+        "prerelease": false,
+        "body": "OTA publica: repositorio universal-eq-releases, sem token no APK.",
+        "assets": [
+          {
+            "name": "RTA31-1.1.3.apk",
+            "size": 360244,
+            "downloads": 1,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/rta31-v5/RTA31-1.1.3.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 297,
+            "downloads": 1,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/rta31-v5/update.json"
           }
         ]
       },
@@ -134,8 +446,14 @@
             "size": 2301416,
             "downloads": 3,
             "contentType": "application/vnd.android.package-archive",
-            "url": "/downloads/Quieto-1.0.1.apk",
-            "sha256": "368d528c597a1430e51572b76bad0855da0149dd0b7e447f1d12b88206aed7de"
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/quieto-v2/Quieto-1.0.1.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 319,
+            "downloads": 5,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/quieto-v2/update.json"
           }
         ]
       },
@@ -151,8 +469,37 @@
             "size": 1875204,
             "downloads": 5,
             "contentType": "application/vnd.android.package-archive",
-            "url": "/downloads/QRStudio-1.0.2.apk",
-            "sha256": "a983df9f3e95ea04790a21589b120dc9b3e290f8b5d394e30b7bba0aa4191e0c"
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/qrstudio-v3/QRStudio-1.0.2.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 332,
+            "downloads": 6,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/qrstudio-v3/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "qrstudio-v2",
+        "name": "QR Studio 1.0.1",
+        "published": "2026-11-21T18:48:03Z",
+        "prerelease": false,
+        "body": "OTA publica com botao Procurar atualizacoes e verificacao automatica a cada abertura.",
+        "assets": [
+          {
+            "name": "QRStudio-1.0.1.apk",
+            "size": 1875200,
+            "downloads": 1,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/qrstudio-v2/QRStudio-1.0.1.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 324,
+            "downloads": 1,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/qrstudio-v2/update.json"
           }
         ]
       },
@@ -168,8 +515,583 @@
             "size": 96041283,
             "downloads": 4,
             "contentType": "application/vnd.android.package-archive",
-            "url": "/downloads/NFS-Web-3.6-arm64.apk",
-            "sha256": "e2885550a094004c011b0e26e7105b670595780785fd32993843c7a950a9b3d2"
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v26/NFS-Web-3.6-arm64.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 438,
+            "downloads": 4,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v26/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "nfsweb-v25",
+        "name": "NFS Web 3.5",
+        "published": "2026-11-25T23:53:54Z",
+        "prerelease": false,
+        "body": "O mapeador usa a própria função de teclas do jogo (window.__nfsKey) — o mesmo caminho dos controles de toque na tela — em vez de eventos de teclado do DOM.",
+        "assets": [
+          {
+            "name": "NFS-Web-3.5-arm64.apk",
+            "size": 96041815,
+            "downloads": 2,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v25/NFS-Web-3.5-arm64.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 405,
+            "downloads": 2,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v25/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "nfsweb-v24",
+        "name": "NFS Web 3.4",
+        "published": "2026-11-25T23:50:09Z",
+        "prerelease": false,
+        "body": "Botões do controle mascarados na página (eixos mantidos), então só as teclas do mapeador agem; Start = pausa por padrão; aviso de ação+tecla e leitura ao vivo do controle.",
+        "assets": [
+          {
+            "name": "NFS-Web-3.4-arm64.apk",
+            "size": 96041087,
+            "downloads": 2,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v24/NFS-Web-3.4-arm64.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 420,
+            "downloads": 2,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v24/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "nfsweb-v22",
+        "name": "NFS Web 3.2",
+        "published": "2026-11-25T23:41:50Z",
+        "prerelease": false,
+        "body": "Mapeador: injeta teclas de dentro da página (script inline) para que cheguem aos listeners dos próprios jogos.",
+        "assets": [
+          {
+            "name": "NFS-Web-3.2-arm64.apk",
+            "size": 96040175,
+            "downloads": 2,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v22/NFS-Web-3.2-arm64.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 409,
+            "downloads": 2,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v22/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "nfsweb-v21",
+        "name": "NFS Web 3.1",
+        "published": "2026-11-25T23:34:48Z",
+        "prerelease": false,
+        "body": "Mapeador: dispara eventos de tecla no contexto da página (page.KeyboardEvent + page.dispatchEvent) para que os jogos realmente os vejam. O launcher mostra a build; o Controle mostra o input ao vivo do gamepad.",
+        "assets": [
+          {
+            "name": "NFS-Web-3.1-arm64.apk",
+            "size": 96040235,
+            "downloads": 2,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v21/NFS-Web-3.1-arm64.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 445,
+            "downloads": 3,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v21/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "nfsweb-v19",
+        "name": "NFS Web 2.9",
+        "published": "2026-11-25T21:37:38Z",
+        "prerelease": false,
+        "body": "Diagnóstico do mapeador + atualização forçada da extensão: no primeiro mapeamento aparece um aviso 'Binder:', usa o caminho DOM quando a página faz polling e fallback de teclas Gecko caso contrário.",
+        "assets": [
+          {
+            "name": "NFS-Web-2.9-arm64.apk",
+            "size": 96039791,
+            "downloads": 2,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v19/NFS-Web-2.9-arm64.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 497,
+            "downloads": 2,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v19/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "nfsweb-v18",
+        "name": "NFS Web 2.8",
+        "published": "2026-11-25T21:33:23Z",
+        "prerelease": false,
+        "body": "Mapeamentos de controle personalizados corrigidos: as teclas do mapeador são entregues à página como eventos de teclado do DOM pelo servidor do app (long-poll), então chegam ao jogo.",
+        "assets": [
+          {
+            "name": "NFS-Web-2.8-arm64.apk",
+            "size": 96039755,
+            "downloads": 2,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v18/NFS-Web-2.8-arm64.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 405,
+            "downloads": 2,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v18/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "nfsweb-v17",
+        "name": "NFS Web 2.7",
+        "published": "2026-11-25T21:28:23Z",
+        "prerelease": false,
+        "body": "Downloads em segundo plano: serviço em primeiro plano + notificação de progresso + wake lock, sessão mantida ativa e página informada de que continua visível.",
+        "assets": [
+          {
+            "name": "NFS-Web-2.7-arm64.apk",
+            "size": 96037947,
+            "downloads": 2,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v17/NFS-Web-2.7-arm64.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 434,
+            "downloads": 2,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v17/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "nfsweb-v16",
+        "name": "NFS Web 2.6",
+        "published": "2026-11-25T21:26:19Z",
+        "prerelease": false,
+        "body": "Launcher ajustado à tela na horizontal: cartões de jogos em uma linha, cabeçalho e controles compactos, texto com quebra/reticências.",
+        "assets": [
+          {
+            "name": "NFS-Web-2.6-arm64.apk",
+            "size": 96036283,
+            "downloads": 2,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v16/NFS-Web-2.6-arm64.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 375,
+            "downloads": 2,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v16/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "nfsweb-v15",
+        "name": "NFS Web 2.5",
+        "published": "2026-11-25T21:24:21Z",
+        "prerelease": false,
+        "body": "Correções do controle: configuração de gamepads forçada antes de a página ler; o início espera o navegador expor o controle; fallback nativo de analógicos/gatilhos para teclas se nenhum controle aparecer em 4 s.",
+        "assets": [
+          {
+            "name": "NFS-Web-2.5-arm64.apk",
+            "size": 96036495,
+            "downloads": 1,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v15/NFS-Web-2.5-arm64.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 459,
+            "downloads": 1,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v15/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "nfsweb-v14",
+        "name": "NFS Web 2.4",
+        "published": "2026-11-25T21:21:11Z",
+        "prerelease": false,
+        "body": "2.4 (versionCode 14): voltar retorna ao launcher para iniciar outro jogo; sem fallback para o site ao vivo (que causava um segundo download em outra origem); interface ajustada à tela (launcher com rolagem, rótulos com quebra, notas de atualização com rolagem).",
+        "assets": [
+          {
+            "name": "NFS-Web-2.4-arm64.apk",
+            "size": 96035971,
+            "downloads": 1,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v14/NFS-Web-2.4-arm64.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 523,
+            "downloads": 1,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v14/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "nfsweb-v13",
+        "name": "NFS Web 2.3",
+        "published": "2026-11-25T21:18:42Z",
+        "prerelease": false,
+        "body": "NFS Web 2.3 (versionCode 13). Interface nativa, início ciente do controle, progresso de download. Manifesto OTA: update.json",
+        "assets": [
+          {
+            "name": "NFS-Web-2.3-arm64.apk",
+            "size": 96035795,
+            "downloads": 2,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v13/NFS-Web-2.3-arm64.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 461,
+            "downloads": 2,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/nfsweb-v13/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "leanmirror-v7",
+        "name": "LeanMirror 3.0.4",
+        "published": "2026-12-29T17:07:39Z",
+        "prerelease": false,
+        "body": "## LeanMirror 3.0.4\n\nAgora funciona para qualquer usuário, só instalando o APK — **sem ADB, root, opções de desenvolvedor, helper em segundo plano ou permissões especiais de shell**.\n\n- **Áudio:** passa a usar somente o `AudioPlaybackCapture` padrão do Android (o próprio diálogo de captura de tela/pedido de áudio do sistema). O protetor de mudo do `STREAM_MUSIC` continua ativo: o celular fica silencioso durante a transmissão, o valor do volume nunca é alterado e o áudio na TV fica em nível cheio.\n- **Controle pela TV (opcional):** novo cartão na aba Transmitir explica e abre as Configurações de Acessibilidade do Android. O usuário ativa o LeanMirror manualmente em Configurações > Acessibilidade — sem ADB. O espelhamento funciona normalmente sem isso.\n- **Removidos:** daemon auxiliar ADB, modo roteador 5G (que dependia de helper/ADB), permissões `WRITE_SECURE_SETTINGS`, localização e scripts de setup. A tela continua ligada usando wake lock normal.\n- **Permissões restantes:** apenas as normais do Android (internet/Wi-Fi, áudio via diálogo do sistema, notificações, instalação de atualização OTA).\n- Atualizações OTA continuam funcionando normalmente.\n\n### Asset\n- `LeanMirror-3.0.4-universal.apk` — mesmo APK para TV e celular.",
+        "assets": [
+          {
+            "name": "LeanMirror-3.0.4-universal.apk",
+            "size": 369416,
+            "downloads": 3,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v7/LeanMirror-3.0.4-universal.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 427,
+            "downloads": 2,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v7/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "leanmirror-v6",
+        "name": "LeanMirror 3.0.3",
+        "published": "2026-12-29T16:54:15Z",
+        "prerelease": false,
+        "body": "## LeanMirror 3.0.3\n\nCorrige o áudio que continuava saindo no alto-falante do celular durante a transmissão (ex.: Galaxy S24 Ultra).\n\n- **Protetor de mudo no app:** durante qualquer transmissão (com o helper ou no fallback `AudioPlaybackCapture`) o app aplica `ADJUST_MUTE` no `STREAM_MUSIC`. É só o sinalizador de mudo: o valor/etapas de volume definidos pelo usuário nunca são alterados e o áudio capturado continua em nível cheio na TV (as duas capturas são pré-volume).\n- Se o usuário mexer no volume durante a transmissão, um receptor de `VOLUME_CHANGED` reaplica o mudo — o celular continua silencioso e o volume fica no valor que o usuário deixou.\n- Ao desconectar, o estado original de mudo é restaurado. Se o app for encerrado à força no meio de uma transmissão, o mudo pendente é limpo ao abrir o app, ao iniciar o serviço ou no boot/atualização.\n- Handshake do helper agora espera até 3 s (antes 1,5 s), dando tempo para OEMs como a Samsung registrarem a política de loopback antes de cair no fallback.\n- O volume do celular continua sem ser escrito pelo app; o audio-helper não mudou.\n\n### Assets\n- `LeanMirror-3.0.3-universal.apk` — mesmo APK para TV e celular.\n- `LeanMirrorAudioHelper.jar` — helper ADB opcional para áudio só na TV e controle do hotspot 5G.",
+        "assets": [
+          {
+            "name": "LeanMirror-3.0.3-universal.apk",
+            "size": 386184,
+            "downloads": 2,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v6/LeanMirror-3.0.3-universal.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 410,
+            "downloads": 1,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v6/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "leanmirror-v5",
+        "name": "LeanMirror 3.0.2",
+        "published": "2026-12-29T16:53:03Z",
+        "prerelease": false,
+        "body": "## LeanMirror 3.0.2\n\nCorrige o áudio que continuava saindo no alto-falante do celular durante a transmissão (ex.: Galaxy S24 Ultra).\n\n- **Protetor de mudo no app:** durante qualquer transmissão (com o helper ou no fallback `AudioPlaybackCapture`) o app aplica `ADJUST_MUTE` no `STREAM_MUSIC`. É só o sinalizador de mudo: o valor/etapas de volume definidos pelo usuário nunca são alterados e o áudio capturado continua em nível cheio na TV (as duas capturas são pré-volume).\n- Se o usuário mexer no volume durante a transmissão, um receptor de `VOLUME_CHANGED` reaplica o mudo — o celular continua silencioso e o volume fica no valor que o usuário deixou.\n- Ao desconectar, o estado original de mudo é restaurado; mudos deixados por sessões encerradas à força são limpos ao iniciar o serviço.\n- Handshake do helper agora espera até 3 s (antes 1,5 s), dando tempo para OEMs como a Samsung registrarem a política de loopback antes de cair no fallback.\n- O volume do celular continua sem ser escrito pelo app; o audio-helper não mudou (não precisa reenviar o JAR).\n\n### Assets\n- `LeanMirror-3.0.2-universal.apk` — mesmo APK para TV e celular.\n- `LeanMirrorAudioHelper.jar` — helper ADB opcional para áudio só na TV e controle do hotspot 5G.",
+        "assets": [
+          {
+            "name": "LeanMirror-3.0.2-universal.apk",
+            "size": 386140,
+            "downloads": 1,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v5/LeanMirror-3.0.2-universal.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 385,
+            "downloads": 1,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v5/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "leanmirror-v4",
+        "name": "LeanMirror 3.0.1",
+        "published": "2026-12-29T16:14:15Z",
+        "prerelease": false,
+        "body": "## LeanMirror 3.0.1\n\nAdiciona **atualizações OTA pelo próprio app** ao app universal de celular + TV.\n\n- Verificação silenciosa ao abrir (ignorada durante a transmissão) e botão **Procurar atualizações** na aba Transmitir do celular e na aba Transmitir da TV.\n- Mesmo contrato dos outros apps: repositório público `Proveyron/universal-eq-releases`, tags `leanmirror-v<versionCode>`, assets `update.json` + APK.\n- Verifica SHA-256, pacote, `versionCode` e certificado de assinatura antes de abrir o instalador do Android. “Agora não” lembra a versão dispensada.\n- Nenhum token embutido; verificações e downloads são anônimos.\n\nInstalações 3.0 precisam instalar este APK uma vez manualmente (a 3.0 não tem atualizador); todas as versões seguintes podem atualizar por dentro do app.\n\n### Assets\n- `LeanMirror-3.0.1-universal.apk` — mesmo APK para a TV e para o celular.\n- `LeanMirrorAudioHelper.jar` — daemon auxiliar ADB opcional para áudio só na TV e controle do hotspot 5G.",
+        "assets": [
+          {
+            "name": "LeanMirror-3.0.1-universal.apk",
+            "size": 384168,
+            "downloads": 4,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v4/LeanMirror-3.0.1-universal.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 371,
+            "downloads": 2,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanmirror-v4/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "leanhome-v4",
+        "name": "LeanHome 1.3",
+        "published": "2026-12-29T16:31:12Z",
+        "prerelease": false,
+        "body": "## LeanHome 1.3\n\nAdiciona **atualizações OTA pelo próprio app** ao launcher Android TV.\n\n- Verificação silenciosa ao abrir e **Configurações > Procurar atualizações**.\n- Usa o mesmo contrato do LeanMirror / RTA 31 / Universal EQ: repositório público `Proveyron/universal-eq-releases`, tags `leanhome-v<versionCode>`, APK + `update.json`.\n- Verifica SHA-256, pacote, versionCode e certificado de assinatura antes de abrir o instalador do Android.\n- A permissão de rede é usada apenas para verificar/baixar atualizações (sem analytics, contas ou feeds remotos).\n\n### Asset\n- `LeanHome-1.3.apk` - launcher Android 9+ (`com.leanhome.tv`).",
+        "assets": [
+          {
+            "name": "LeanHome-1.3.apk",
+            "size": 1240463,
+            "downloads": 3,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanhome-v4/LeanHome-1.3.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 332,
+            "downloads": 2,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/leanhome-v4/update.json"
+          }
+        ]
+      },
+      {
+        "tag": "cryptoportfolio-v3",
+        "name": "Crypto Portfolio 1.1.1",
+        "published": "2026-12-29T16:33:17Z",
+        "prerelease": false,
+        "body": "## Crypto Portfolio 1.1.1\n\n- **Atualizações OTA:** verificação automática ao abrir o app, usando o mesmo contrato dos outros apps (repositório público `Proveyron/universal-eq-releases`, tags `cryptoportfolio-v<versionCode>`, APK + `update.json`).\n- Download anônimo com verificação de SHA-256, pacote, `versionCode` e certificado de assinatura antes de abrir o instalador do Android. \"Agora não\" lembra a versão dispensada.\n- APK assinado com a chave de desenvolvimento (instale uma vez por cima da 1.1.0; as próximas versões chegam por OTA).\n\n### Asset\n- `CryptoPortfolio-1.1.1.apk` - Android 7.0+ (`com.cryptoportfolio.app`).",
+        "assets": [
+          {
+            "name": "CryptoPortfolio-1.1.1.apk",
+            "size": 6697733,
+            "downloads": 4,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/cryptoportfolio-v3/CryptoPortfolio-1.1.1.apk"
+          },
+          {
+            "name": "update.json",
+            "size": 383,
+            "downloads": 2,
+            "contentType": "application/json",
+            "url": "https://github.com/Proveyron/universal-eq-releases/releases/download/cryptoportfolio-v3/update.json"
+          }
+        ]
+      }
+    ],
+    "LeanMirror": [
+      {
+        "tag": "v3.2.2",
+        "name": "LeanMirror 3.2.2",
+        "published": "2026-12-30T14:20:54Z",
+        "prerelease": false,
+        "body": "## LeanMirror 3.2.2\n\nAtualizações OTA de volta ao GitHub Releases, novos modais de atualização no visual do app, cabeçalho de dispositivos repaginado, cantos arredondados globais e nova política de áudio por modo.\n\n### OTA de volta ao GitHub Releases\n- O `OtaUpdater` volta a usar o GitHub Releases como fonte primária: tags `leanmirror-v<versionCode>` em `Proveyron/universal-eq-releases`, com `update.json` e o APK como assets da release.\n- Removidas as constantes/links da Vercel do app; o download continua anônimo e verificado (SHA-256, pacote, `versionCode` e certificado de assinatura).\n\n### Modos de transmissão\n- **Filme = estabilidade + sincronia A/V 1:1:** buffer de áudio de 200 ms com prefill de 150 ms antes do `play()` e vídeo agendado pelo relógio de áudio (lead de 16 ms, espera pelo âncora de áudio no início). Prioridade em zero underruns; latência de até ~500 ms é aceitável. 30 Mbps padrão, piso 24 Mbps.\n- **Jogo = latência mínima:** vídeo renderizado imediatamente ao decodificar, sem esperar o relógio nem o âncora de áudio; áudio com buffer de 100 ms e prefill de 60 ms, sem underruns. 24 Mbps padrão, piso 18 Mbps; pequeno desvio de sincronia A/V é aceitável.\n- Prefill do AudioTrack antes do `play()` nos dois modos para o buffer não iniciar vazio (evita underruns de inicialização).\n\n### Interface\n- **Diálogos de atualização no visual do app:** aviso de nova versão, download com barra de progresso estilizada, permissão para instalar apps desconhecidos e erro agora são modais próprios dentro de `rootFrame` (scrim `#B3000000`, card escuro com borda sutil, fonte Figtree, botão primário de destaque e secundário discreto, foco inicial no primeiro botão na TV, OK do D-pad e Voltar só fecha quando cancelável). Nenhum `AlertDialog` nativo é usado nesses fluxos.\n- **\"Dispositivos online\":** o botão de texto \"Atualizar\" virou um botão de ícone (`ic_refresh`, seta circular), com a mesma área de foco/clique dos outros controles de ícone. O contador de dispositivos agora é um badge quadrado de 38 dp × 38 dp, com a mesma altura do botão de atualizar e número centralizado; continua oculto quando não há dispositivos.\n- **Cantos arredondados globais:** raio único de 9 dp (`RADIUS_DP`) em cards, botões de texto, botões de ícone, campos de texto, card de status, botão Parar, chips de escala, badge de contagem, toast, modal de atualização e controles das configurações. Pontos de status e glifos de dispositivo continuam circulares.\n\n### Assets\n- `LeanMirror-3.2.2-universal.apk` — mesmo APK universal para TV, celular, tablet ou PC Android (Android 9+).\n- `update.json` — manifesto OTA (`package`, `versionCode`, `versionName`, `apk`, `sha256`, `notes`).",
+        "assets": [
+          {
+            "name": "LeanMirror-3.2.2-universal.apk",
+            "size": 394740,
+            "downloads": 0,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/LeanMirror/releases/download/v3.2.2/LeanMirror-3.2.2-universal.apk"
+          }
+        ]
+      },
+      {
+        "tag": "v3.0.5",
+        "name": "LeanMirror 3.0.5",
+        "published": "2026-12-29T18:16:46Z",
+        "prerelease": false,
+        "body": "## LeanMirror 3.0.5\n\nMudança de escala ao vivo, sem desconectar e reconectar.\n\n- **No celular:** tocar em Preencher / Ajustar / Esticar na aba Transmitir envia `GET http://<tv>:8080/scale?m=N` na hora. O app agora permite tráfego HTTP na LAN (`usesCleartextTraffic`), que era o que bloqueava silenciosamente o envio em Android 9+.\n- **Na TV:** durante a transmissão, pressione **MENU** no controle remoto para alternar Preencher 16:9 → Ajustar → Esticar ao vivo; a escolha fica salva para a próxima sessão.\n- A troca é aplicada imediatamente no renderizador GL, sem tocar no encoder nem reiniciar a sessão de vídeo/áudio.\n- O texto de dica de escala agora explica que a mudança vale na hora.\n\n### Asset\n- `LeanMirror-3.0.5-universal.apk` — mesmo APK para TV e celular.",
+        "assets": [
+          {
+            "name": "LeanMirror-3.0.5-universal.apk",
+            "size": 369668,
+            "downloads": 0,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/LeanMirror/releases/download/v3.0.5/LeanMirror-3.0.5-universal.apk"
+          }
+        ]
+      },
+      {
+        "tag": "v3.0.4",
+        "name": "LeanMirror 3.0.4",
+        "published": "2026-12-29T17:07:43Z",
+        "prerelease": false,
+        "body": "## LeanMirror 3.0.4\n\nAgora funciona para qualquer usuário, só instalando o APK — **sem ADB, root, opções de desenvolvedor, helper em segundo plano ou permissões especiais de shell**.\n\n- **Áudio:** passa a usar somente o `AudioPlaybackCapture` padrão do Android (o próprio diálogo de captura de tela/pedido de áudio do sistema). O protetor de mudo do `STREAM_MUSIC` continua ativo: o celular fica silencioso durante a transmissão, o valor do volume nunca é alterado e o áudio na TV fica em nível cheio.\n- **Controle pela TV (opcional):** novo cartão na aba Transmitir explica e abre as Configurações de Acessibilidade do Android. O usuário ativa o LeanMirror manualmente em Configurações > Acessibilidade — sem ADB. O espelhamento funciona normalmente sem isso.\n- **Removidos:** daemon auxiliar ADB, modo roteador 5G (que dependia de helper/ADB), permissões `WRITE_SECURE_SETTINGS`, localização e scripts de setup. A tela continua ligada usando wake lock normal.\n- **Permissões restantes:** apenas as normais do Android (internet/Wi-Fi, áudio via diálogo do sistema, notificações, instalação de atualização OTA).\n- Atualizações OTA continuam funcionando normalmente.\n\n### Asset\n- `LeanMirror-3.0.4-universal.apk` — mesmo APK para TV e celular.",
+        "assets": [
+          {
+            "name": "LeanMirror-3.0.4-universal.apk",
+            "size": 369416,
+            "downloads": 1,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/LeanMirror/releases/download/v3.0.4/LeanMirror-3.0.4-universal.apk"
+          }
+        ]
+      },
+      {
+        "tag": "v3.0.3",
+        "name": "LeanMirror 3.0.3",
+        "published": "2026-12-29T16:54:18Z",
+        "prerelease": false,
+        "body": "## LeanMirror 3.0.3\n\nCorrige o áudio que continuava saindo no alto-falante do celular durante a transmissão (ex.: Galaxy S24 Ultra).\n\n- **Protetor de mudo no app:** durante qualquer transmissão (com o helper ou no fallback `AudioPlaybackCapture`) o app aplica `ADJUST_MUTE` no `STREAM_MUSIC`. É só o sinalizador de mudo: o valor/etapas de volume definidos pelo usuário nunca são alterados e o áudio capturado continua em nível cheio na TV (as duas capturas são pré-volume).\n- Se o usuário mexer no volume durante a transmissão, um receptor de `VOLUME_CHANGED` reaplica o mudo — o celular continua silencioso e o volume fica no valor que o usuário deixou.\n- Ao desconectar, o estado original de mudo é restaurado. Se o app for encerrado à força no meio de uma transmissão, o mudo pendente é limpo ao abrir o app, ao iniciar o serviço ou no boot/atualização.\n- Handshake do helper agora espera até 3 s (antes 1,5 s), dando tempo para OEMs como a Samsung registrarem a política de loopback antes de cair no fallback.\n- O volume do celular continua sem ser escrito pelo app; o audio-helper não mudou.\n\n### Assets\n- `LeanMirror-3.0.3-universal.apk` — mesmo APK para TV e celular.\n- `LeanMirrorAudioHelper.jar` — helper ADB opcional para áudio só na TV e controle do hotspot 5G.",
+        "assets": [
+          {
+            "name": "LeanMirror-3.0.3-universal.apk",
+            "size": 386184,
+            "downloads": 1,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/LeanMirror/releases/download/v3.0.3/LeanMirror-3.0.3-universal.apk"
+          },
+          {
+            "name": "LeanMirrorAudioHelper.jar",
+            "size": 9657,
+            "downloads": 0,
+            "contentType": "application/java-archive",
+            "url": "https://github.com/Proveyron/LeanMirror/releases/download/v3.0.3/LeanMirrorAudioHelper.jar"
+          }
+        ]
+      },
+      {
+        "tag": "v3.0.2",
+        "name": "LeanMirror 3.0.2",
+        "published": "2026-12-29T16:53:06Z",
+        "prerelease": false,
+        "body": "## LeanMirror 3.0.2\n\nCorrige o áudio que continuava saindo no alto-falante do celular durante a transmissão (ex.: Galaxy S24 Ultra).\n\n- **Protetor de mudo no app:** durante qualquer transmissão (com o helper ou no fallback `AudioPlaybackCapture`) o app aplica `ADJUST_MUTE` no `STREAM_MUSIC`. É só o sinalizador de mudo: o valor/etapas de volume definidos pelo usuário nunca são alterados e o áudio capturado continua em nível cheio na TV (as duas capturas são pré-volume).\n- Se o usuário mexer no volume durante a transmissão, um receptor de `VOLUME_CHANGED` reaplica o mudo — o celular continua silencioso e o volume fica no valor que o usuário deixou.\n- Ao desconectar, o estado original de mudo é restaurado; mudos deixados por sessões encerradas à força são limpos ao iniciar o serviço.\n- Handshake do helper agora espera até 3 s (antes 1,5 s), dando tempo para OEMs como a Samsung registrarem a política de loopback antes de cair no fallback.\n- O volume do celular continua sem ser escrito pelo app; o audio-helper não mudou (não precisa reenviar o JAR).\n\n### Assets\n- `LeanMirror-3.0.2-universal.apk` — mesmo APK para TV e celular.\n- `LeanMirrorAudioHelper.jar` — helper ADB opcional para áudio só na TV e controle do hotspot 5G.",
+        "assets": [
+          {
+            "name": "LeanMirror-3.0.2-universal.apk",
+            "size": 386140,
+            "downloads": 1,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/LeanMirror/releases/download/v3.0.2/LeanMirror-3.0.2-universal.apk"
+          },
+          {
+            "name": "LeanMirrorAudioHelper.jar",
+            "size": 9657,
+            "downloads": 0,
+            "contentType": "application/java-archive",
+            "url": "https://github.com/Proveyron/LeanMirror/releases/download/v3.0.2/LeanMirrorAudioHelper.jar"
+          }
+        ]
+      },
+      {
+        "tag": "v3.0.1",
+        "name": "LeanMirror 3.0.1",
+        "published": "2026-12-29T16:14:36Z",
+        "prerelease": false,
+        "body": "## LeanMirror 3.0.1\n\nAdds **in-app OTA updates** to the universal phone + TV app.\n\n- Silent update check on launch (skipped while casting) plus a **Check for updates** button in the phone Cast tab and TV Transmitir tab.\n- Same release contract as RTA 31 and Universal EQ: public OTA repository `Proveyron/universal-eq-releases`, tags `leanmirror-v<versionCode>`, `update.json` + APK assets.\n- Verifies SHA-256, package name, `versionCode` and signing certificate before opening Android's installer. \"Not now\" remembers the dismissed version.\n- No token is embedded; checks and downloads are anonymous.\n\nExisting 3.0 installs need this APK installed once manually (3.0 has no updater); every later version can update from inside the app.\n\n### Assets\n- `LeanMirror-3.0.1-universal.apk` — same APK for the TV box and the phone.\n- `LeanMirrorAudioHelper.jar` — optional ADB helper daemon for audio-on-TV-only and 5G hotspot control.",
+        "assets": [
+          {
+            "name": "LeanMirror-3.0.1-universal.apk",
+            "size": 384168,
+            "downloads": 1,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/LeanMirror/releases/download/v3.0.1/LeanMirror-3.0.1-universal.apk"
+          },
+          {
+            "name": "LeanMirrorAudioHelper.jar",
+            "size": 9657,
+            "downloads": 0,
+            "contentType": "application/java-archive",
+            "url": "https://github.com/Proveyron/LeanMirror/releases/download/v3.0.1/LeanMirrorAudioHelper.jar"
+          }
+        ]
+      },
+      {
+        "tag": "v3.0",
+        "name": "LeanMirror 3.0",
+        "published": "2026-12-29T05:57:27Z",
+        "prerelease": false,
+        "body": "## LeanMirror 3.0 — MVP\n\nLow-latency **1080p60** screen mirroring from an Android phone to an Android TV box over local Wi-Fi or the phone's 5G hotspot. One universal APK for both devices (Android 9+).\n\n### Highlights\n\n- **1080p60 H.264** streaming, VBR bitrate steps 8–50 Mbps.\n- **Movie mode** (default, audio-clock A/V sync) and **Game mode** (lowest glass-to-glass latency).\n- **Rotation**: portrait shown whole, landscape fills 16:9 — fixed-VirtualDisplay crop avoids resize glitches.\n- **Audio on the TV only**: helper daemon mutes the phone speaker while casting; phone media volume is never changed. Fallback to `AudioPlaybackCapture` when the helper is not installed.\n- **TV remote / air mouse / keyboard**: taps, click-and-drag, Back/Home/Recents, volume/media keys, QWERTY text input.\n- **Always-on TV receiver**: background foreground service, starts on boot and app updates, opens the receiver automatically when the phone connects.\n- **5G router mode**: phone hotspot + streaming over the same network.\n- **Quick Settings tile** on the phone: start casting without opening the app.\n- English + Português (Brasil) UI. No ads, no telemetry, no logging/diagnostics.\n\n### Assets\n\n- `LeanMirror-3.0-universal.apk` — install this same APK on the **TV box** and on the **phone**.\n- `LeanMirrorAudioHelper.jar` — optional ADB helper daemon for audio-on-TV-only and 5G hotspot control. `scripts\\phone-audio-helper.bat` pushes and starts it (`scripts\\setup-phone.bat` also grants the remote-control permissions).\n\n### Quick start\n\n1. Install the APK on the TV box and on the phone, both connected to the same Wi-Fi.\n2. Open LeanMirror once on the TV box; its receiver service then stays running in the background.\n3. On the phone open **Transmitir**, pick the TV and tap **Iniciar espelhamento**; accept Android's capture prompt.\n4. For TV-only audio, remote control and 5G router mode, run `scripts\\setup-phone.bat <PHONE_SERIAL>` with phone ADB (see the README).\n\n**Note:** the APK is signed with the Android debug keystore (sideloading). DRM-protected apps cannot be captured.",
+        "assets": [
+          {
+            "name": "LeanMirror-3.0-universal.apk",
+            "size": 358940,
+            "downloads": 1,
+            "contentType": "application/vnd.android.package-archive",
+            "url": "https://github.com/Proveyron/LeanMirror/releases/download/v3.0/LeanMirror-3.0-universal.apk"
+          },
+          {
+            "name": "LeanMirrorAudioHelper.jar",
+            "size": 9657,
+            "downloads": 1,
+            "contentType": "application/java-archive",
+            "url": "https://github.com/Proveyron/LeanMirror/releases/download/v3.0/LeanMirrorAudioHelper.jar"
+          }
+        ]
+      }
+    ],
+    "pt-ffmpeg-bridge": [
+      {
+        "tag": "v0.1.0",
+        "name": "pt-ffmpeg-bridge 0.1.0",
+        "published": "2026-09-19T04:40:00Z",
+        "prerelease": false,
+        "body": "First release: an FFmpeg-backed replacement for the QuickTime helper Pro Tools uses to import audio it can't read natively. QuickTime 7 is no longer needed.\r\n\r\n### Newly supported formats\r\nPro Tools sends any file it can't read itself to its QuickTime helper; with QuickTime 7 these were rejected as *\"unreadable by Pro Tools\"* (captured in a live session) or have no QuickTime decoder at all:\r\n\r\n| Format | With QuickTime 7 | With pt-ffmpeg-bridge |\r\n|---|---|---|\r\n| **FLAC** `.flac` (16/24-bit, up to 96 kHz, 5.1) | ❌ unreadable | ✅ imported, bit-exact |\r\n| **Ogg Vorbis** `.ogg` | ❌ unreadable | ✅ imported |\r\n| **Opus** `.opus` | ❌ unreadable | ✅ imported |\r\n| **FLAC / Opus in MP4** `.mp4` `.m4a` | ❌ unreadable | ✅ imported |\r\n| **WavPack** `.wv` | ❌ no decoder | ✅ imported |\r\n| **WMA** `.wma` · **AC-3/E-AC-3** `.ac3` `.eac3` · **DTS** `.dts` · **TTA** `.tta` · **Matroska/WebM** `.mka` `.mkv` `.webm` · **Wave64** `.w64` | ❌ no decoder | 🧪 decoded |\r\n\r\n**Also better:** AAC/M4A/MOV audio now imports at 24-bit (QuickTime: 16-bit, first 2112 samples dropped), and ALAC/AAC import at their exact length (QuickTime appended 0.4% silence, 7.5 s on a 31-minute file).\r\n\r\n✅ imported in Pro Tools 12.5 and checked against the source · 🧪 verified by the automated end-to-end test that makes the same calls Pro Tools does, not yet imported live.\r\n\r\n### Install\r\n1. Quit Pro Tools.\r\n2. Run **pt-ffmpeg-bridge-setup-0.1.0.exe** (admin rights required). It is not code-signed; if SmartScreen warns, choose *More info → Run anyway*.\r\n3. Start Pro Tools → **File → Import → Audio**: FLAC, OGG, Opus, WavPack, ALAC, AAC/M4A, MP4/MOV audio, multichannel and 24-bit/high-rate files now convert.\r\n\r\nUninstall from **Apps & Features**; Avid's original helper is restored. Silent install: `/VERYSILENT` (`/PTDIR=\"...\"` for a non-default Pro Tools folder).\r\n\r\n### What's verified\r\n- Pro Tools 12.5 on Windows 10 with QuickTime 7 uninstalled.\r\n- A 31-minute 24-bit/48 kHz FLAC imports **bit-exact at its exact length**. QuickTime-era imports carried a 0.4% silent tail.\r\n- 5.1 files land in the correct Pro Tools channels (L C R Ls Rs LFE).\r\n- Lossy formats come in at 24-bit (QuickTime capped AAC at 16-bit).\r\n- 54 automated decode cases (18 files × 16/24-bit/resampled) pass against a direct FFmpeg decode.\r\n- Install, upgrade and uninstall paths were tested (a fresh install backs up Avid's helper; uninstall returns the folder to factory state).\r\n\r\n### Requirements\r\nWindows 10/11 x64 and a Pro Tools version that ships `QuickTimeServer\\ProToolsQuickTimeServer.exe` (Pro Tools 12.x for Windows).\r\n\r\n### Limitations\r\nAudio only: video decoding of .mov files and Bounce to QuickTime are not implemented.\r\n\r\n### Bundled FFmpeg\r\nUnmodified LGPL v3 build `ffmpeg-n8.1.2-54-gc573a95381-win64-lgpl-shared-8.1` from [BtbN/FFmpeg-Builds](https://github.com/BtbN/FFmpeg-Builds/releases/tag/autobuild-2026-09-18-13-22); source code at [FFmpeg/FFmpeg](https://github.com/FFmpeg/FFmpeg). The license and source notes are installed next to it.\r\n\r\n**SHA-256** `pt-ffmpeg-bridge-setup-0.1.0.exe`: `b263e93ecd452d9b078701bdac138aa8573edba5fea33e331a59fe472b482717`",
+        "assets": [
+          {
+            "name": "pt-ffmpeg-bridge-setup-0.1.0.exe",
+            "size": 73308503,
+            "downloads": 1,
+            "contentType": "application/x-msdownload",
+            "url": "https://github.com/Proveyron/pt-ffmpeg-bridge/releases/download/v0.1.0/pt-ffmpeg-bridge-setup-0.1.0.exe"
+          }
+        ]
+      }
+    ],
+    "limitless-limiter-releases": [
+      {
+        "tag": "limitless-limiter-v1",
+        "name": "Limitless Limiter 1.0.0",
+        "published": "2026-12-30T14:25:39Z",
+        "prerelease": false,
+        "body": "## Limitless Limiter 1.0.0\n\nAplicativo desktop para Windows que leva qualquer faixa de áudio a um teto fixo (padrão **-0,1 dBFS**) sem limitar, clipar ou distorcer a forma de onda: mede blocos sucessivos de amostras e aplica o ganho exato que cada bloco precisa, com rampas suaves em dB.\n\n### Destaques\n- **GUI PySide6** completa: formas de onda vetoriais A/B, zoom e navegação, automação de ganho editável (Ctrl+clique adiciona, Alt+clique remove), medidores de ganho e LUFS ao vivo (ITU-R BS.1770), escopo de 30 ms e RTA de 150 bandas (1/24 de oitava).\n- **DSP offline com latência zero**: tamanho de bloco, teto, impulso máximo, corte máximo, rampa, piso de silêncio, canais vinculados/separados, aumento máximo (dB/s) e lookahead configuráveis.\n- **Player A/B sem intervalos**: reprodução/pausa, scrub, loop e troca A/B com crossfade de 8 ms.\n- **Playlist com múltiplas faixas**: carregamento por clique duplo, seleção múltipla e exportação individual, de seleção ou de toda a lista.\n- **Exportação** em WAV, FLAC, AIFF, OGG e MP3 (16/24/32 bits flutuante, 44,1/48/96 kHz ou taxa original, dither TPDF em 16 bits) e correspondência de nível RMS/LUFS por faixa.\n- **Portátil e offline**: executável único para Windows x64, sem instalador e sem dependências externas.\n\n### Asset\n- `LimitlessLimiter-1.0.0-win-x64.exe` — executável portátil para Windows x64 (duplo clique para abrir; o Windows pode exibir aviso do SmartScreen por não haver assinatura de código).",
+        "assets": [
+          {
+            "name": "LimitlessLimiter-1.0.0-win-x64.exe",
+            "size": 103643328,
+            "downloads": 0,
+            "contentType": "application/x-msdownload",
+            "url": "https://github.com/Proveyron/limitless-limiter-releases/releases/download/limitless-limiter-v1/LimitlessLimiter-1.0.0-win-x64.exe"
           }
         ]
       }

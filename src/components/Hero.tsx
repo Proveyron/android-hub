@@ -28,7 +28,7 @@ export function Hero({ totalApps, totalReleases, totalDownloads }: HeroProps) {
 
         <dl className="mt-6 grid max-w-lg grid-cols-3 gap-4">
           <Stat label="Apps" value={`${totalApps}`} sub="disponíveis" />
-          <Stat label="Versões" value={formatCount(totalReleases)} sub="de APK" />
+          <Stat label="Versões" value={formatCount(totalReleases)} sub="publicadas" />
           <Stat label="Downloads" value={formatCount(totalDownloads)} sub="nas releases" />
         </dl>
       </div>

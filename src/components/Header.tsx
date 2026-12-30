@@ -1,4 +1,4 @@
-import { Menu, Search, Smartphone, X } from 'lucide-react';
+import { LayoutGrid, Menu, Search, X } from 'lucide-react';
 import { useState } from 'react';
 
 interface HeaderProps {
@@ -25,15 +25,15 @@ export function Header({ query, onQuery, onJump }: HeaderProps) {
         <button
           onClick={() => onJump('hero')}
           className="flex shrink-0 items-center gap-2.5"
-          aria-label="Início do Hub Android"
+          aria-label="Início do Hub de Apps"
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-accent-cyan/30 bg-accent-cyan/10">
-            <Smartphone size={18} className="text-accent-cyan" />
+            <LayoutGrid size={18} className="text-accent-cyan" />
           </span>
           <span className="hidden text-left sm:block">
             <span className="block text-sm font-bold tracking-tight text-white">PROVEYRON</span>
             <span className="block text-[10px] uppercase tracking-widest text-gray-500">
-              Hub Android
+              Hub de Apps
             </span>
           </span>
         </button>

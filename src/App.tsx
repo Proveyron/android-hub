@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { AndroidApp } from '@/types';
+import type { HubApp } from '@/types';
 import { fallbackHubData, fetchLiveHubData, type HubData } from '@/data';
 import type { CategoryFilter } from '@/data';
 import { Header } from '@/components/Header';
@@ -14,13 +14,13 @@ const MODAL_EXIT_MS = 180;
 export default function App() {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<CategoryFilter>('Todos os apps');
-  const [selected, setSelected] = useState<AndroidApp | null>(null);
+  const [selected, setSelected] = useState<HubApp | null>(null);
   const [closing, setClosing] = useState(false);
   const closeTimer = useRef<number | undefined>(undefined);
   const [hub, setHub] = useState<HubData>(fallbackHubData);
 
-  // Carrega o registry servido pela própria Vercel (/releases.json) a cada carregamento.
-  // Se a busca falhar, fica o snapshot embutido no bundle.
+  // Busca as releases ao vivo no GitHub a cada carregamento da página, sem depender de um novo
+  // commit/deploy no repositório do hub. Se a API falhar, fica o snapshot embutido.
   useEffect(() => {
     const controller = new AbortController();
     fetchLiveHubData(controller.signal)
@@ -33,7 +33,7 @@ export default function App() {
 
   useEffect(() => () => window.clearTimeout(closeTimer.current), []);
 
-  const openApp = (app: AndroidApp) => {
+  const openApp = (app: HubApp) => {
     window.clearTimeout(closeTimer.current);
     setClosing(false);
     setSelected(app);

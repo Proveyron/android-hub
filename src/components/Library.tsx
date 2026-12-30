@@ -1,4 +1,4 @@
-import type { AndroidApp } from '@/types';
+import type { HubApp } from '@/types';
 import { AppCard } from './AppCard';
 import { SectionHeading } from './SectionHeading';
 import { ArrowDownUp, SearchX, SlidersHorizontal, Star } from 'lucide-react';
@@ -6,14 +6,14 @@ import { useState } from 'react';
 
 type SortKey = 'newest' | 'name' | 'size' | 'downloads';
 
-type CategoryFilter = 'Todos os apps' | AndroidApp['category'];
+type CategoryFilter = 'Todos os apps' | HubApp['category'];
 
 interface LibraryProps {
-  apps: AndroidApp[];
+  apps: HubApp[];
   query: string;
   category: CategoryFilter;
   onCategory: (category: CategoryFilter) => void;
-  onOpen: (app: AndroidApp) => void;
+  onOpen: (app: HubApp) => void;
   onReset: () => void;
 }
 
@@ -44,6 +44,7 @@ export function Library({ apps, query, category, onCategory, onOpen, onReset }: 
       app.tagline,
       app.description,
       app.category,
+      app.requirement,
       ...app.features,
     ]
       .join(' ')

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { AndroidApp } from '@/types';
+import type { HubApp } from '@/types';
 import { AppIcon } from './AppIcon';
 import { DownloadButton } from './DownloadButton';
 import { formatBytes, formatCount, formatDate } from '@/lib/format';
@@ -14,6 +14,7 @@ import {
   HardDrive,
   History,
   Info,
+  Monitor,
   Package,
   Smartphone,
   Tag,
@@ -21,7 +22,7 @@ import {
 } from 'lucide-react';
 
 interface AppModalProps {
-  app: AndroidApp | null;
+  app: HubApp | null;
   closing?: boolean;
   onClose: () => void;
 }
@@ -45,11 +46,14 @@ export function AppModal({ app, closing = false, onClose }: AppModalProps) {
 
   if (!app) return null;
 
-  const hasApk = app.status === 'released' && app.versions.length > 0;
-  const isWeb = Boolean(app.webUrl);
+  const isWeb = app.platform === 'web' || Boolean(app.webUrl);
+  const isWindows = app.platform === 'windows';
+  const hasBuild = app.status === 'released' && app.versions.length > 0;
   const latest = app.versions[0];
   const visibleVersions = showAll ? app.versions : app.versions.slice(0, 5);
   const webHost = isWeb ? app.webUrl!.replace(/^https?:\/\//, '').replace(/\/$/, '') : '';
+  const downloadLabel = isWindows ? 'Baixar para Windows' : 'Baixar APK';
+  const downloadsLabel = isWindows ? 'Downloads do instalador' : 'Downloads do APK';
 
   const copyPackage = async () => {
     if (!app.packageName) return;
@@ -109,7 +113,7 @@ export function AppModal({ app, closing = false, onClose }: AppModalProps) {
                   <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-[10px] text-gray-300">
                     Web
                   </span>
-                ) : hasApk ? (
+                ) : hasBuild ? (
                   <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-[10px] text-gray-300">
                     v{latest.version}
                   </span>
@@ -171,12 +175,12 @@ export function AppModal({ app, closing = false, onClose }: AppModalProps) {
                   <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-ink-900 to-transparent" />
                 </div>
                 <p className="mt-1 text-[10px] text-gray-600">
-                  Arte do app · clique para abrir em tamanho real
+                  Arte do app — clique para abrir em tamanho real
                 </p>
               </Section>
             )}
 
-            {hasApk && (
+            {hasBuild && (
               <Section title="Histórico de versões">
                 <p className="mb-2 text-[10px] text-gray-600">
                   As notas são copiadas das releases exatamente como publicadas.
@@ -184,7 +188,7 @@ export function AppModal({ app, closing = false, onClose }: AppModalProps) {
                 <div className="space-y-2">
                   {visibleVersions.map((version) => (
                     <div
-                      key={version.tag}
+                      key={`${version.repo}-${version.tag}`}
                       className="flex items-start gap-3 rounded-lg border border-white/5 bg-white/[0.02] p-3"
                     >
                       <div className="min-w-0 flex-1">
@@ -203,17 +207,17 @@ export function AppModal({ app, closing = false, onClose }: AppModalProps) {
                           {version.notes}
                         </p>
                         <p className="mt-1.5 truncate font-mono text-[10px] text-gray-600">
-                          {version.apkName} · {formatBytes(version.sizeBytes)} ·{' '}
+                          {version.assetName} · {formatBytes(version.sizeBytes)} ·{' '}
                           {formatCount(version.downloads)}{' '}
                           {version.downloads === 1 ? 'download' : 'downloads'}
                         </p>
                       </div>
                       <a
-                        href={version.apkUrl}
-                        download={version.apkName}
+                        href={version.assetUrl}
+                        download={version.assetName}
                         className="mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-lg border border-white/10 bg-white/5 p-2 text-gray-300 transition hover:border-accent-blue/40 hover:bg-accent-blue/10 hover:text-accent-blue"
                         aria-label={`Baixar ${app.name} ${version.version}`}
-                        title={`Baixar ${version.apkName}`}
+                        title={`Baixar ${version.assetName}`}
                       >
                         <Download size={14} />
                       </a>
@@ -243,13 +247,25 @@ export function AppModal({ app, closing = false, onClose }: AppModalProps) {
                 <Info size={14} className="mt-0.5 shrink-0 text-accent-cyan" />
                 <p>Este projeto é um site: abre direto no navegador, sem instalar nada.</p>
               </div>
+            ) : isWindows ? (
+              <div className="mt-6 flex items-start gap-2 rounded-lg border border-white/5 bg-white/[0.015] p-3 text-[11px] leading-relaxed text-gray-500">
+                <Info size={14} className="mt-0.5 shrink-0 text-accent-cyan" />
+                <p>
+                  Baixe o instalador para Windows e execute o arquivo. Se o download for um{' '}
+                  <span className="font-mono text-gray-400">.zip</span>, extraia e rode o{' '}
+                  <span className="font-mono text-gray-400">.exe</span>; em instaladores{' '}
+                  <span className="font-mono text-gray-400">.msi</span> o próprio Windows abre o
+                  assistente. O SmartScreen pode pedir confirmação por não haver assinatura de
+                  código.
+                </p>
+              </div>
             ) : (
               <div className="mt-6 flex items-start gap-2 rounded-lg border border-white/5 bg-white/[0.015] p-3 text-[11px] leading-relaxed text-gray-500">
                 <Info size={14} className="mt-0.5 shrink-0 text-accent-cyan" />
                 <p>
                   O Android vai pedir para permitir instalações pelo navegador na primeira vez. Os
-                  arquivos são servidos pelo serviço de releases; builds mais novas podem ser
-                  instaladas por cima das antigas.
+                  arquivos são baixados direto das releases; builds mais novas podem ser instaladas
+                  por cima das antigas.
                 </p>
               </div>
             )}
@@ -261,19 +277,25 @@ export function AppModal({ app, closing = false, onClose }: AppModalProps) {
               {isWeb ? (
                 <>
                   <Meta icon={<Info size={11} />} label="Endereço" value={webHost} mono />
-                  <Meta icon={<Smartphone size={11} />} label="Requer" value={app.minAndroid} />
+                  <Meta icon={<Smartphone size={11} />} label="Requer" value={app.requirement} />
                   <Meta icon={<Tag size={11} />} label="Categoria" value={app.category} />
                   <Meta icon={<Calendar size={11} />} label="Acesso" value="Grátis, sem instalação" />
                 </>
               ) : (
                 <>
-                  <Meta icon={<Package size={11} />} label="Pacote" value={app.packageName} mono />
+                  {app.packageName && (
+                    <Meta icon={<Package size={11} />} label="Pacote" value={app.packageName} mono />
+                  )}
                   <Meta
                     icon={<HardDrive size={11} />}
                     label="Tamanho mais recente"
-                    value={hasApk ? formatBytes(app.sizeBytes) : 'Sem build'}
+                    value={hasBuild ? formatBytes(app.sizeBytes) : 'Sem build'}
                   />
-                  <Meta icon={<Smartphone size={11} />} label="Requer" value={app.minAndroid} />
+                  <Meta
+                    icon={isWindows ? <Monitor size={11} /> : <Smartphone size={11} />}
+                    label="Requer"
+                    value={app.requirement}
+                  />
                   <Meta
                     icon={<Cpu size={11} />}
                     label="Arquitetura"
@@ -282,17 +304,17 @@ export function AppModal({ app, closing = false, onClose }: AppModalProps) {
                   <Meta
                     icon={<Calendar size={11} />}
                     label="Primeiro lançamento"
-                    value={hasApk ? formatDate(app.releasedAt) : 'Ainda não'}
+                    value={hasBuild ? formatDate(app.releasedAt) : 'Ainda não'}
                   />
                   <Meta
                     icon={<Download size={11} />}
-                    label="Downloads do APK"
+                    label={downloadsLabel}
                     value={formatCount(app.downloads)}
                   />
                   <Meta
                     icon={<History size={11} />}
                     label="Versões"
-                    value={hasApk ? `${app.versions.length} publicadas` : '-'}
+                    value={hasBuild ? `${app.versions.length} publicadas` : '-'}
                   />
                 </>
               )}
@@ -321,9 +343,9 @@ export function AppModal({ app, closing = false, onClose }: AppModalProps) {
             <div className="min-w-0 text-xs text-gray-500">
               {isWeb ? (
                 <span>Site externo · abre no navegador</span>
-              ) : hasApk ? (
+              ) : hasBuild ? (
                 <>
-                  <span className="font-mono text-gray-300">{latest.apkName}</span>
+                  <span className="font-mono text-gray-300">{latest.assetName}</span>
                   <span className="mx-2">·</span>
                   {formatBytes(latest.sizeBytes)}
                   <span className="mx-2">·</span>
@@ -342,8 +364,8 @@ export function AppModal({ app, closing = false, onClose }: AppModalProps) {
               >
                 Abrir site <ArrowUpRight size={16} />
               </a>
-            ) : hasApk ? (
-              <DownloadButton apkUrl={latest.apkUrl} variant="large" />
+            ) : hasBuild ? (
+              <DownloadButton url={latest.assetUrl} label={downloadLabel} variant="large" />
             ) : null}
           </div>
         </div>
